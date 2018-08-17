@@ -13,6 +13,11 @@
 * freelists
 * static types
 
+#### must be per-interpreter
+
+* objects (cannot even be used in another interpreter?)
+* modules and other interpreter-global state
+
 ----
 
 How are process global resources handled in other runtimes that support multiple runtimes in a single process?
