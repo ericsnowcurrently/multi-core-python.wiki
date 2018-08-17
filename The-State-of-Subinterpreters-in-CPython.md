@@ -10,7 +10,7 @@ While subinterpreters have been a part of C-Python for over 20 years, they haven
 ## Ongoing Improvements
 
 * PEP 3121 "Extension module initialization and finalization"
-* PEP 432 ""
+* PEP 432 "Restructuring the CPython startup sequence"
 * PEP 489 "Multi-phase extension module initialization"
 * PEP 573 "Module State Access from C Extension Methods"
 
