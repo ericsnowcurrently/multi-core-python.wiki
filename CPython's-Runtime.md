@@ -67,9 +67,9 @@ Location Decision: ?
 
 **Motivations and Notes**
 
-****`atexit` module: executed when runtime ends, calling all exit functions that have been defined before runtime clean-up occurs. This should probably make use of (or emulate the same behavior) as how pending calls are processed.
+`atexit` module: executed when runtime ends, calling all exit functions that have been defined before runtime clean-up occurs. This should probably make use of (or emulate the same behavior) how pending calls are processed.
 
-`atexit` functions should be called at the end of the process, not interpreter. They also must be tied to the subinterpreter that owns the objects on which the exit functions must be called.
+`atexit` functions should be called at the end of the process, not the interpreter. They also must be tied to the subinterpreter that owns the objects on which the exit functions must be called.
 
 Related to
 
