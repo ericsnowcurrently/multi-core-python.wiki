@@ -81,3 +81,8 @@ Signal handlers are triggered through the main interpreter.  However, the regist
 ## Would it ever make sense for one interpreter to acquire another's GIL?
 
 ...
+
+## Are there any deadlock avoidance techniques worth pursuing?
+
+* fail blocking send (on channel) if no other interpreters attached (for recv)?
+* likewise for recv?
