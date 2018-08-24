@@ -158,6 +158,10 @@ options:
 4. gc?
   + allow one interpreter to manage others
 
+## PEP 554: Should `Interpreter` class support manipulating part of state?
+
+See the previous question for context.
+
 ## What per-interpreter items need any further attention?
 
 1. move pending calls to `PyThreadState`?
