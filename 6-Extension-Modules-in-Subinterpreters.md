@@ -9,6 +9,8 @@ While subinterpreters have been a part of CPython nearly as long as extension mo
 
  ...in extensions and libraries
 
+pyca/cryptography #2299: C extension init races under subinterpreters
+
 ### C-API
 
 e.g. GILState API
