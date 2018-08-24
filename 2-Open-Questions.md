@@ -77,3 +77,7 @@ options:
 ## How to ensure a signal handler runs in owning interpreter?
 
 Signal handlers are triggered through the main interpreter.  However, the registered functions should run in the interpreter where the function was created (i.e. the "owning" interpreter).  This is due to the isolation requirements of subinterpreters when they do not share the GIL: objects cannot be used outside their owning interpreter.
+
+## Would it ever make sense for one interpreter to acquire another's GIL?
+
+...
