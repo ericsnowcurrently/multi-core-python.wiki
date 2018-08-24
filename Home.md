@@ -6,7 +6,7 @@
 * (2017) Eric Snow on python-ideas: [Exposing CPython's subinterpreter C-API in the stdlib.](https://mail.python.org/pipermail/python-ideas/2017-May/045771.html)
 * (2018) Eric Snow at language summit: [Subinterpreter support for Python](https://lwn.net/Articles/754162/)
 
-## Interested Parties
+## Potentially Interested Parties
 
 * parallel programming folks (incl. scientific, numerical)
   + Dask
