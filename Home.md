@@ -5,3 +5,16 @@
 * (2016) Eric Snow blog: [Solving Multi-Core Python](http://ericsnowcurrently.blogspot.com/2016/09/solving-mutli-core-python.html)
 * (2017) Eric Snow on python-ideas: [Exposing CPython's subinterpreter C-API in the stdlib.](https://mail.python.org/pipermail/python-ideas/2017-May/045771.html)
 * (2018) Eric Snow at language summit: [Subinterpreter support for Python](https://lwn.net/Articles/754162/)
+
+## Interested Parties
+
+* parallel programming folks (incl. scientific, numerical)
+  + Dask
+  + multiprocessing
+* other Python implementors (incl. micropython, numba)
+* Trent Nelson (PyParallel)
+* folks that benefit from isolated threads (& opt-in sharing) in-process
+  + web (e.g. mod_wsgi)
+  + async web (e.g. HTTP/2, Django Channels)
+* Sarah Mount (python-csp)
+* folks interested in alternate concurrency model to threading, async
