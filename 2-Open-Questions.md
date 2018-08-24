@@ -84,5 +84,10 @@ Signal handlers are triggered through the main interpreter.  However, the regist
 
 ## Are there any deadlock avoidance techniques worth pursuing?
 
+* Go uses some
 * fail blocking send (on channel) if no other interpreters attached (for recv)?
 * likewise for recv?
+
+## In a Python with multiple active allocators, could we use pointer comparison/masking to find owning allocator?
+
+...
