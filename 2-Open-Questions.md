@@ -60,10 +60,14 @@ options:
 
 ## What per-interpreter state should be accessible from other interpreters?
 
-1. pending calls (e.g. for decref of shared objects)
+1. pending calls
+  + e.g. for decref of shared objects
 2. tracing?
+  + allow one interpreter to manage others
 3. atexit?
+  + allow one interpreter to manage others
 4. gc?
+  + allow one interpreter to manage others
 
 ## What per-interpreter items need any further attention?
 
