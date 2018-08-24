@@ -162,6 +162,7 @@ options:
 
 1. move pending calls to `PyThreadState`?
 2. also support per-thread tracing?
+3. should the recursion limit (see `PyRuntimeState.ceval.recursion_limit`) be per-interpreter?  both (global as default)?
 
 ## How to ensure a signal handler runs in owning interpreter?
 
