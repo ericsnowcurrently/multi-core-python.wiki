@@ -6,6 +6,7 @@
 * PEP 432
 * API examples
 * feedback
+* resources
 
 ## "interpreters" API
 
@@ -896,3 +897,145 @@ process and a good chunk of the message-passing problem goes away.
 
 * https://news.ycombinator.com/item?id=9862778
 * https://news.ycombinator.com/item?id=9866063
+
+## resources
+
+### Python concurrency
+* http://python-notes.curiousefficiency.org/en/latest/python3/questions_and_answers.html#but-but-surely-fixing-the-gil-is-more-important-than-fixing-unicode
+* https://www.youtube.com/watch?v=MCs5OvhV9S4
+
+### the GIL
+* https://mail.python.org/pipermail/python-3000/2007-May/007414.html
+* http://www.dabeaz.com/GIL/
+* https://github.com/RobSpectre/Notes/blob/master/PyCodeConf%202011/embracing_the_global_interpreter_lock-david_beazley.md
+* http://dabeaz.blogspot.com/2011/08/inside-look-at-gil-removal-patch-of.html
+* http://www.artima.com/forums/flat.jsp?forum=106&thread=214235
+* https://mail.python.org/pipermail/python-dev/2001-August/017099.html
+* https://docs.python.org/3/faq/library.html#what-kinds-of-global-value-mutation-are-thread-safe
+* http://programmers.stackexchange.com/questions/246823/early-attempt-to-remove-python-gil-resulted-in-bad-performance-why/247321#247321
+* http://functional-orbitz.blogspot.com/2012/07/so-pythonistas-you-want-to-get-rid-of.html
+* http://www.animats.com/papers/languages/pythonconcurrency.html
+* http://www.jeffknupp.com/blog/2012/03/31/pythons-hardest-problem/
+* http://blog.labix.org/2010/07/09/python-has-a-gil-and-lots-of-complainers
+* https://mail.python.org/pipermail/python-dev/2005-September/056452.html
+* http://www.snaplogic.com/blog/an-open-letter-to-guido-van-rossum-mr-rossum-tear-down-that-gil/
+* http://www.gossamer-threads.com/lists/python/dev/588920?do=post_view_threaded
+* http://www.sauria.com/twl/conferences/pycon2005/20050325/Python%20at%20Google.notes
+* http://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/?id=4ba8216cd90560bc402f52076f64d8546e8aefcb
+* http://en.wikipedia.org/wiki/Lock_(computer_science)#Granularity
+* http://lwn.net/Articles/640179/
+
+### subinterpreters
+* http://tech.blog.aknin.name/2010/05/26/pythons-innards-pystate/
+* http://blog.dscpl.com.au/2009/03/python-interpreter-is-not-created-for.html
+* http://www.whyfaq.com/questions/26323614/how-to-pass-args-to-embedded-python-sub-interpreter
+* http://www.curiousefficiency.org/posts/2012/07/volunteer-supported-free-threaded-cross.html
+* http://markmail.org/message/bt7pbkd7c27uraln
+* http://comments.gmane.org/gmane.comp.python.capi/5
+* https://docs.python.org/3.5/c-api/init.html
+* http://stackoverflow.com/questions/755070/what-is-the-purpose-of-the-sub-interpreter-api-in-cpython
+* http://bytes.com/topic/python/answers/793370-multiple-independent-python-interpreters-c-c-program
+* http://modpython.org/live/mod_python-3.3.1/doc-html/pyapi-interps.html
+* https://code.google.com/p/modwsgi/wiki/ProcessesAndThreading
+* http://emptysqua.re/blog/python-c-extensions-and-mod-wsgi/
+* https://github.com/ajdavis/python-sub-interpreter-demo/blob/master/main.c
+* http://www.gossamer-threads.com/lists/python/dev/1081497
+* https://plus.google.com/+BrettCannon/posts/KjRkktjowxA
+* https://www.sourceware.org/pthreads-win32/manual/pthread_key_create.html
+* https://www.python.org/dev/peps/pep-0432/
+* https://bitbucket.org/ncoghlan/cpython_sandbox/branches/compare/ncoghlan/cpython_sandbox:pep432_modular_bootstrap%0Dmirror/cpython:default#diff
+* https://bugs.python.org/issue8713
+* https://docs.python.org/3.5/c-api/capsule.html
+* http://bugs.python.org/issue21387
+
+### mod_wsgi
+* graham dumpleton
+* https://github.com/GrahamDumpleton/mod_wsgi
+* https://code.google.com/p/modwsgi/wiki/ProcessesAndThreading
+* http://blog.dscpl.com.au/2007/07/web-hosting-landscape-and-modwsgi.html
+* http://blog.dscpl.com.au/2007/03/reloading-of-python-code-into-web.html
+* https://github.com/GrahamDumpleton/mod_wsgi/blob/master/src/server/wsgi_interp.c
+* https://github.com/GrahamDumpleton/mod_wsgi/blob/develop/src/server/__init__.py
+
+### subprocess
+* https://docs.python.org/3/library/asyncio-subprocess.html#create-a-subprocess-high-level-api-using-process
+
+### memory management
+* http://users.cecs.anu.edu.au/~steveb/downloads/pdf/rc-ismm-2012.pdf
+
+### interpreter isolation
+* http://man7.org/linux/man-pages/man1/unshare.1.html
+* http://man7.org/linux/man-pages/man7/namespaces.7.html
+* https://msdn.microsoft.com/en-us/library/2bh4z9hs(v=vs.110).aspx
+* https://en.wikipedia.org/wiki/Process_isolation
+
+### Python implementations
+* https://hg.python.org/jython/file/bfa13b3a5553
+* https://github.com/micropython/micropython
+* https://bitbucket.org/pypy/pypy/src/default
+* https://github.com/IronLanguages/main/tree/ipy-2.7-maint/Languages/IronPython
+
+### other languages
+* http://doc.rust-lang.org/stable/book/
+* https://www.google.com/webhp?sourceid=chrome-instant&ion=1&espv=2&ie=UTF-8#q=goroutine%20deadlock
+* http://elixir-lang.org/
+* http://elixir-lang.org/docs/stable/elixir/
+
+### concurrency models
+* https://en.wikipedia.org/wiki/Concurrent_computing
+* https://en.wikipedia.org/?title=Actor_model
+* https://en.wikipedia.org/wiki/Actor_model_and_process_calculi_history#Early_work
+* http://tutorials.jenkov.com/java-concurrency/concurrency-models.html
+* http://java-is-the-new-c.blogspot.com/2014/01/comparision-of-different-concurrency.html
+* https://glyph.twistedmatrix.com/2014/02/unyielding.html
+
+### concurrency techniques
+* https://en.wikipedia.org/wiki/Compare-and-swap
+* http://preshing.com/20120612/an-introduction-to-lock-free-programming/
+* http://mintomic.github.io/lock-free/
+* http://mechanical-sympathy.blogspot.com/2013/08/lock-based-vs-lock-free-concurrent.html
+
+### practical concurrency
+* http://www.kegel.com/c10k.html
+
+### "message" passing
+* http://daniel.haxx.se/docs/poll-vs-select.html
+* https://docs.python.org/3.5/library/multiprocessing.html#exchanging-objects-between-processes
+* http://en.wikipedia.org/wiki/Tuple_space
+
+### CSP
+* http://www.erlang.org/doc/getting_started/conc_prog.html
+* http://golang.org/doc/effective_go.html#concurrency
+* http://en.wikipedia.org/wiki/Communicating_sequential_processes
+* http://www.usingcsp.com/cspbook.pdf
+* http://www.cs.ox.ac.uk/bill.roscoe/publications/68b.pdf
+* http://www.cs.ox.ac.uk/publications/books/concurrency/
+* http://en.wikipedia.org/wiki/Calculus_of_communicating_systems
+* https://github.com/futurecore/python-csp
+* http://python-csp.readthedocs.org/en/latest/
+* https://code.google.com/p/pycsp/
+* http://www.academia.edu/200936/CSP_as_a_Domain-Specific_Language_Embedded_in_Python_and_Jython
+* http://www.slideshare.net/snim2/pythoncsp-bringing-occam-to-python
+* http://www.wotug.org/paperdb/send_file.php?num=216
+* https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=5&cad=rja&uact=8&ved=0CEMQFjAE&url=http%3A%2F%2Fdl.acm.org%2Fcitation.cfm%3Fid%3D539036&ei=VmtRVeG-JNXsoATr_oCADg&usg=AFQjCNFiBIHEDEP9E8x6ftIb82YmxIZxCg&sig2=lV9_8OviVu9DzUsFPR6noA&bvm=bv.92885102,d.cGU
+* http://en.wikipedia.org/wiki/%CE%A0-calculus
+* https://groups.google.com/forum/#!msg/django-developers/mt1mTNvc0Ew/jx20a1bv7MMJ
+
+### distributed computing
+* https://www.google.com/webhp?sourceid=chrome-instant&ion=1&espv=2&ie=UTF-8#q=python%20multiprocessing%20network
+* http://eli.thegreenplace.net/2012/01/24/distributed-computing-in-python-with-multiprocessing
+* https://github.com/daleroberts/pypar
+* https://computing.llnl.gov/code/pdf/pyMPI.pdf
+* http://pympi.sourceforge.net/
+* https://pypi.python.org/pypi/Pyro4
+* https://news.ycombinator.com/item?id=9862263
+
+### immutability
+* https://ada.is/blog/2015/07/13/immutable/
+
+### other
+* https://docs.python.org/3.5/c-api/capsule.html
+* http://www.blachford.info/computer/articles/CellProgramming1.html
+* https://msdn.microsoft.com/en-us/library/2bh4z9hs(v=vs.110).aspx
+* ...(windows "application domains")
+* https://en.wikipedia.org/wiki/Application_domain
