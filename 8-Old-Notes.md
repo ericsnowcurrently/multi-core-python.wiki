@@ -146,6 +146,36 @@
 
 ## C-API
 
+### memory management
+(https://docs.python.org/3.5/c-api/memory.html)
+
+### reference counting
+(https://docs.python.org/3.5/c-api/refcounting.html)
+(https://docs.python.org/3.5/c-api/gcsupport.html)
+(https://docs.python.org/3.5/c-api/intro.html#objects-types-and-reference-counts)
+
+### import system
+(https://docs.python.org/3.5/c-api/import.html)
+(https://docs.python.org/3.5/c-api/module.html)
+* PyModule_GetState()
+* PyModule_GetDef()
+* PyModuleDef
+* PyModule_Create()
+* PyModule_Create2()
+* PyModuleDef_Init()
+* PyModuleDef_Slot
+* PyModule_FromDefAndSpec()
+* PyModule_FromDefAndSpec2()
+* PyModule_ExecDef()
+
+### other
+* Py_AddPendingCall()
+    * https://docs.python.org/3.5/c-api/intro.html#embedding-python
+    * https://docs.python.org/3.5/extending/index.html
+
+### key types
+* everything in https://hg.python.org/cpython/file/default/Include/pystate.h
+* enum `PyGILState_STATE`
 
 ## interp state
 
