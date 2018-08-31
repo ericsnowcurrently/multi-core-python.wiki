@@ -4,6 +4,7 @@
 * interp state
 * globals
 * PEP 432
+* API examples
 
 ## "interpreters" API
 
@@ -610,3 +611,27 @@ int Py_DebugFlag
 
 * https://www.python.org/dev/peps/pep-0432/
 * subinterpreters: https://www.python.org/dev/peps/pep-0432/#creating-and-configuring-subinterpreters
+
+## API Examples
+
+* asyncio.Task	
+* asyncio.Future	
+* concurrent.futures.Future		
+
+* multiprocessing.Queue	
+* multiprocessing.SimpleQueue	
+* multiprocessing.JoinableQueue	
+* queue.Queue	
+* queue.LIFOQueue	
+* queue.JoinableQueue	
+* asyncio.Queue	
+* asyncio.LIFOQueue	
+* asyncio.JoinableQueue	
+* asyncio.PriorityQueue	
+
+* threading.Thread	
+* multiprocessing.Process	
+
+* http://stackoverflow.com/questions/3033952/python-thread-pool-similar-to-the-multiprocessing-pool
+* https://docs.python.org/3/library/concurrent.futures.html
+* https://docs.python.org/3.5/library/threading.html#module-threading
