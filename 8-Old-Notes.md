@@ -607,3 +607,6 @@ int Py_DebugFlag
 * #define Py_LOCAL_INLINE(type)
 
 ## PEP 432
+
+* https://www.python.org/dev/peps/pep-0432/
+* subinterpreters: https://www.python.org/dev/peps/pep-0432/#creating-and-configuring-subinterpreters
