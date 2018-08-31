@@ -110,11 +110,28 @@ From email to @emilydmorehouse on 14 July 2018:
 
 * freelists
 * caches
-* static types
+* static types (& declarations, e.g. methods, structseq fields)
+    * these do not change under normal operation?
+    * wrap per interpreter?  resolve via a basic form of COW?
 * singletons
 * interned objects
 * `_Py_IDENTIFIER`
 * ...
+
+Also see: https://docs.python.org/3.5/c-api/init.html#process-wide-parameters
+
+block them? hide them? make them read-only?
+
+How handled in other languages that support multiple runtimes in a process? (lua? .net application domains?)
+
+https://msdn.microsoft.com/en-us/library/2bh4z9hs(v=vs.110).aspx
+
+## What to do about process-global resources?
+
+* open file desciptors
+* env vars
+* memory (e.g. malloc, Python allocators, etc.)
+* 
 
 ## How to deal with tracking interpreters at a global level?
 
