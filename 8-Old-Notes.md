@@ -1,3 +1,9 @@
+* "interpreters" API
+* API resources
+* C-API
+* interp state
+* globals
+* PEP 432
 
 ## "interpreters" API
 
@@ -65,3 +71,86 @@
 ...
 * associate with interpreter?
 * PyObject.ob_interp  (*PyInterpreterState)
+
+## API resources
+
+### prior art for interpreter management
+(https://docs.python.org/3.5/c-api/init.html)
+* "Py_Initialize()
+    * Ex()"
+* Py_IsInitialized()
+* Py_Finalize()
+* PyInterpreterState     (see below)
+* PyInterpreterState_New()
+* PyInterpreterState_Clear()
+* PyInterpreterState_Delete()
+* Py_NewInterpreter()
+* Py_EndInterpreter()
+* PyInterpreterState_Head()
+* PyInterpreterState_Next()
+* PyInterpreterState_ThreadHead()
+
+### prior art for thread management
+(https://docs.python.org/3.5/c-api/init.html)
+* PyThreadState     (see below)
+* PyEval_InitThreads()
+* PyEval_ThreadsInitialized()
+* PyEval_SaveThread()
+* PyEval_RestoreThread()
+* PyThreadState_Get()
+* PyThreadState_Swap()
+* PyEval_ReInitThreads()
+* PyGILState_Ensure()
+* PyGILState_Release()
+* PyGILState_GetThisThreadState()
+* PyGILState_Check()
+* PyThreadState_New()
+* PyThreadState_Clear()
+* PyThreadState_Delete()
+* PyThreadState_GetDict()
+* PyThreadState_SetAsyncExc()
+* PyEval_AcquireThread()
+* PyEval_ReleaseThread()
+* PyEval_AcquireLock()
+* PyEval_ReleaseLock()
+* PyThreadState_Next()
+
+### prior art for "run"
+(https://docs.python.org/3/library/runpy.html)
+* runpy.run_module(mod_name, init_globals=None, run_name=None, alter_sys=False)
+* runpy.run_path(path_name, init_globals=None, run_name=None)
+* runpy._run_module_as_main(mod_name, alter_argv=True)
+* runpy._run_module_code(code, init_globals=None, mod_name=None, mod_spec=None, pkg_name=None, script_name=None)
+* runpy._run_code(code, run_globals, init_globals=None, mod_name=None, mod_spec=None, pkg_name=None, script_name=None)
+
+(https://docs.python.org/3.5/c-api/veryhigh.html)
+* "PyRun_AnyFile()
+    * Flags()
+    * Ex()
+    * ExFlags()"
+* "PyRun_SimpleString()
+    * Flags()"
+* "PyRun_SimpleFile()
+    * Ex()
+    * ExFlags()"
+* "PyRun_InteractiveOne()
+    * Flags()"
+* "PyRun_InteractiveLoop()
+    * Flags()"
+* "PyRun_String()
+    * Flags()"
+* "PyRun_File()
+    * Flags()
+    * Ex()
+    * ExFlags()"
+
+## C-API
+
+
+## interp state
+
+
+## globals
+
+
+## PEP 432
