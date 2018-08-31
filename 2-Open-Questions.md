@@ -113,7 +113,7 @@ From email to @emilydmorehouse on 14 July 2018:
 * static types (& declarations, e.g. methods, structseq fields)
     * these do not change under normal operation?
     * wrap per interpreter?  resolve via a basic form of COW?
-* singletons
+* singletons (`None`, `Ellipsis`, etc.)
 * interned objects
 * `_Py_IDENTIFIER`
 * ...
