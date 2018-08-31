@@ -5,6 +5,7 @@
 * globals
 * PEP 432
 * API examples
+* feedback
 
 ## "interpreters" API
 
@@ -635,3 +636,263 @@ int Py_DebugFlag
 * http://stackoverflow.com/questions/3033952/python-thread-pool-similar-to-the-multiprocessing-pool
 * https://docs.python.org/3/library/concurrent.futures.html
 * https://docs.python.org/3.5/library/threading.html#module-threading
+
+## feedback
+
+### personal correspondence (Nick)
+
+```
+On the other hand (to Elixir), a "SubinterpreterExecutor" for concurrent.futures,
+and finally creating a "concurrent.pool" module with thread,
+subinterpreter and multiprocessing backends would likely cover that, so
+your mileage may vary.
+```
+```
+Having a clearer path forward to multi-core exploitation without
+serialisation and other IPC overhead that I can describe there will be a
+potentially significant factor in changing perception of python-dev's
+perception of the GIL problem.
+```
+```
+Threads aren't the problem, shared memory threading without appropriate
+access control primitives are the problem. Race conditions, especially
+around object life cycles, are the bane of both correctness *and*
+stability.
+
+Rust gets this right by strictly controlling object ownership: you can
+*hand over* a reference to another thread of control quite easily, but
+*sharing* a reference is harder (and strongly discouraged).
+```
+```
+zero-copy ownership based in-memory message passing system for
+communication between C++ state machines
+```
+```
+> You could also argue that in practice nearly all concurrent
+> programming is IO-bound and that asyncio solves that for us.  Recent
+> discussions (e.g. PEP 492) lead me to believe that it's not nearly
+> that simple.
+
+It's not, especially given the impact a single CPU bound thread can
+have on IO latency."""
+```
+```
+the model we should be aiming for is "the data storage separation of
+multiprocessing, with the low message passing overhead of threading".
+```
+```
+That gives us a lot more opportunity to create a hierarchical locking
+model where each interpreter has a Local Interpreter Lock with the
+characteristics of the GIL we know and love today, while the GIL itself
+becomes a read/write lock where some operations that span multiple
+interpreters still get serialised globally, but in the general case
+subinterpreters can run in separate threads completely independently of
+each other. This also gives us a path towards true multi-core threading
+*without* getting rid of reference counting first.
+
+There's also a potential connection to Petr's extension module loading
+PEP here, as we could exploit that to allow extension modules to opt out
+of being loaded in subinterpreters.
+```
+```
+The reason subinterpreters get my vote is because improving them along
+with improving embedding support in general has a host of beneficial
+effects independently of whether or not we succeed in eliminating the
+GIL.
+
+In particular, the improved embedding support acts as a potential
+carrot for the *animation* industry (particularly AutoDesk) to embark on
+the migration to Python 3, rather than relying solely on the stick of
+dropping Python 2 support.
+```
+```
+We know from PyPy's adoption challenges that C extension compatibility
+is non-negotiable, and from mod_wsgi that C extensions already kinda
+sorta work (in most cases) in the context of subinterpreters.
+```
+
+### personal correspondence (Brett)
+
+```
+it's memory copying + serialization vs lock issues. Keep it in the same
+process and a good chunk of the message-passing problem goes away.
+```
+
+### https://mail.python.org/pipermail/python-ideas/2015-June/034177.html
+
+* Yury Selivanov
+    * `+1 to an efficient way to share immutable objects`
+    * offer to help
+* Nathaniel Smith
+    * shared-nothing threads + explicit sharing mechanism
+    * concerns about backward-compat and memory safety
+* me
+    * initially: share only strictly immutable objects
+    * move refcounts to own table (memory page)
+    * freeze object graph
+* Devin Jeanpierre
+    * fork as an alternative
+    * atfork registration
+    * separate multiprocessing pickling from non-pickling code
+    * freeze refcounts prior to a fork
+    * multiprocessing.Value/Array as example
+    * anything to facilitate sharing objects between threads applies to procs
+    * +1 to an efficient way to share immutable objects
+* Chris Angelico
+    * disallow forking is too restrictive?
+* me
+    * only retrict os.fork()/multiprocessing
+    * we will start out restricted and ease restrictions from there
+* Nick
+    * subinterpreter support similar to JS web worker threads
+    * mod_wsgi already demonstrates that subinterpreters mostly just work
+    * extension modules can be problematic w/ subinterpreters
+    * keeping subinterpreters subordinate to main interpreter (a la main thread)
+    * ...simplifies designt and impl. aspects
+    * main interpreter can do things subinterpreters can't
+    * perhaps limit extension modules to main interpreter
+* Steven D'Aprano
+    * restriction on Task arg to only callables not Pythonic?
+    * reference to Armin Ronacher's blog post
+    * too much shared between interpreters?
+* me
+    * we should be able to kill the GIL per subinterpreter (if careful)
+* Nathaniel
+    * need at least hand-wavy example
+    * shared-nothing semantics limit options with mutable objects
+    * ...(deep copy or real transfer where sender no longer has object a la rust)
+    * requires self-contained object graph
+    * you already cannot legally modify Python immutable objects (e.g. tuple)
+    * C code is always *able* to break memory safety under shared-memory threading
+    * ...(just make it easy not to)
+    * refcounts and GC are a different matter
+* Nick
+    * half-heartedly pushing for this for years
+    * helping Graham investigate subinterpreter issues for years
+    * mod_wsgi teaches us that core mechanism of subinterpreters is good
+    * not that far off from ditching the GIL for subinterpreters
+    * worst-case is memcpy-based message passing (better than pickling)
+    * better: object-ownership-based system
+    * enough prior art that SMOE assertion is justified
+    * subinterpreters never exposed in Python because enough rough edges
+    * without Python API subinterpreters are harder to test (so buggier)
+    * without Python API subinterpreters are more CPython-specific
+    * 3 tasks
+        1. file off rough edges (incl. multi-Py-impl)
+        2. primitives for safe & efficient message passing
+        3. allow subinterpreters to truly execute in parallel on multi-core
+    * each of those is useful on its own
+    * allows incremental progress toward ultimate goal
+* Wes Turner
+    * http://zero-buffer.readthedocs.org/en/latest/api-reference/#zero_buffer.BufferView
+    * https://www.google.com/search?q=python+channels
+        * https://docs.python.org/2/library/asyncore.html#module-asyncore
+        * https://chan.readthedocs.org/en/latest/
+        * https://goless.readthedocs.org/en/latest/
+    * other approaches to the problem (with great APIs)
+        * http://celery.readthedocs.org/en/latest/userguide/canvas.html#chords
+        * http://discodb.readthedocs.org/en/latest/
+* Guido
+    * sounds like a good start
+    * strict read-only sharing easiest (limiting risks)
+    * refcounts still an issue
+    * what about class definitions and import modules?
+    * this is an important topic! (thanks for getting it started)
+* Antoine Pitrou
+    * memcopy for sharing not good enough (object graphs)
+* Antoine
+    * singleton objects and builtin types are shared (plus others in dark corners)
+    * memory allocator is shared
+* me
+    * look into an encapsulation for object graphs?
+* Stefan Behnel
+    * support API by which objects can opt in to sharing (e.g. numpy arrays)
+* Antoine
+    * what is the performance goal (relative to multiprocesing)?
+* Stefan
+    * PEP 489 is related
+    * Cython should be able to support subinterpreters fine
+* Nick
+    * aim for zero-copy speed for at least known immutable values (& PEP 3118).
+    * no slower than multiprocessing for anything.
+* Sturla Molden
+    * allow independent interpreters within same process
+    * one interpreter per thread (a la TCL and .NET)
+    * for multi-core subinterpreters don't help much?
+    * on POSIX fork is very fast + more efficient than serialization
+    * multiprocessing only slow due to Windows (no fork)
+    * you still eat the cost of starting up a subinterpreter + a thread
+    * multi-processing counts as multi-core
+    * why not just use IPC to share objects?
+    * IPC is fast
+    * MPI performs and scales better than OpenMP
+    * refcounts are false shares unless using multiple processes
+    * pickle makes multiprocessing slow, not IPC
+    * IPC: pipes, sockets/named pipes/shared memory
+    * shared memory just as fast as between subinterpreters?
+    * look for way to share objects between processes
+    * can't use simplified GIL API with subinterpeters (ctypes, cython)
+* Antoine
+    * API compatibility does not allow independent interpreters API
+    * complex and experimental topic: share graph of garbage-collected objects
+    * ...between independent processes
+    * PyGilState API is not subinterpreter-compatible
+    * ...(issue10915, issue15751)
+* Devin
+    * costly to initialize each subinterpreter (e.g. imports)
+    * fork (with shared memory) is faster and uses less memory
+    * subinterpreters *are* cross-platform
+    * serialization is why multiprocessing is slow, not IPC
+    * make is fast to share an object graph between independent executors
+    * shared memory is instantaneous? (POSIX)
+* Devin
+    * subinterpreters is practically the same thing as multiple processes
+    * be sure to satisfy the concerns of folks that actually run parallel code
+* Nick
+    * http://python-notes.curiousefficiency.org/en/latest/python3/multicore_python.html
+* Stefan
+    * C extension opt-in to not-protected-by-GIL on a per-function/method-basis
+* Nick
+    * avoid serialization through shared references to immutable objects
+    * ...(+ PEP 3118)
+    * folks are free to work on improving multiprocessing's IPC efficiency
+* Sturla
+    * shared memory can facilitate shared references with some low-level magic
+* Ron Adam
+    * instead of freezing, modify a flag or counter if something's mutated
+    * ...(turned off by default)
+    * opt in to immutability via a flag (within a block)
+* Andrew Barnert
+    * be less restrictive regarding forking within subinterpreters
+    * are builtins and sys.modules shared between subinterpreters?
+* Andrew
+    * allocate object graphs into the same memory page
+* Nick
+    * semantics of object sharing should be as if copied but avoid actually copying
+    * solve the problem for subinterpreters first because it is simpler
+* Nick
+    * prototype some of the public API ideas using Jython and Vert.x
+    * 2 layers: Python API + subinterpreter implementation
+* Greg Smith
+    * if fork from subinterpreter, child proc must not return control to Python
+* Greg
+    * subinterpreters have to re-import everything except extension modules
+    * refcount + COW interplay is costly
+    * subinterpreters currently similar to worker threads (amortize startup cost)
+* Nick
+    * PEP 432 will help with configuring and isolating subinterpreters
+* Nathaniel
+    * do some clever sharing to mitigate subinterpreter startup costs
+* Barry
+    * Emacs' unexec (during build preload a bunch of always-used immutable modules
+    * ...and freeze the state such that startup is much faster
+* Greg
+    * Barry's idea would have to work with hash randomization
+* Devin
+    * a patch to freeze refcounts before forking
+    * a patch to move refcounts to own pages
+
+### https://news.ycombinator.com/item?id=9861966
+
+* https://news.ycombinator.com/item?id=9862778
+* https://news.ycombinator.com/item?id=9866063
