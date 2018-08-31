@@ -202,3 +202,60 @@ Signal handlers are triggered through the main interpreter.  However, the regist
 ## In a Python with multiple active allocators, could we use pointer comparison/masking to find owning allocator?
 
 ...
+
+## benchmarking?
+
+...
+
+## relationship with async web (i.e. HTTP/2)?
+
+Andrew Godwin's Django Channels proposal:
+* https://gist.github.com/andrewgodwin/b3f826a879eb84a70625
+* https://twitter.com/ncoghlan_dev/status/610773738439643137?t=1&cn=bWVudGlvbg%3D%3D&sig=bd26c0bf2333b51ff97e1974d6f864651118d1e7&al=1&refsrc=email&iid=14e0f010f77847a89079b6e24369297e&autoactions=1434454781&uid=439418320&nid=4+1489
+
+Graham's thoughts:
+* https://github.com/python-web-sig/wsgi-ng/issues/12
+
+## Introduce PYTHON_MAX_CORES?
+
+* like Go
+
+## What to run in subinterpreters?
+
+* Just an event loop and associated tasks?
+
+## Follow the lead of Go?  (coroutines + threads when blocking)
+
+...
+
+## how do coroutines fit in?
+
+...
+
+## impact on single-threaded performance
+
+...
+
+## Issues with "multiple interpreters, single process" + C globals?
+
+* esp. C extensions
+* GIL protects a little
+* lack of C globals isolation between interpreters is a problem (modules imported in each)
+    * no namespaces :(
+* https://github.com/pyca/cryptography/issues/2299
+
+## sys modules is for main? current? all?
+
+...
+
+## How to handle closures? globals?
+
+...
+
+## ctypes/cffi + subinterpreters?
+
+...
+
+## Impact on profiling/tracing?
+
+...
