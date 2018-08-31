@@ -1,20 +1,36 @@
-* threading
-* asyncio
-* multiprocessing
-* fork
-* pyparallel
-* Dask
-* STM
-* nogil
-* Gilectomy
-* other attempts to remove the GIL
-* better concurrency primitives for threaded programming
-* add multi-core support to the asyncio event loop
-* improve documentation
-* Jython
-* IronPython
-* skython
-* fibers (Windows)
+* Python Features / Modules
+    * threading
+    * asyncio
+    * multiprocessing
+    * fork
+* Python Libraries / Projects
+    * Dask
+* Python Implementations
+    * Jython
+    * IronPython
+    * PyPy (STM)
+    * skython
+* CPython
+    * Gilectomy
+    * nogil
+    * other attempts to remove the GIL
+    * pyparallel
+* Programming Languages
+    * Go
+    * Rust
+    * Elixir
+    * Erlang
+    * C#
+    * Java
+    * Lua
+    * ...
+* Other
+    * better concurrency primitives for threaded programming
+    * add multi-core support to the asyncio event loop
+    * improve documentation
+    * fibers (Windows)
+    * other disciplines (esp. conceptual modeling, workflow analysis, etc.)...
+    * Knuth...
 
 ## threading
 
@@ -123,3 +139,30 @@ to quantify the problem we'd be aiming to solve.
 
 * http://stackoverflow.com/questions/796217/what-is-the-difference-between-a-thread-and-a-fiber
 * https://msdn.microsoft.com/en-us/library/windows/desktop/ms682661(v=vs.85).aspx
+
+## Go
+
+* primitives
+* concurrency model/implementation
+
+## Elixir
+
+```
+Elixir (aka Erlang that fits your brain) could be worth looking at on
+that front. While I think subinterpreters and a hierarchical locking
+model should form the technical foundation, that says very little about
+what the high level API should look like.
+
+--Nick
+```
+
+## Erlang
+
+```
+If I understand the heritage correctly, I believe Erlang is the origin
+of the message passing design I learned in that original C++ job.
+"Communicating sequential processes" is the backing domain from computer
+science theory.
+
+--Nick
+```
