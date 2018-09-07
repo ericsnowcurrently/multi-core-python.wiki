@@ -52,30 +52,30 @@ There are still a number of individuals with whom I'd like to speak regarding ho
 ## Concerns / Challenges
 
 1. someone has to do the work :)
-1. adds cognitive burden to Python users
+2. adds cognitive burden to Python users
     * some might see it as yet-another-concurrency-model-to-understand
-1. adds to Python's maintenance burden
-1. cost of per-interpreter state
+3. adds to Python's maintenance burden
+4. cost of per-interpreter state
     * subinterpreter startup is relatively expensive vs. multiprocessing (fork + COW)
     * per-interpreter state is relatively expensive vs. threads/multiprocessing
-1. no segfault isolation
-1. why not keep using threads/multiprocessing/async/etc.?
-1. could it break embedders that rely on GIL?
-1. won't subintpreters add extra burden on extension module authors?
-1. subinterpreters add unnecessary complexity to the CPython implementation?
-1. why not "just" get rid of the GIL?
+5. no segfault isolation
+6. why not keep using threads/multiprocessing/async/etc.?
+7. could it break embedders that rely on GIL?
+8. won't subinterpreters add extra burden on extension module authors?
+9. subinterpreters add unnecessary complexity to the CPython implementation?
+10. why not "just" get rid of the GIL?
 
 Rebuttals:
-1. ...
-1. ...
-1. ...
-1. ...
-1. ...
-1. ...
-1. ...
-1. ...
-1. ...
-1. ...
+1. I'm doing the work, albeit slowly, and others have volunteered to help.
+2. Every new feature adds to the cognitive burden on Python users.  This project does not add much and the benefits to Python users are significant.
+3. This is also true of every new feature.  Furthermore, the net change in maintenance burden should actually be a reduction since a lot of the work involved brings consistency to the runtime code.  PEP 554 will help normalize use of subinterpreters in the test suite.  Finally, most of this project will involve work that should be done regardless.  The remainder to actually facilitate multi-core subinterpreters is quite small.
+4. This will need to be addressed.  However, the extra costs involved are relatively small and should not impact most uses of subinterpreters.
+5. It's unclear where this would actually be a problem in practice.  However, dealing with segfaulting processes isn't a problem that's unique to subinterpreters...
+6. See the section below on concurrency models.
+7. I'd expect this to not be a problem.  We will likely still have a GIL for some operations.  Furthermore, if an embedder is using a single interpreter then nothing will change for them.
+8. It shouldn't.  Most extension modules will be unaffected by this project.  For those that are affected, there are a number of possible ways that we can avoid the problem.  Most significantly, extension module authors can indicate that they do not support subinterpreters.
+9. That ship sailed years ago.  We really no longer in a position to remove subinterpreters from the C-API.  Furthermore they are being used more frequently, including in major projects.  At this point we should fix broken corner cases, close gaps, and provide a Python API.
+10. Good luck with that. :)
 
 ## Concurrency Models
 
@@ -87,6 +87,7 @@ The various concurrency models in Python have strengths and weaknesses/deficienc
 * easy to cause problems that are hard to debug (e.g. race conditions)
 * coming from other languages, folks reach for threads
 * in data science (e.g. Dask), threshold where MPI (distributed) makes more sense than threads in ~3?
+* ...
 
 ### Multiprocessing (fork + COW)
 
@@ -97,6 +98,7 @@ The various concurrency models in Python have strengths and weaknesses/deficienc
 * in data science, multiprocessing doesn't really factor in (they either use threads or MPI)
 * Copy-On-Write benefits are mostly eliminated due to refcounting
 * \<Use cases vs multiprocessing>
+* ...
 
 ### IPC / Sockets
 
