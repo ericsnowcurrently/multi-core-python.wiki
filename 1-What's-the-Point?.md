@@ -23,6 +23,9 @@ The proposed solution will resolve both but requires effort and expands the lang
 * does not require substantial changes to CPython's code (subinterpreters already exist in C-API)
 * does not break backward compatibility for extension modules
 * does not negatively impact performance
+* subinterpreters have been part of the CPython C-API for over 20 years
+    * we're not ripping it out at this point
+    * current users of the C-API will benefit from a stdlib module
 
 ## Community Support and Feedback
 
