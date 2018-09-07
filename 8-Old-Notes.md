@@ -903,6 +903,7 @@ process and a good chunk of the message-passing problem goes away.
 ### Python concurrency
 * http://python-notes.curiousefficiency.org/en/latest/python3/questions_and_answers.html#but-but-surely-fixing-the-gil-is-more-important-than-fixing-unicode
 * https://www.youtube.com/watch?v=MCs5OvhV9S4
+* https://matthewrocklin.com/blog/
 
 ### the GIL
 * https://mail.python.org/pipermail/python-3000/2007-May/007414.html
