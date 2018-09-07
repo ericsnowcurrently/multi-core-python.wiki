@@ -1,6 +1,3 @@
-
-
-
 * problems to solve
     * deficiencies in existing concurrency models
     * CPython multi-core parallelism is stifled by the GIL
@@ -13,6 +10,7 @@
     * web requests (see mod_wsgi & JS web workers)
     * CPU-intensive code
     * general concurrency
+    * ...
 * justification
     * ...
 * motivation (for the feature; for the project?)
