@@ -34,24 +34,6 @@
     * other disciplines (esp. conceptual modeling, workflow analysis, etc.)...
     * Knuth...
 
-## threading
-
-* stdlib
-
-## asyncio
-
-* stdlib
-* coroutines
-
-## multiprocessing
-
-* fork (on windows...)
-* pickle for object sharing (due to windows?)
-
-## fork
-
-* ???
-
 ## pyparallel
 
 * Trent Nelson
