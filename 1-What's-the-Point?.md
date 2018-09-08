@@ -7,9 +7,9 @@ The proposed solution will resolve both but requires effort and expands the lang
 
 [Benefits](#benefits)  
 [Community Support and Feedback](#community-support-and-feedback)  
-[Concerns / Challenges](#concerns-challenges)  
+[Concerns / Challenges](#concerns--challenges)  
 [Concurrency Models](#concurrency-models)  
-[Why Subinterpreters?](#why-subinterpreters%3F)  
+[Why Subinterpreters?](#why-subinterpreters)  
 [More on Benefits](#more-on-benefits)
 
 ## Benefits
