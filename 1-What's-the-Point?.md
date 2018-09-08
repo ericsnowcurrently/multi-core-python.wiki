@@ -8,33 +8,28 @@ The proposed solution will resolve both but requires effort and expands the lang
 [Benefits](#benefits)  
 [Community Support and Feedback](#community-support-and-feedback)  
 [Concerns / Challenges](#concerns--challenges)  
-[Concurrency Models](#concurrency-models)  
-[Why Subinterpreters?](#why-subinterpreters)  
 [More on Benefits](#more-on-benefits)
 
 ## Benefits
 
-Here's a list.  Further elaboration is further down.
+Here's a summary ([further elaboration below](#more-on-benefits)):
 
 * true multi-core parallelism in CPython
 * human-friendly concurrency model
 * combines the benefits of threads (in-process) and multiprocessing (isolation)
-* requires secondary improvements to the runtime, leading to:
-    * better runtime performance
-    * better startup time
-    * more consistency in runtime, improving maintainability
-    * better discoverability in runtime code, improving maintainability
-    * improved isolation in runtime gives embedders less problems
-    * helps extension modules be more isolated/self-contained
-    * enables other runtime/language improvements
-* most of the secondary improvements stand on their own merits
+* prerequisites provide many secondary improvements
+    * most are worth doing regardless
+    * actual GIL-focused effort is relatively small
+* enables other runtime/language improvements
 * provides a low-level, thread-safe, in-process serialization mechanism for Python objects
 * does not require substantial changes to CPython's code (subinterpreters already exist in C-API)
 * does not break backward compatibility for extension modules
 * does not negatively impact performance
+    * runtime improvements should actually improve single-threaded performance
 * subinterpreters have been part of the CPython C-API for over 20 years
-    * we're not ripping it out at this point
-    * current users of the C-API will benefit from a stdlib module
+    * we're not ripping the feature out at this point
+    * serious projects are starting to use them
+    * current users of the subinterpreters C-API will benefit from a stdlib module
 * easier for debuggers to handle than multiple processes
 
 ## Community Support and Feedback
@@ -87,46 +82,112 @@ Rebuttals:
 9. That ship sailed years ago.  We really no longer in a position to remove subinterpreters from the C-API.  Furthermore they are being used more frequently, including in major projects.  At this point we should fix broken corner cases, close gaps, and provide a Python API.
 10. Good luck with that. :)
 
-## Concurrency Models
+## More on Benefits
 
-The various concurrency models in Python have strengths and weaknesses/deficiencies.  There's also a meaningful gap that subinterpreters can fill.
+### "true multi-core parallelism in CPython"
 
-### Threads
+This will help resolve concerns in the broader software community about Python's place in a multi-core world.  This is achieved through a mechanism (subinterpreters) that is easy to use and to reason about.
 
-* greatly impacted by the GIL
-* easy to cause problems that are hard to debug (e.g. race conditions)
-* coming from other languages, folks reach for threads
-* in data science (e.g. Dask), threshold where MPI (distributed) makes more sense than threads in ~3?
+### "human-friendly concurrency model"
+
+The model proposed in PEP 554 is inspired in large part by CSP (Hoare's "Communicating Sequential Processes", the inspiration for Go's concurrency model).  This works well for Python because subinterpreters map very well to CSP.
+
+Concurrency through CSP (and message-passing in general) is a fairly well-studied topic in computer science.  Certain aspects of the model lend themselves well to meaningful formal verification techniques.  It's highly likely that these can be applied to the use of subinterpreters.
+
+Prior art for CSP-derived concurrency models includes:
+* golang
+* JS web workers
 * ...
 
-### Multiprocessing (fork + COW)
+See ["Concurrency Models"](https://github.com/ericsnowcurrently/multi-core-python/wiki/7-Concurrency-Models) for more on the strengths and weaknesses of the different Python concurrency models.
 
-* to folks coming from other languages, multiprocessing seems like overkill/bad
-* leads to higher devops costs
-* large data + MP -> expensive serialization
-* fork start -> much undefined behavior (e.g. combine fork/threads)
-* in data science, multiprocessing doesn't really factor in (they either use threads or MPI)
-* Copy-On-Write benefits are mostly eliminated due to refcounting
-* \<Use cases vs multiprocessing>
-* ...
+### "combines the benefits of threads and multiprocessing"
 
-### IPC / Sockets
+* threads: in-process
+* multiprocessing: isolation
 
-* ...
+Threads are relatively efficient because they can share in-process resources, however their share-everything nature can cause problems (and CPython has the GIL).  Multiprocessing provides useful isolation between processes (and can leverage multiple cores), at the expense of some inefficiency and extra complexity.  (See ["Concurrency Models"](https://github.com/ericsnowcurrently/multi-core-python/wiki/7-Concurrency-Models).)
 
-## Why Subinterpreters?
+Subinterpreters essentially combine the benefits of both while minimizing the downsides.  Because they are in-process like threads they avoid a lot of the inefficiency of multiprocessing.  Because they are isolated (execution-wise) like multiprocessing they avoid the problems of thread-safety.  The relative complexity of subinterpreters is greatly reduced by a simple mechanism for explicitly sharing data/objects (optionally at a synchronization point).
 
-Why haven't folks been using subinterpreters, historically?
+Subinterpreters aren't quite as efficient as threads nor exactly as isolated as multiprocessing.  However, they're close enough to make them extremely useful.
 
-* mod_wsgi
+### "prerequisites provide many secondary improvements"
 
-Why are projects starting to use subinterpreters now?
+Most the work involved for this project centers on the runtime (and the existing subinterpreters C-API):
 
-* ceph
-* ???
+* clean up global runtime state
+* resolve known issues with runtime initialization & finalization
+* improve isolation of subinterpreters
+* fix subinterpreter bugs
+* help extension modules be more self-contained
+
+The whole effort may be further broken down into a number of [granular tasks](https://github.com/ericsnowcurrently/multi-core-python/projects)).  The majority of those tasks provide improvements that we want regardless of how they might facilitate the objectives of this project.  The remaining few tasks are those that move the GIL to per-interpreter state.
+
+Consequently, a significant side effect of this project is getting all the benefits of the secondary tasks:
+
+* better runtime speed
+* lower startup time
+* less memory usage
+* more consistency in runtime, improving maintainability
+* better discoverability in runtime code, improving maintainability
+* improved isolation in runtime gives embedders fewer problems
+* helps extension modules be more isolated/self-contained
+* enables other runtime/language improvements
+
+### "provides a low-level, thread-safe, in-process serialization mechanism for Python objects"
+
+The problem being solved here (for "message"-passing) is that of efficiently and safely sharing data (or even objects) between otherwise isolated threads-of-execution.  That's necessary for this project because to stop sharing the GIL subinterpreters cannot share any objects (mostly).
+
+For the proposed solution, PEP 554 introduces "channels", which are inspired by CSP and (somewhat) Go.  However, any approach taken to solve the underlying "sharing" problem should be useful in other problem spaces just as well as for subinterpreters (e.g. multi-process computing, traditional threads).
+
+### "does not require substantial changes to CPython's code"
+
+Subinterpreters have existed in the C-API for over 20 years.  This project is using that functionality and requires the following changes on top:
+
+* clean up the global runtime state (mostly already done)
+* move parts of the runtime state into the interpreter state (including the GIL)
+
+Nearly all relevant changes are isolated to the runtime-related code.  For the rest it's mostly a matter of changing references-to-the-runtime-state to references-to-the-current-interpreter-state.  Very little actual logic must change.
+
+### "does not break backward compatibility for extension modules"
+
+Extension modules will continue to work under a single interpreter without requiring any changes.  Likewise, when used under multiple interpreters very little will change: extensions that currently work should continue working without needing changes.
+
+### "does not negatively impact performance"
+
+...
+
+### "subinterpreters have been part of the CPython C-API for over 20 years"
+
+While subinterpreters have been a part of the C-API for over 2 decades, they haven't gotten a lot of attention from CPython core developers.  This is due to a number of reasons:
+
+* not a lot of known projects have used the feature (until recently, only mod_wsgi)
+* the relevant C-API isn't well known (nor well described)
+* the feature isn't as well tested as the rest of CPython and has some bugs (catch 22: since it isn't so well known)
+* the C-API docs make subinterpreters sound scary
+* not many core developers are familiar enough with the runtime code to dive in
+* some extension modules don't work right under subinterpreters
+
+However, we are not going to simply remove the feature from Python because:
+
+* the relevant code reflects the most sensible structure for managing the interpreter
+* it's a longstanding part of the public C-API (and stable ABI)
+* serious projects are already using them
+  * mod_wsgi
+  * OpenStack Ceph
+  * ...
+* usage has been increasing in the last several years
+
+Consequently, if folks are using subinterpreters then:
+* we should ensure it works correctly
+* subinterpreters C-API users would likely find a corresponding stdlib module useful 
+
+For reference, here's a rough look at who's using subinterpreters in the broader community (at any scale):
+
 * https://github.com/search?l=C%2B%2B&q=%22Py_NewInterpreter%28%29%22&type=Code
 * https://github.com/search?l=C&q=%22Py_NewInterpreter%28%29%22&type=Code
 
-## More on Benefits
+### "easier for debuggers to handle than multiple processes"
 
-...
+For subinterpreter support a debugger would essentially do the same thing they already do for threads.  For a debugger to support multiprocessing there's a *much* greater level of complexity involved.
