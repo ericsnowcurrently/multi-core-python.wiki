@@ -32,6 +32,8 @@ Here's a summary ([further elaboration below](#more-on-benefits)):
     * current users of the subinterpreters C-API will benefit from a stdlib module
 * easier for debuggers to handle than multiple processes
 
+Further details may also be found in PEP 554.
+
 ## Community Support and Feedback
 
 Since I started this project in 2014 (at the encouragement of Nick Coghlan), I've been confident that it's something people want.  However, I hadn't really solicited feedback/support until recently (other than on a few mailing list threads).
@@ -176,6 +178,7 @@ However, we are not going to simply remove the feature from Python because:
 * serious projects are already using them
   * mod_wsgi
   * OpenStack Ceph
+  * [JEP](https://github.com/ninia/jep)
   * ...
 * usage has been increasing in the last several years
 
