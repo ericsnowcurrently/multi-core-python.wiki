@@ -140,6 +140,9 @@ what the high level API should look like.
 --Nick
 ```
 
+Also:
+* https://medium.com/flatiron-labs/elixir-and-the-beam-how-concurrency-really-works-3cc151cddd61
+
 ## Erlang
 
 ```
