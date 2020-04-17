@@ -35,5 +35,5 @@ Until relatively recently the only publicly known uses of subinterpreters were:
 
 However, in the last few years there has been an increased usage:
 
-* OpenStack Ceph
-* ...
+* OpenStack Ceph (https://github.com/ceph/ceph/pull/14971, https://tracker.ceph.com/issues/21157)
+* JEP (https://github.com/ninia/jep/wiki/How-Jep-Works)
