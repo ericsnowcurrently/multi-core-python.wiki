@@ -1,3 +1,5 @@
+(Also see [the slides](https://docs.google.com/presentation/d/16M3v1sEOJO0xoMW9qupAzyPsYLfseeWv9zXXAMee4aE) for my lightning talk at the 2020 Python language summit.)
+
 ## Status Quo (pre-2015)
 
 While subinterpreters have been a part of C-Python for over 20 years, they haven't been heavily used.  This is in large part because they were only exposed in the C-API (not in the stdlib) and the feature was not widely publicized.  Furthermore, subinterpreters do not deal well with C global state.  All this led to several problems:
