@@ -78,7 +78,7 @@ These are all discussed in detail in [PEP 684](https://peps.python.org/pep-0684/
    * bonus:
       * [ ] ? explicitly mark actually const globals as const that currently aren't marked (listed in ignored.tsv)
       * [ ] ? support non-GCC, non-linux
-      * [ ] ? finish "c-analyzer.py data count"
+      * [ ] ? finish "c-analyzer.py data show" (from Tools/c-analyzer/table-file.py)
       * [ ] ? fix "c-analyzer.py data check" & add to CI
 * consolidate globals
    * [x] ...
