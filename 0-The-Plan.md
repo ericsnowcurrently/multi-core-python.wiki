@@ -22,7 +22,7 @@ We're aiming for 3.12 (feature freeze [currently May 2023](https://peps.python.o
          3. interpreter isolation (move most of those globals down to `PyInterpreterState`)
       b. solve main blockers (see "Main Blockers" below)
       c. add new C-API function/config for creating subinterpreters
-   2. move the GIL to `PyInterpreterState`
+   2. 💥move the GIL to PyInterpreterState💥
 * expose multiple interpreters via stdlib
    1. minimal stdlib module (or via concurrent.futures)
    2. mechanism for basic communication (and maybe simple sharing)
@@ -201,6 +201,7 @@ Analysis:
    * [ ] make tp_weaklist per-interpreter for static builtin types
    * [ ] move the global runtime config to `_PyRuntimeState` [gh-91120](https://github.com/python/cpython/issues/91120) [PR](https://github.com/python/cpython/pull/31771)
    * [ ] ...
+   * [ ] 💥**move the GIL to PyInterpreterState**💥
 
 ### Immortal Objects
 
