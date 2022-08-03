@@ -30,48 +30,67 @@ We're aiming for 3.12 (feature freeze [currently May 2023](https://peps.python.o
 * multi-interpreter support in extension modules
 ```
 
-The above is the essential work.  There is plenty of opportunity to optimize and expand from there.
+The above is the essential work.  There is plenty of opportunity to optimize and expand once the foundation is complete.
 
 
 ## Major Projects
 
-These are broken down in later sections.
-
+```
 * per-interpreter GIL (Eric, et al)
-* immortal objects (Eddie Elizondo) - solves "objects exposed by C-API"
-* incorporate mimalloc (Christian Heimes) - solves "per-interpreter vs. shared memory allocators"
+* prerequisites for per-interpreter GIL
+   * immortal objects (Eddie Elizondo) - solves "objects exposed by C-API"
+   * incorporate mimalloc (Christian Heimes) - solves "per-interpreter vs. shared memory allocators"
 * expose multiple interpreters via stdlib (Eric, et al)
 * multi-interpreter support in extension modules (Petr, et al)
+```
 
-
-## Per-interpreter GIL
+### Per-interpreter GIL
 
 (See [PEP 684](https://peps.python.org/pep-0684/).)
 
 * PEP 684
    * [x] write and publish
-   * [ ] python-dev discussion (pending one final round)
+   * [x] initial python-dev discussion
+   * [ ] final-ish edits
+   * [ ] final round of python-dev discussion
    * [ ] submit to steering council
-* immortal objects
-   * [ ] [PEP 683](https://peps.python.org/pep-0683/)
-   * [ ] PEP: python-dev discussion (pending one final round)
-   * [ ] PEP: submit to steering council
-   * [ ] implementation (mostly complete)
-* mimalloc
-   * [ ] ? PEP
-   * [ ] implementation (mostly complete)
-   * [ ] fix: fails to build with PGO
-   * [ ] fix: leaking large blocks
-   * [ ] fix: integration with memory profilers (valgrand, asan, etc.)
+* runtime improvements
+   * [x] clean up init (PEPs 432, 587)
+   * [x] add `_PyRuntimeState`
+   * [x] ...
+   * [ ] ...
 * consolidate globals
+   * [x] ...
    * [ ] (**not trivial**) deal with `_PyArgs_Parser`
    * [ ] ...
 * interpreter isolation
+   * [x] ...
    * [ ] (**not trivial**) address memory allocation API guarantees about the GIL
    * [ ] ...
 
+### Immortal Objects
 
-## Expose Multiple Interpreters via Stdlib
+(This is mostly Eddie Elizondo's project.)
+
+* [x] [PEP 683](https://peps.python.org/pep-0683/)
+* [x] initial python-dev discussion
+* [ ] final-ish edits (**Eddie**)
+* [ ] final round of python-dev discussion
+* [ ] PEP: submit to steering council
+* [ ] implementation (mostly complete)
+
+### mimalloc
+
+(This is mostly Christian Heimes' project.)
+
+* [ ] ? PEP
+* [x] working implementation
+* [x] connect with Daan (mimalloc creator)
+* [ ] fix: fails to build with PGO
+* [ ] fix: leaking large blocks (**Christian**)
+* [ ] fix: integration with memory profilers, especially valgrand, asan (**Daan**)
+
+### Expose Multiple Interpreters via Stdlib
 
 (See [PEP 554](https://peps.python.org/pep-0554/).)
 
@@ -90,8 +109,7 @@ These are broken down in later sections.
 * Python module
    * [ ] ...
 
-
-## Multi-interpreter Support in Extension Modules
+### Multi-interpreter Support in Extension Modules
 
 * [x] add per-interpreter module state (PEP 384)
 * [x] add per-interpreter init/fini (PEP 489)
