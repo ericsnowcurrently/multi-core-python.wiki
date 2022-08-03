@@ -18,14 +18,3 @@
   + async web (e.g. HTTP/2, Django Channels)
 * Sarah Mount (python-csp)
 * folks interested in alternate concurrency model to threading, async
-
-## Other Stuff
-
-<details>
-   <summary>hidden</summary>
-
-### TODO List
-
-...
-
-</details>
