@@ -253,10 +253,3 @@ Analysis:
 * [ ] determine how to help large extensions (reach out to numpy, cython)
 * [ ] (probably) add some new C-API to solve pain points
 * [ ] ...
-
-
-## Other
-
-### Subinterpreter Bugs
-
-* ...
