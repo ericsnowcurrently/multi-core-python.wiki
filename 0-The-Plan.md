@@ -39,6 +39,115 @@ These are all discussed in detail in [PEP 684](https://peps.python.org/pep-0684/
 * per-interpreter vs. shared memory allocators - solved by using mimalloc (a thread-safe, performant allocator)
 * impact on extension maintainers - solved with docs and by working directly with numpy, cython, etc.
 
+### Current Status Report (2022-08-03)
+
+* (Eric) PEP 384 - needs an update and final(?) round of discussion
+* (Eddie) PEP 383 - needs an update and final round of discussion
+* (Eric) PEP 554 - needs a serious update and maybe a significant change
+* (Eric) mimalloc - need to contact msvc team
+* mimalloc - need status updates on the other 2 blockers
+* (Eric) tp_subclasses/tp_weaklist will soon be per-interpreter for static builtin types
+* (Eric) moving the global runtime config to `_PyRuntimeState`, pending discussion with Victor
+* (Eric) starting work on `_PyArgsParser` fixes
+* we really need to enable the c-analyzer CI check
+* stdlib extension modules can be fixed now, per [PEP 687](https://peps.python.org/pep-0687/)
+* this includes multi-phase init, heap types, and not using `_Py_IDENTIFIER`
+
+#### remaining global variables
+
+<details>
+   <summary>expand</summary>
+
+```
+$ py3 Tools/c-analyzer/table-file.py Tools/c-analyzer/cpython/globals-to-fix.tsv
+ --------------------------------------------------
+  (328)       global objects to fix in core code
+          92      exported builtin types (C-API)
+   (15)           other exported builtin types
+          15          Not in a .h file:
+           2      private static builtin types
+           8      static builtin structseq
+         134      builtin exception types
+           9      singletons
+   (61)           cached - initialized once
+           1          manually cached PyUnicodeObject
+          54          _PyArg_Parser (holds tuple of strings)
+           1          holds strings
+           5          other
+    (7)           other
+           5          initialized once
+           2          state
+ --------------------------------------------------
+   (94)       global non-objects to fix in core code
+   (29)           initialized/set once
+           1          pre-allocated buffer
+          13          during init
+          15          lazy
+   (20)           unlikely to change after init (or main thread)
+          11          through C-API
+           4          REPL
+           5          handling C argv
+   (45)           state
+          15          allocator
+           2          pre-allocated memory
+           2          local buffer
+           2          linked list
+          24          other
+ --------------------------------------------------
+  (140)       global objects to fix in builtin modules
+          22      modules
+          49      static types
+    (5)           non-static types - initialized once
+           3          structseq types
+           2          exception types
+   (52)           cached - initialized once
+          52          _PyArg_Parser
+   (12)           other
+           6          initialized once
+           6          state
+ --------------------------------------------------
+   (23)       global non-objects to fix in builtin modules
+           8      initialized once
+          15      state
+ --------------------------------------------------
+  (540)       global objects to fix in extension modules
+          65      modules
+          78      static types
+   (34)           non-static types - initialized once
+           3          structseq types
+           6          heap types
+          25          exception types
+  (317)           cached - initialized once
+          18          _Py_IDENTIFIER (global)
+         149          _Py_IDENTIFIER (local)
+           1          _Py_static_string
+          12          manually cached PyUnicodeOjbect
+         124          _PyArg_Parser
+          13          other - during module init
+   (46)           other
+          31          initialized once
+          15          state
+ --------------------------------------------------
+   (65)       global non-objects to fix in extension modules
+   (36)           initialized once
+           2          pre-allocated buffer
+          34          other
+          29      state
+ --------------------------------------------------
+(total: 1190)
+```
+</details>
+
+Analysis:
+* the total, 1090, includes variables in core code, builtin modules, and stdlib extension modules
+* there would be 585 globals left to resolve, once all the extension modules are interpreter-compatible (PEP 687)
+* of those 585, 300 are static types (including all the builtin exceptions) and 9 are singletons, all of which will become immortal
+* there are also 22 globals holding module objects (in builtin modules)
+* of the remaining 254, 106 are uses of argument clinic's `_PyArg_Parser`, which we're working on sorting out
+* that leaves 148 globals, of which there are 32 objects and 116 non-objects
+* of the non-objects, 15 relate to the allocator (addressed with mimalloc) and 56 basically never change
+* that leaves us with 45 non-object globals holding some sort of mutable state, none of which are all that tricky
+
 
 ## Major Projects
 
@@ -87,6 +196,10 @@ These are all discussed in detail in [PEP 684](https://peps.python.org/pep-0684/
 * interpreter isolation
    * [x] ...
    * [ ] (**not trivial**) address memory allocator API guarantees about the GIL
+   * [x] add per-interpreter state for static builtin types
+   * [ ] make tp_subclasses per-interpreter for static builtin types
+   * [ ] make tp_weaklist per-interpreter for static builtin types
+   * [ ] move the global runtime config to `_PyRuntimeState` [gh-91120](https://github.com/python/cpython/issues/91120) [PR](https://github.com/python/cpython/pull/31771)
    * [ ] ...
 
 ### Immortal Objects
@@ -132,7 +245,7 @@ These are all discussed in detail in [PEP 684](https://peps.python.org/pep-0684/
 
 ### Multi-interpreter Support in Extension Modules
 
-* [x] add per-interpreter module state (PEP 384)
+* [x] add per-interpreter module state (PEPs 384 & 3121)
 * [x] add per-interpreter init/fini (PEP 489)
 * [x] fix module state deficiencies (PEPs ...)
 * [x] document how to implement support (PEP 630)
