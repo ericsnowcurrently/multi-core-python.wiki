@@ -19,10 +19,13 @@
 * Sarah Mount (python-csp)
 * folks interested in alternate concurrency model to threading, async
 
-## TODO List
+## Other Stuff
 
 <details>
-   <summary>expand</summary>
+   <summary>hidden</summary>
+
+### TODO List
 
 ...
+
 </details>
