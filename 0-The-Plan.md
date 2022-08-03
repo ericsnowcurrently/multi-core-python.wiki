@@ -17,11 +17,10 @@ We're aiming for 3.12 (feature freeze [currently May 2023](https://peps.python.o
 * per-interpreter GIL
    1. prerequisites (in no particular order)
       a. deal with global variables
-         1. consolidate globals (move (almost) all non-const globals to `_PyRuntimeState`)
-         2. interpreter isolation (move most of those globals down to `PyInterpreterState`)
-      b. solve big blockers
-         1. "objects exposed by C-API"
-         2. "per-interpreter vs. shared memory allocators"
+         1. tooling (identify globals; CI check)
+         2. consolidate globals (move (almost) all non-const globals to `_PyRuntimeState`)
+         3. interpreter isolation (move most of those globals down to `PyInterpreterState`)
+      b. solve main blockers (see "Main Blockers" below)
       c. add new C-API function/config for creating subinterpreters
    2. move the GIL to `PyInterpreterState`
 * expose multiple interpreters via stdlib
@@ -31,6 +30,14 @@ We're aiming for 3.12 (feature freeze [currently May 2023](https://peps.python.o
 ```
 
 The above is the essential work.  There is plenty of opportunity to optimize and expand once the foundation is complete.
+
+### Main Blockers
+
+These are all discussed in detail in [PEP 684](https://peps.python.org/pep-0684/).
+
+* objects exposed in public C-API - solved with immortal objects
+* per-interpreter vs. shared memory allocators - solved by using mimalloc (a thread-safe, performant allocator)
+* impact on extension maintainers - solved with docs and by working directly with numpy, cython, etc.
 
 
 ## Major Projects
@@ -59,13 +66,27 @@ The above is the essential work.  There is plenty of opportunity to optimize and
    * [x] add `_PyRuntimeState`
    * [x] ...
    * [ ] ...
+* tooling
+   * [x] ...
+   * [x] add Tools/c-analyzer
+   * [x] ...
+   * [ ] solve bugs with globals in Tools/c-analyzer/cpython/ignored.tsv that should have been auto-ignored
+   * [ ] ensure all globals are getting found
+   * [ ] improve error message for failed check
+   * [ ] improve CLI help
+   * [ ] enable CI check
+   * bonus:
+      * [ ] ? explicitly mark actually const globals as const that currently aren't marked (listed in ignored.tsv)
+      * [ ] ? support non-GCC, non-linux
+      * [ ] ? finish "c-analyzer.py data count"
+      * [ ] ? fix "c-analyzer.py data check" & add to CI
 * consolidate globals
    * [x] ...
    * [ ] (**not trivial**) deal with `_PyArgs_Parser`
    * [ ] ...
 * interpreter isolation
    * [x] ...
-   * [ ] (**not trivial**) address memory allocation API guarantees about the GIL
+   * [ ] (**not trivial**) address memory allocator API guarantees about the GIL
    * [ ] ...
 
 ### Immortal Objects
@@ -115,7 +136,9 @@ The above is the essential work.  There is plenty of opportunity to optimize and
 * [x] add per-interpreter init/fini (PEP 489)
 * [x] fix module state deficiencies (PEPs ...)
 * [x] document how to implement support (PEP 630)
-* [ ] determine how to help large extensions (e.g. numpy)
+* [ ] ? add the PEP 630 info to the C-API docs
+* [ ] determine how to help large extensions (reach out to numpy, cython)
+* [ ] (probably) add some new C-API to solve pain points
 * [ ] ...
 
 
