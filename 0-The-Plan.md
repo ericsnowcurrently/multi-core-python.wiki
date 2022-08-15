@@ -234,7 +234,7 @@ Analysis:
       * [x] pwd
       * [ ] ? sys
       * [x] time
-   * port stdlib extension modules (see PEP 687 and https://github.com/python/cpython/issues/84258)
+   * port stdlib extension modules (see [PEP 687](https://peps.python.org/pep-0687/) and [gh-84258](https://github.com/python/cpython/issues/84258))
       * [ ] _asyncio
       * [x] _bisect
       * [x] _blake2
