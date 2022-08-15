@@ -39,20 +39,19 @@ These are all discussed in detail in [PEP 684](https://peps.python.org/pep-0684/
 * per-interpreter vs. shared memory allocators - solved by using mimalloc (a thread-safe, performant allocator)
 * impact on extension maintainers - solved with docs and by working directly with numpy, cython, etc.
 
-### Current Status Report (2022-08-03)
+### Current Status Report (2022-08-15)
 
 <details>
    <summary>expand</summary>
 ...
 
 * (Eric) PEP 384 - needs an update and final(?) round of discussion
-* (Eddie) PEP 383 - needs an update and final round of discussion
+* (Eddie) PEP 383 - in final round of discussion
 * (Eric) PEP 554 - needs a serious update and maybe a significant change
 * (Eric) mimalloc - need to contact msvc team
 * mimalloc - need status updates on the other 2 blockers
-* (Eric) tp_subclasses/tp_weaklist will soon be per-interpreter for static builtin types
 * (Eric) moving the global runtime config to `_PyRuntimeState`, pending discussion with Victor
-* (Eric) starting work on `_PyArgsParser` fixes
+* (Eric) wrapping up `_PyArgsParser` fixes
 * we really need to enable the c-analyzer CI check
 * stdlib extension modules can be fixed now, per [PEP 687](https://peps.python.org/pep-0687/)
 * this includes multi-phase init, heap types, and not using `_Py_IDENTIFIER`
