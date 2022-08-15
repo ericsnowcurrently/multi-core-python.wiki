@@ -62,24 +62,24 @@ These are all discussed in detail in [PEP 684](https://peps.python.org/pep-0684/
 ```
 $ py3 Tools/c-analyzer/table-file.py Tools/c-analyzer/cpython/globals-to-fix.tsv
  --------------------------------------------------
-  (328)       global objects to fix in core code
+  (332)       global objects to fix in core code
           92      exported builtin types (C-API)
-   (15)           other exported builtin types
-          15          Not in a .h file:
+   (16)           other exported builtin types
+          16          Not in a .h file:
            2      private static builtin types
            8      static builtin structseq
          134      builtin exception types
            9      singletons
-   (61)           cached - initialized once
+   (64)           cached - initialized once
            1          manually cached PyUnicodeObject
-          54          _PyArg_Parser (holds tuple of strings)
+          57          _PyArg_Parser (holds tuple of strings)
            1          holds strings
            5          other
     (7)           other
            5          initialized once
            2          state
  --------------------------------------------------
-   (94)       global non-objects to fix in core code
+   (96)       global non-objects to fix in core code
    (29)           initialized/set once
            1          pre-allocated buffer
           13          during init
@@ -88,21 +88,20 @@ $ py3 Tools/c-analyzer/table-file.py Tools/c-analyzer/cpython/globals-to-fix.tsv
           11          through C-API
            4          REPL
            5          handling C argv
-   (45)           state
+   (47)           state
           15          allocator
            2          pre-allocated memory
            2          local buffer
            2          linked list
-          24          other
+          26          other
  --------------------------------------------------
-  (140)       global objects to fix in builtin modules
-          22      modules
-          49      static types
+  (128)       global objects to fix in builtin modules
+          53      static types
     (5)           non-static types - initialized once
            3          structseq types
            2          exception types
-   (52)           cached - initialized once
-          52          _PyArg_Parser
+   (58)           cached - initialized once
+          58          _PyArg_Parser
    (12)           other
            6          initialized once
            6          state
@@ -111,36 +110,33 @@ $ py3 Tools/c-analyzer/table-file.py Tools/c-analyzer/cpython/globals-to-fix.tsv
            8      initialized once
           15      state
  --------------------------------------------------
-  (540)       global objects to fix in extension modules
-          65      modules
-          78      static types
-   (34)           non-static types - initialized once
-           3          structseq types
-           6          heap types
-          25          exception types
-  (317)           cached - initialized once
-          18          _Py_IDENTIFIER (global)
-         149          _Py_IDENTIFIER (local)
-           1          _Py_static_string
-          12          manually cached PyUnicodeOjbect
-         124          _PyArg_Parser
+  (314)       global objects to fix in extension modules
+          55      static types
+   (23)           non-static types - initialized once
+           7          heap types
+          16          exception types
+  (200)           cached - initialized once
+          11          _Py_IDENTIFIER (global)
+          68          _Py_IDENTIFIER (local)
+           3          manually cached PyUnicodeOjbect
+         105          _PyArg_Parser
           13          other - during module init
-   (46)           other
-          31          initialized once
+   (36)           other
+          21          initialized once
           15          state
  --------------------------------------------------
-   (65)       global non-objects to fix in extension modules
-   (36)           initialized once
+   (53)       global non-objects to fix in extension modules
+   (24)           initialized once
            2          pre-allocated buffer
-          34          other
+          22          other
           29      state
  --------------------------------------------------
-(total: 1190)
+(total: 946)
 ```
 
 Analysis:
-* the total, 1090, includes variables in core code, builtin modules, and stdlib extension modules
-* there would be 585 globals left to resolve, once all the extension modules are interpreter-compatible (PEP 687)
+* the total, 946, includes variables in core code, builtin modules, and stdlib extension modules
+* there would be 585 globals left to resolve, once all the extension modules are multi-interpreter-compatible (PEP 687)
 * of those 585, 300 are static types (including all the builtin exceptions) and 9 are singletons, all of which will become immortal
 * there are also 22 globals holding module objects (in builtin modules)
 * of the remaining 254, 106 are uses of argument clinic's `_PyArg_Parser`, which we're working on sorting out
