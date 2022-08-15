@@ -332,8 +332,8 @@ Analysis:
 
 * [x] [PEP 683](https://peps.python.org/pep-0683/)
 * [x] initial python-dev discussion
-* [ ] final-ish edits (**Eddie**)
-* [ ] final round of python-dev discussion
+* [x] final-ish edits (**Eddie**)
+* [x] start final round of python-dev discussion
 * [ ] PEP: submit to steering council
 * [ ] implementation (mostly complete)
 
