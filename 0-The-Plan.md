@@ -178,7 +178,7 @@ Analysis:
    * [x] ...
    * [ ] ...
 * tooling
-   * [x] ...
+   * [x] ... (lots of stuff already done)
    * [x] add Tools/c-analyzer
    * [x] ...
    * [ ] solve bugs with globals in Tools/c-analyzer/cpython/ignored.tsv that should have been auto-ignored
@@ -192,16 +192,137 @@ Analysis:
       * [ ] ? finish "c-analyzer.py data show" (from Tools/c-analyzer/table-file.py)
       * [ ] ? fix "c-analyzer.py data check" & add to CI
 * consolidate globals
-   * [x] ...
-   * [ ] (**not trivial**) deal with `_PyArgs_Parser`
+   * [x] ... (lots of stuff already done)
    * [ ] ...
 * interpreter isolation
-   * [x] ...
+   * [x] ... (lots of stuff already done)
    * [ ] (**not trivial**) address memory allocator API guarantees about the GIL
    * [x] add per-interpreter state for static builtin types
-   * [ ] make tp_subclasses per-interpreter for static builtin types
-   * [ ] make tp_weaklist per-interpreter for static builtin types
+   * [x] make tp_subclasses per-interpreter for static builtin types
+   * [x] make tp_weaklist per-interpreter for static builtin types
+   * [ ] (**not trivial**) deal with `_PyArgs_Parser`
+   * [ ] deal with `_Py_IDENTIFIER()` in extension modules
    * [ ] move the global runtime config to `_PyRuntimeState` [gh-91120](https://github.com/python/cpython/issues/91120) [PR](https://github.com/python/cpython/pull/31771)
+   * port builtin modules (see Modules/config.c)
+      * [x] _abc
+      * [x] _ast
+      * [x] _codecs
+      * [x] _collections
+      * [x] _functools
+      * [x] _imp (Python/import.c)
+      * [ ] ? _io
+      * [x] _locale
+      * [x] _operator
+      * [x] _signal
+      * [x] _sre
+      * [x] _stat
+      * [x] _string (Objects/unicodeobject.c)
+      * [x] _symtable
+      * [x] _thread
+      * [x] _tokenize
+      * [ ] ? _tracemalloc
+      * [x] _warnings
+      * [x] _weakref
+      * [x] atexit
+      * [ ] ? builtins
+      * [x] errno
+      * [x] faulthandler
+      * [x] gc
+      * [x] itertools
+      * [x] marshal
+      * [x] posix
+      * [x] pwd
+      * [ ] ? sys
+      * [x] time
+   * port stdlib extension modules (see PEP 687 and https://github.com/python/cpython/issues/84258)
+      * [ ] _asyncio
+      * [x] _bisect
+      * [x] _blake2
+      * [x] _bz2
+      * [x] _contextvars
+      * [x] _crypt
+      * [x] _csv
+      * [ ] _ctypes
+      * [ ] _curses
+      * [x] _curses_panel
+      * [ ] _datetime
+      * [x] _dbm
+      * [ ] _decimal
+      * [ ] _elementtree
+      * [x] _gdbm
+      * [x] _hashlib
+      * [x] _heapq
+      * [x] _json
+      * [x] _lsprof
+      * [x] _lzna
+      * [x] _multibytecodec
+      * [x] _multiprocessing
+      * [x] _opcode
+      * [ ] _pickle
+      * [x] _posixshmem
+      * [x] _posixsubprocess
+      * [x] _queue
+      * [x] _random
+      * [x] _scproxy
+      * [x] _sqlite
+      * [x] _ssl
+      * [x] _statistics
+      * [x] _struct
+      * [ ] _tkinter
+      * [x] _typing
+      * [x] _uuid
+      * [x] _winapi
+      * [x] _zoneinfo
+      * [x] array
+      * [x] audioop
+      * [x] binascii
+      * [x] cmath
+      * [x] fcntl
+      * [x] grp
+      * [x] math
+      * [x] md5
+      * [x] mmap
+      * [x] nis
+      * [ ] ossaudiodev
+      * [x] pyexpat
+      * [ ] readline
+      * [x] resource
+      * [x] select
+      * [x] sha1
+      * [x] sha256
+      * [x] sha3
+      * [x] sha512
+      * [ ] socket
+      * [x] spwd
+      * [x] syslog
+      * [x] termios
+      * [x] unicodedata
+      * [x] zlib
+   * port test modules (maybe)
+      * [x] _ctypes_test
+      * [ ] _testbuffer
+      * [ ] _testcapi
+      * [ ] _testmultiphase
+      * [ ] _testimportmultiple
+      * [ ] _testinternalcapi
+      * [ ] _xxsubinterpreters
+      * [x] xxlimited
+      * [x] xxlimited_35
+      * [x] xxmodule
+      * [x] xxsubtype
+   * isolate stdlib extension modules (ported but still have globals)
+      * [ ] _lsprof (rotatingtree.c)
+      * [ ] _multibytecodec
+      * [ ] _ssl
+      * [ ] _zoneinfo
+      * [ ] array
+      * [ ] nis
+      * [ ] pyexpat
+      * [ ] syslog
+   * isolate test modules
+      * [ ] xxlimited_35
+      * [ ] xxmodule
+      * [ ] xxsubtype
    * [ ] ...
    * [ ] 💥**move the GIL to PyInterpreterState**💥
 
