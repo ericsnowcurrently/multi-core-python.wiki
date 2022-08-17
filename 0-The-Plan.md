@@ -175,7 +175,8 @@ Analysis:
 * tooling
    * [x] ... (lots of stuff already done)
    * [x] add Tools/c-analyzer
-   * [x] ...
+   * [ ] deal with the excluded files (in Tools/c-analyzer/cpython/_parser.py)
+   * [ ] deal with globals that should have been found but weren't (in Tools/c-analyzer/cpython/globals-to-fix.tsv)
    * [ ] solve bugs with globals in Tools/c-analyzer/cpython/ignored.tsv that should have been auto-ignored
    * [ ] ensure all globals are getting found
    * [ ] improve error message for failed check
