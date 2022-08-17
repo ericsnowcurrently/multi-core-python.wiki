@@ -51,7 +51,7 @@ These are all discussed in detail in [PEP 684](https://peps.python.org/pep-0684/
 * (Eric) mimalloc - need to contact msvc team
 * mimalloc - need status updates on the other 2 blockers
 * (Eric) moving the global runtime config to `_PyRuntimeState`, pending discussion with Victor
-* (Eric) wrapping up `_PyArgsParser` fixes
+* the total # of remaining globals dropped because we cleaned up the c-analyzer whitelist a bit and moved the `PyModuleDef` and `_PyArg_Parser` globals to the ignore list
 * we really need to enable the c-analyzer CI check
 * stdlib extension modules can be fixed now, per [PEP 687](https://peps.python.org/pep-0687/)
 * this includes multi-phase init, heap types, and not using `_Py_IDENTIFIER`
@@ -61,64 +61,59 @@ These are all discussed in detail in [PEP 684](https://peps.python.org/pep-0684/
 ```
 $ py3 Tools/c-analyzer/table-file.py Tools/c-analyzer/cpython/globals-to-fix.tsv
  --------------------------------------------------
-  (332)       global objects to fix in core code
+  (271)       global objects to fix in core code
           92      exported builtin types (C-API)
    (16)           other exported builtin types
           16          Not in a .h file:
            2      private static builtin types
            8      static builtin structseq
          134      builtin exception types
-           9      singletons
-   (64)           cached - initialized once
+           8      singletons
+    (5)           cached - initialized once
            1          manually cached PyUnicodeObject
-          57          _PyArg_Parser (holds tuple of strings)
            1          holds strings
-           5          other
-    (7)           other
-           5          initialized once
+           3          other
+    (6)           other
+           4          initialized once
            2          state
  --------------------------------------------------
-   (96)       global non-objects to fix in core code
-   (29)           initialized/set once
+  (109)       global non-objects to fix in core code
+   (46)           initialized/set once
            1          pre-allocated buffer
-          13          during init
-          15          lazy
+          31          during init
+           2          set by embedders during init
+          12          lazy
    (20)           unlikely to change after init (or main thread)
           11          through C-API
            4          REPL
            5          handling C argv
-   (47)           state
+   (43)           state
           15          allocator
            2          pre-allocated memory
            2          local buffer
            2          linked list
-          26          other
+          22          other
  --------------------------------------------------
-  (128)       global objects to fix in builtin modules
-          53      static types
-    (5)           non-static types - initialized once
-           3          structseq types
-           2          exception types
-   (58)           cached - initialized once
-          58          _PyArg_Parser
-   (12)           other
+   (58)       global objects to fix in builtin modules
+          45      static types
+   (13)           other
+           1          statically initializd pointer to static type
            6          initialized once
            6          state
  --------------------------------------------------
-   (23)       global non-objects to fix in builtin modules
-           8      initialized once
+   (21)       global non-objects to fix in builtin modules
+           6      initialized once
           15      state
  --------------------------------------------------
-  (314)       global objects to fix in extension modules
+  (207)       global objects to fix in extension modules
           55      static types
-   (23)           non-static types - initialized once
-           7          heap types
-          16          exception types
-  (200)           cached - initialized once
+   (21)           non-static types - initialized once
+           6          heap types
+          15          exception types
+   (95)           cached - initialized once
           11          _Py_IDENTIFIER (global)
           68          _Py_IDENTIFIER (local)
            3          manually cached PyUnicodeOjbect
-         105          _PyArg_Parser
           13          other - during module init
    (36)           other
           21          initialized once
@@ -130,18 +125,16 @@ $ py3 Tools/c-analyzer/table-file.py Tools/c-analyzer/cpython/globals-to-fix.tsv
           22          other
           29      state
  --------------------------------------------------
-(total: 946)
+(total: 719)
 ```
 
 Analysis:
-* the total, 946, includes variables in core code, builtin modules, and stdlib extension modules
-* there would be 585 globals left to resolve, once all the extension modules are multi-interpreter-compatible (PEP 687)
-* of those 585, 300 are static types (including all the builtin exceptions) and 9 are singletons, all of which will become immortal
-* there are also 22 globals holding module objects (in builtin modules)
-* of the remaining 254, 106 are uses of argument clinic's `_PyArg_Parser`, which we're working on sorting out
-* that leaves 148 globals, of which there are 32 objects and 116 non-objects
-* of the non-objects, 15 relate to the allocator (addressed with mimalloc) and 56 basically never change
-* that leaves us with 45 non-object globals holding some sort of mutable state, none of which are all that tricky
+* the total, 719, includes variables in core code, builtin modules, and stdlib extension modules
+* there would be 459 globals left to resolve, once all the extension modules are multi-interpreter-compatible (PEP 687)
+* of those 459, 297 are static types (including all the builtin exceptions) and 8 are singletons, all of which will become immortal
+* that leaves 162 globals, of which there are 24 objects and 130 non-objects
+* of the non-objects, 15 relate to the allocator (addressed with mimalloc) and 57 basically never change
+* that leaves us with 58 non-object globals holding some sort of mutable state, none of which are all that tricky
 
 </details>
 
