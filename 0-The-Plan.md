@@ -43,20 +43,40 @@ These are all discussed in detail in [PEP 684](https://peps.python.org/pep-0684/
 
 <details>
    <summary>expand</summary>
+
 ...
 
-* (Eric) PEP 384 - needs an update and final(?) round of discussion
-* (Eddie) PEP 383 - in final round of discussion
-* (Eric) PEP 554 - needs a serious update and maybe a significant change
+Recently completed:
+
+* ...
+
+In process:
+
+* (Eric) PEP 684 - moving the global runtime config to `_PyRuntimeState`, pending discussion with Victor
+* (Eddie) PEP 683 - in final round of discussion
 * (Eric) mimalloc - need to contact msvc team
 * mimalloc - need status updates on the other 2 blockers
-* (Eric) moving the global runtime config to `_PyRuntimeState`, pending discussion with Victor
-* the total # of remaining globals dropped because we cleaned up the c-analyzer whitelist a bit and moved the `PyModuleDef` and `_PyArg_Parser` globals to the ignore list
+* isolating extension modules
+* moving globals to _PyRuntimeState
+
+Upcoming:
+
+* (Eric) PEP 684 - implement new API, config, & capabilities/restrictions
+* (Eric) PEP 684 - needs an update and final(?) round of discussion
+* (Eric) PEP 683 - update C-API docs with clarifications about ref counts (in 3.11 too?)
+* (Eric) explore concurrent.futures alternative to PEP 554
+* (Eric) PEP 554 - needs a serious update and maybe a significant change
+* (Eric) open dialog with numpy/cython/etc. (new discourse channel)
+
+Other:
+
 * we really need to enable the c-analyzer CI check
 * stdlib extension modules can be fixed now, per [PEP 687](https://peps.python.org/pep-0687/)
 * this includes multi-phase init, heap types, and not using `_Py_IDENTIFIER`
 
 -- remaining global variables --
+
+(Note: the total # of remaining globals dropped significantly recently because we cleaned up the c-analyzer whitelist a bit and moved the `PyModuleDef` and `_PyArg_Parser` globals to the ignore list.)
 
 ```
 $ py3 Tools/c-analyzer/table-file.py Tools/c-analyzer/cpython/globals-to-fix.tsv
@@ -160,10 +180,15 @@ Analysis:
    * [ ] final-ish edits
    * [ ] final round of python-dev discussion
    * [ ] submit to steering council
+   * [ ] impl - move the global runtime config to `_PyRuntimeState` [gh-91120](https://github.com/python/cpython/issues/91120) [PR](https://github.com/python/cpython/pull/31771)
+   * [ ] impl - split out interpreter config
+   * [ ] impl - new API
+   * [ ] impl - restrictions
+   * [ ] impl - add new API
 * runtime improvements
    * [x] clean up init (PEPs 432, 587)
    * [x] add `_PyRuntimeState`
-   * [x] ...
+   * [x] ... (lots of stuff already done)
    * [ ] ...
 * tooling
    * [x] ... (lots of stuff already done)
@@ -180,7 +205,7 @@ Analysis:
       * [ ] ? support non-GCC, non-linux
       * [ ] ? finish "c-analyzer.py data show" (from Tools/c-analyzer/table-file.py)
       * [ ] ? fix "c-analyzer.py data check" & add to CI
-* consolidate globals
+* consolidate globals (see Tools/c-analyzer/cpython/globals-to-fix.tsv)
    * [x] ... (lots of stuff already done)
    * [ ] ...
 * interpreter isolation
@@ -189,9 +214,8 @@ Analysis:
    * [x] add per-interpreter state for static builtin types
    * [x] make tp_subclasses per-interpreter for static builtin types
    * [x] make tp_weaklist per-interpreter for static builtin types
-   * [ ] (**not trivial**) deal with `_PyArgs_Parser`
+   * [x] (**not trivial**) deal with `_PyArgs_Parser`
    * [ ] deal with `_Py_IDENTIFIER()` in extension modules
-   * [ ] move the global runtime config to `_PyRuntimeState` [gh-91120](https://github.com/python/cpython/issues/91120) [PR](https://github.com/python/cpython/pull/31771)
    * port builtin modules (see Modules/config.c)
       * [x] _abc, _ast, _codecs, _collections, _functools, _imp
       * [ ] ? _io
@@ -258,6 +282,7 @@ Analysis:
 * [x] start final round of python-dev discussion
 * [ ] PEP: submit to steering council
 * [ ] implementation (mostly complete)
+* [ ] update C-API docs with clarifications about ref counts (in 3.11 too?)
 
 ### mimalloc
 
@@ -277,9 +302,12 @@ Analysis:
 * PEP 554
    * [x] write and publish
    * [x] initial python-dev discussion
-   * [ ] simplify
+   * [ ] simplify (incl. moving "Deferred" section to some other doc)
    * [ ] further python-dev discussion
    * [ ] submit to steering council
+* alternative: concurrent.futures
+   * [ ] explore
+   * [ ] maybe write a PEP
 * extension module (low-level)
    * [x] implement interpreter management
    * [x] implement channels
