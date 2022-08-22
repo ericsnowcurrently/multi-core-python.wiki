@@ -56,6 +56,7 @@ In process:
 * (Eddie) PEP 683 - in final round of discussion
 * (Eric) mimalloc - need to contact msvc team
 * mimalloc - need status updates on the other 2 blockers
+* (Eric) open dialog with numpy/cython/etc. (new discourse channel)
 * isolating extension modules
 * moving globals to _PyRuntimeState
 
@@ -66,7 +67,6 @@ Upcoming:
 * (Eric) PEP 683 - update C-API docs with clarifications about ref counts (in 3.11 too?)
 * (Eric) explore concurrent.futures alternative to PEP 554
 * (Eric) PEP 554 - needs a serious update and maybe a significant change
-* (Eric) open dialog with numpy/cython/etc. (new discourse channel)
 
 Other:
 
