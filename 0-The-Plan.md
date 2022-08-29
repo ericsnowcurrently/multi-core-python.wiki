@@ -292,7 +292,7 @@ Analysis:
 * [x] working implementation
 * [x] connect with Daan (mimalloc creator)
 * [ ] fix: fails to build with PGO
-* [ ] fix: leaking large blocks (**Christian**)
+* [ ] fix: leaking large blocks (**Daan**)
 * [ ] fix: integration with memory profilers, especially valgrand, asan (**Daan**)
 
 ### Expose Multiple Interpreters via Stdlib
