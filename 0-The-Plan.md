@@ -291,7 +291,7 @@ Analysis:
 * [ ] ? PEP
 * [x] working implementation
 * [x] connect with Daan (mimalloc creator)
-* [ ] fix: fails to build with PGO
+* [x] fix: fails to build with PGO
 * [ ] fix: leaking large blocks (**Daan**)
 * [ ] fix: integration with memory profilers, especially valgrand, asan (**Daan**)
 
