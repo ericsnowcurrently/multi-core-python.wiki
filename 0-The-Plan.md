@@ -36,10 +36,10 @@ The above is the essential work.  There is plenty of opportunity to optimize and
 These are all discussed in detail in [PEP 684](https://peps.python.org/pep-0684/).
 
 * objects exposed in public C-API - solved with immortal objects
-* per-interpreter vs. shared memory allocators - solved by using mimalloc (a thread-safe, performant allocator)
+* per-interpreter vs. shared memory allocators - ~solved by using mimalloc (a thread-safe, performant allocator)~
 * impact on extension maintainers - solved with docs and by working directly with numpy, cython, etc.
 
-### Current Status Report (2022-08-22)
+### Current Status Report (2022-09-30)
 
 <details>
    <summary>expand</summary>
@@ -48,29 +48,29 @@ These are all discussed in detail in [PEP 684](https://peps.python.org/pep-0684/
 
 Recently completed:
 
-* ...
+* mimalloc - MSVC PGO problems are solved
+* mimalloc - unreleased memory concerns (mostly) resolved
 
 In process:
 
+* (Eddie) PEP 683 - waiting for updates (and benchmarks) before submitting to SC
+* (Eric) tooling - add c-analyzer CI check (globals)
+* (Eric) PEP 684 - round 2 of discussions
 * (Eric) PEP 684 - moving the global runtime config to `_PyRuntimeState`, pending discussion with Victor
-* (Eddie) PEP 683 - in final round of discussion
-* (Eric) mimalloc - need to contact msvc team
-* mimalloc - need status updates on the other 2 blockers
-* (Eric) open dialog with numpy/cython/etc. (new discourse channel)
+* (Daan) mimalloc - hooks for valgrind, clang ASAN, etc.
+* (Eric) discussion with numpy maintainers
 * isolating extension modules
 * moving globals to _PyRuntimeState
 
 Upcoming:
 
 * (Eric) PEP 684 - implement new API, config, & capabilities/restrictions
-* (Eric) PEP 684 - needs an update and final(?) round of discussion
 * (Eric) PEP 683 - update C-API docs with clarifications about ref counts (in 3.11 too?)
 * (Eric) explore concurrent.futures alternative to PEP 554
 * (Eric) PEP 554 - needs a serious update and maybe a significant change
 
 Other:
 
-* we really need to enable the c-analyzer CI check
 * stdlib extension modules can be fixed now, per [PEP 687](https://peps.python.org/pep-0687/)
 * this includes multi-phase init, heap types, and not using `_Py_IDENTIFIER`
 
@@ -81,52 +81,52 @@ Other:
 ```
 $ py3 Tools/c-analyzer/table-file.py Tools/c-analyzer/cpython/globals-to-fix.tsv
  --------------------------------------------------
-  (271)       global objects to fix in core code
+  (273)       global objects to fix in core code
           92      exported builtin types (C-API)
    (16)           other exported builtin types
           16          Not in a .h file:
-           2      private static builtin types
+           4      private static builtin types
            8      static builtin structseq
          134      builtin exception types
            8      singletons
     (5)           cached - initialized once
            1          manually cached PyUnicodeObject
-           1          holds strings
+           1          holds statically-initialized strings
            3          other
     (6)           other
            4          initialized once
            2          state
  --------------------------------------------------
-  (109)       global non-objects to fix in core code
-   (46)           initialized/set once
+  (117)       global non-objects to fix in core code
+   (49)           initialized/set once
            1          pre-allocated buffer
-          31          during init
+          33          during init
            2          set by embedders during init
-          12          lazy
+          13          lazy
    (20)           unlikely to change after init (or main thread)
           11          through C-API
            4          REPL
            5          handling C argv
-   (43)           state
+   (48)           state
           15          allocator
            2          pre-allocated memory
            2          local buffer
            2          linked list
-          22          other
+          27          other
  --------------------------------------------------
-   (58)       global objects to fix in builtin modules
+   (60)       global objects to fix in builtin modules
           45      static types
-   (13)           other
+   (15)           other
            1          statically initializd pointer to static type
-           6          initialized once
+           8          initialized once
            6          state
  --------------------------------------------------
    (21)       global non-objects to fix in builtin modules
            6      initialized once
           15      state
  --------------------------------------------------
-  (207)       global objects to fix in extension modules
-          55      static types
+  (225)       global objects to fix in extension modules
+          73      static types
    (21)           non-static types - initialized once
            6          heap types
           15          exception types
@@ -139,22 +139,22 @@ $ py3 Tools/c-analyzer/table-file.py Tools/c-analyzer/cpython/globals-to-fix.tsv
           21          initialized once
           15          state
  --------------------------------------------------
-   (53)       global non-objects to fix in extension modules
-   (24)           initialized once
+   (74)       global non-objects to fix in extension modules
+   (45)           initialized once
            2          pre-allocated buffer
-          22          other
+          43          other
           29      state
  --------------------------------------------------
-(total: 719)
+(total: 770)
 ```
 
 Analysis:
-* the total, 719, includes variables in core code, builtin modules, and stdlib extension modules
-* there would be 459 globals left to resolve, once all the extension modules are multi-interpreter-compatible (PEP 687)
-* of those 459, 297 are static types (including all the builtin exceptions) and 8 are singletons, all of which will become immortal
-* that leaves 162 globals, of which there are 24 objects and 130 non-objects
-* of the non-objects, 15 relate to the allocator (addressed with mimalloc) and 57 basically never change
-* that leaves us with 58 non-object globals holding some sort of mutable state, none of which are all that tricky
+* the total, 770, includes variables in core code, builtin modules, and stdlib extension modules
+* there would be 471 globals left to resolve, once all the extension modules are multi-interpreter-compatible (PEP 687)
+* of those 471, 299 are static types (including all the builtin exceptions) and 8 are singletons, all of which will become immortal
+* that leaves 164 globals, of which there are 26 objects and 138 non-objects
+* of the non-objects, 15 relate to the allocator (which needs special attention) and 75 basically never change
+* that leaves us with 48 non-object globals holding some sort of mutable state, none of which are all that tricky
 
 </details>
 
@@ -165,9 +165,10 @@ Analysis:
 * per-interpreter GIL (Eric, et al)
 * prerequisites for per-interpreter GIL
    * immortal objects (Eddie Elizondo) - solves "objects exposed by C-API"
-   * incorporate mimalloc (Christian Heimes) - solves "per-interpreter vs. shared memory allocators"
+   * ~incorporate mimalloc (Christian Heimes) - solves "per-interpreter vs. shared memory allocators"~
 * expose multiple interpreters via stdlib (Eric, et al)
 * multi-interpreter support in extension modules (Petr, et al)
+* runtime state improvements, incl. init/fini (Eric, Victor, Nick, et al)
 ```
 
 ### Per-interpreter GIL
@@ -194,7 +195,7 @@ Analysis:
    * [x] ... (lots of stuff already done)
    * [x] add Tools/c-analyzer
    * [ ] deal with the excluded files (in Tools/c-analyzer/cpython/_parser.py)
-   * [ ] deal with globals that should have been found but weren't (in Tools/c-analyzer/cpython/globals-to-fix.tsv)
+   * [x] deal with globals that should have been found but weren't (in Tools/c-analyzer/cpython/globals-to-fix.tsv)
    * [ ] solve bugs with globals in Tools/c-analyzer/cpython/ignored.tsv that should have been auto-ignored
    * [ ] ensure all globals are getting found
    * [ ] improve error message for failed check
@@ -277,11 +278,14 @@ Analysis:
 (This is mostly Eddie Elizondo's project.)
 
 * [x] [PEP 683](https://peps.python.org/pep-0683/)
+* [x] initial implementation (**Eddie**)
 * [x] initial python-dev discussion
+* [x] saturated refcounts
 * [x] final-ish edits (**Eddie**)
 * [x] start final round of python-dev discussion
+* [ ] final impl adjustments for <2% (**Eddie**)
 * [ ] PEP: submit to steering council
-* [ ] implementation (mostly complete)
+* [ ] finish implementation
 * [ ] update C-API docs with clarifications about ref counts (in 3.11 too?)
 
 ### mimalloc
@@ -292,7 +296,7 @@ Analysis:
 * [x] working implementation
 * [x] connect with Daan (mimalloc creator)
 * [x] fix: fails to build with PGO
-* [ ] fix: leaking large blocks (**Daan**)
+* [x] fix: leaking large blocks (**Daan**)
 * [ ] fix: integration with memory profilers, especially valgrand, asan (**Daan**)
 
 ### Expose Multiple Interpreters via Stdlib
