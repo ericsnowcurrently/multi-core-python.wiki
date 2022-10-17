@@ -283,8 +283,8 @@ Analysis:
 * [x] saturated refcounts
 * [x] final-ish edits (**Eddie**)
 * [x] start final round of python-dev discussion
-* [ ] final impl adjustments for <2% (**Eddie**)
-* [ ] PEP: submit to steering council
+* [x] final impl adjustments for <2% (**Eddie**)
+* [x] PEP: submit to steering council
 * [ ] finish implementation
 * [ ] update C-API docs with clarifications about ref counts (in 3.11 too?)
 
