@@ -232,30 +232,32 @@ Analysis:
       * [x] _bisect, _blake2, _bz2, _contextvars, _crypt, _csv
       * [ ] _ctypes
       * [ ] _curses
-      * [x] _curses_panel
+      * [ ] _curses_panel
       * [ ] _datetime
       * [x] _dbm
       * [ ] _decimal
       * [ ] _elementtree
       * [x] _gdbm, _hashlib, _heapq, _json, _lsprof, _lzna, _multibytecodec, _multiprocessing, _opcode
       * [ ] _pickle
-      * [x] _posixshmem, _posixsubprocess, _queue, _random, _scproxy, _sqlite, _ssl, _statistics, _struct
+      * [x] _posixshmem, _posixsubprocess, _queue, _random, _scproxy, _sqlite
+      * [ ] _socket
+      * [ ] _ssl
+      * [x] _statistics, _struct
       * [ ] _tkinter
       * [x] _typing, _uuid, _winapi, _zoneinfo, array, audioop, binascii, cmath, fcntl, grp, math, md5, mmap, nis
       * [ ] ossaudiodev
       * [x] pyexpat
       * [ ] readline
       * [x] resource, select, sha1, sha256, sha3, sha512
-      * [ ] socket
       * [x] spwd, syslog, termios, unicodedata, zlib
    * port test modules (maybe)
       * [x] _ctypes_test
       * [ ] _testbuffer
       * [ ] _testcapi
-      * [ ] _testmultiphase
       * [ ] _testimportmultiple
       * [ ] _testinternalcapi
       * [ ] _xxsubinterpreters
+      * [ ] _xxtestfuzz
       * [x] xxlimited, xxlimited_35, xxmodule, xxsubtype
    * isolate stdlib extension modules (ported but still have globals)
       * [ ] _lsprof (rotatingtree.c)
@@ -267,6 +269,7 @@ Analysis:
       * [ ] pyexpat
       * [ ] syslog
    * isolate test modules
+      * [ ] _testmultiphase
       * [ ] xxlimited_35
       * [ ] xxmodule
       * [ ] xxsubtype
