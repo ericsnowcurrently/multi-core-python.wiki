@@ -217,61 +217,73 @@ Analysis:
    * [x] make tp_weaklist per-interpreter for static builtin types
    * [x] (**not trivial**) deal with `_PyArgs_Parser`
    * [ ] deal with `_Py_IDENTIFIER()` in extension modules
-   * port builtin modules (see Modules/config.c)
-      * [x] _abc, _ast, _codecs, _collections, _functools, _imp
-      * [ ] ? _io
-      * [x] _locale, _operator, _signal, _sre, _stat, _string, _symtable, _thread, _tokenize
-      * [ ] ? _tracemalloc
-      * [x] _warnings, _weakref, atexit
-      * [ ] ? builtins
-      * [x] errno, faulthandler, gc, itertools, marshal, posix, pwd
-      * [ ] ? sys
-      * [x] time
-   * port stdlib extension modules (see [PEP 687](https://peps.python.org/pep-0687/) and [gh-84258](https://github.com/python/cpython/issues/84258))
-      * [ ] _asyncio
-      * [x] _bisect, _blake2, _bz2, _contextvars, _crypt, _csv
-      * [ ] _ctypes
-      * [ ] _curses
-      * [ ] _datetime
-      * [x] _dbm
-      * [ ] _decimal
-      * [ ] _elementtree
-      * [x] _gdbm, _hashlib, _heapq, _json, _lsprof, _lzna, _multibytecodec, _multiprocessing, _opcode
-      * [ ] _pickle
-      * [x] _posixshmem, _posixsubprocess, _queue, _random, _scproxy, _sqlite
-      * [ ] _socket
-      * [x] _statistics, _struct
-      * [ ] _tkinter
-      * [x] _typing, _uuid, _winapi, _zoneinfo, array, audioop, binascii, cmath, fcntl, grp, math, md5, mmap, nis
-      * [ ] ossaudiodev
-      * [x] pyexpat
-      * [ ] readline
-      * [x] resource, select, sha1, sha256, sha3, sha512
-      * [x] spwd, syslog, termios, unicodedata, zlib
-   * port test modules (maybe)
-      * [x] _ctypes_test
-      * [ ] _testbuffer
-      * [ ] _testcapi
-      * [ ] _testimportmultiple
-      * [ ] _testinternalcapi
-      * [ ] _xxsubinterpreters
-      * [ ] _xxtestfuzz
-      * [x] xxlimited, xxlimited_35, xxmodule, xxsubtype
-   * isolate stdlib extension modules (ported but still have globals)
-      * [ ] _curses_panel
-      * [ ] _lsprof (rotatingtree.c)
-      * [ ] _multibytecodec
-      * [ ] _ssl
-      * [ ] _zoneinfo
-      * [ ] array
-      * [ ] nis
-      * [ ] pyexpat
-      * [ ] syslog
-   * isolate test modules
-      * [ ] _testmultiphase
-      * [ ] xxlimited_35
-      * [ ] xxmodule
-      * [ ] xxsubtype
+   * port modules
+      * (`grep -l PyMODINIT_FUNC {Python,Modules}/**/*.c | xargs grep -L PyModuleDef_Init`)
+      * builtin modules (see Modules/config.c)
+         * [x] _abc, _ast, _codecs, _collections, _functools, _imp
+         * [ ] ? _io
+         * [x] _locale, _operator, _signal, _sre, _stat, _string, _symtable, _thread, _tokenize
+         * [ ] ? _tracemalloc
+         * [x] _warnings, _weakref, atexit
+         * [ ] ? builtins
+         * [x] errno, faulthandler, gc, itertools, marshal, posix, pwd
+         * [ ] ? sys
+         * [x] time
+      * stdlib extension modules (see [PEP 687](https://peps.python.org/pep-0687/) and [gh-84258](https://github.com/python/cpython/issues/84258))
+         * [ ] _asyncio
+         * [x] _bisect, _blake2, _bz2, _contextvars, _crypt, _csv
+         * [ ] _ctypes
+         * [ ] _curses
+         * [x] _curses_panel
+         * [ ] _datetime
+         * [x] _dbm
+         * [ ] _decimal
+         * [ ] _elementtree
+         * [x] _gdbm, _hashlib, _heapq, _json, _lsprof, _lzna
+         * [ ] _msi
+         * [x] _multibytecodec, _multiprocessing, _opcode
+         * [ ] _pickle
+         * [x] _posixshmem, _posixsubprocess, _queue, _random, _scproxy, _sqlite
+         * [ ] _socket
+         * [x] _ssl, _statistics, _struct
+         * [ ] _tkinter
+         * [x] _typing, _uuid, _winapi, _zoneinfo
+         * [x] array, audioop, binascii, cmath, fcntl, grp, math, md5, mmap
+         * [ ] msvcrt
+         * [x] nis
+         * [ ] ossaudiodev
+         * [x] pyexpat
+         * [ ] readline
+         * [x] resource, select, sha1, sha256, sha3, sha512
+         * [x] spwd, syslog, termios, unicodedata
+         * [ ] winreg
+         * [ ] winsound
+         * [x] zlib
+      * test modules (maybe)
+         * [x] _ctypes_test
+         * [ ] _testbuffer
+         * [ ] _testcapi
+         * [ ] _testimportmultiple
+         * [ ] _testinternalcapi
+         * [ ] _xxsubinterpreters
+         * [ ] _xxtestfuzz
+         * [x] xxlimited, xxlimited_35, xxmodule, xxsubtype
+   * isolate modules (ported but still have globals)
+      * stdlib extension modules
+         * [ ] _curses_panel
+         * [ ] _lsprof (rotatingtree.c)
+         * [ ] _multibytecodec
+         * [ ] _ssl
+         * [ ] _zoneinfo
+         * [ ] array
+         * [ ] nis
+         * [ ] pyexpat
+         * [ ] syslog
+      * test modules
+         * [ ] _testmultiphase
+         * [ ] xxlimited_35
+         * [ ] xxmodule
+         * [ ] xxsubtype
    * [ ] ...
    * [ ] 💥**move the GIL to PyInterpreterState**💥
 
