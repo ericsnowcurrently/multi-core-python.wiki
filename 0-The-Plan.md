@@ -232,7 +232,6 @@ Analysis:
       * [x] _bisect, _blake2, _bz2, _contextvars, _crypt, _csv
       * [ ] _ctypes
       * [ ] _curses
-      * [ ] _curses_panel
       * [ ] _datetime
       * [x] _dbm
       * [ ] _decimal
@@ -241,7 +240,6 @@ Analysis:
       * [ ] _pickle
       * [x] _posixshmem, _posixsubprocess, _queue, _random, _scproxy, _sqlite
       * [ ] _socket
-      * [ ] _ssl
       * [x] _statistics, _struct
       * [ ] _tkinter
       * [x] _typing, _uuid, _winapi, _zoneinfo, array, audioop, binascii, cmath, fcntl, grp, math, md5, mmap, nis
@@ -260,6 +258,7 @@ Analysis:
       * [ ] _xxtestfuzz
       * [x] xxlimited, xxlimited_35, xxmodule, xxsubtype
    * isolate stdlib extension modules (ported but still have globals)
+      * [ ] _curses_panel
       * [ ] _lsprof (rotatingtree.c)
       * [ ] _multibytecodec
       * [ ] _ssl
