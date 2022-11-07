@@ -181,11 +181,12 @@ Analysis:
    * [ ] final-ish edits
    * [ ] final round of python-dev discussion
    * [ ] submit to steering council
-   * [ ] impl - move the global runtime config to `_PyRuntimeState` [gh-91120](https://github.com/python/cpython/issues/91120) [PR](https://github.com/python/cpython/pull/31771)
-   * [ ] impl - split out interpreter config
-   * [ ] impl - new API
-   * [ ] impl - restrictions
-   * [ ] impl - add new API
+   * implementation [gh-99113](https://github.com/python/cpython/issues/99113)
+      * [ ] impl - move the global runtime config to `_PyRuntimeState` [gh-91120](https://github.com/python/cpython/issues/91120) [PR](https://github.com/python/cpython/pull/31771)
+      * [ ] impl - split out interpreter config
+      * [ ] impl - new API
+      * [ ] impl - restrictions
+      * [ ] impl - add new API
 * runtime improvements
    * [x] clean up init (PEPs 432, 587)
    * [x] add `_PyRuntimeState`
