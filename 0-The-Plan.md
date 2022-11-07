@@ -215,6 +215,7 @@ Analysis:
 * interpreter isolation
    * [x] ... (lots of stuff already done)
    * [ ] (**not trivial**) address memory allocator API guarantees about the GIL
+   * [ ] move the allocators (https://github.com/ericsnowcurrently/cpython/tree/per-interpreter-alloc)
    * [x] add per-interpreter state for static builtin types
    * [x] make tp_subclasses per-interpreter for static builtin types
    * [x] make tp_weaklist per-interpreter for static builtin types
