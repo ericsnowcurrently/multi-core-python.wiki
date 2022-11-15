@@ -234,17 +234,12 @@ Analysis:
       * [ ] ? fix "c-analyzer.py data check" & add to CI
 * consolidate globals (see Tools/c-analyzer/cpython/globals-to-fix.tsv)
    * [x] ... (lots of stuff already done)
+   * [ ] finish consolidating globals to `_PyRuntimeState`
+   * [ ] determine what parts of `_PyRuntimeState` make sense to move to `PyInterpreterState` regardless of a per-interpreter GIL
+   * [ ] move those parts
    * [ ] ...
 * interpreter isolation
    * [x] ... (lots of stuff already done)
-   * [ ] (**not trivial**) address memory allocator API guarantees about the GIL
-   * [ ] move the allocators (https://github.com/ericsnowcurrently/cpython/tree/per-interpreter-alloc)
-   * [x] add per-interpreter state for static builtin types
-   * [x] make tp_subclasses per-interpreter for static builtin types
-   * [x] make tp_weaklist per-interpreter for static builtin types
-   * [x] (**not trivial**) deal with `_PyArgs_Parser`
-   * [x] deal with `_Py_IDENTIFIER()` in stdlib extension modules
-   * [ ] deal with `_Py_IDENTIFIER()` in external (community) extension modules
    * port modules
       * (`grep -l PyMODINIT_FUNC {Python,Modules}/**/*.c | xargs grep -L PyModuleDef_Init`)
       * builtin modules (see Modules/config.c)
@@ -312,6 +307,14 @@ Analysis:
          * [ ] xxlimited_35
          * [ ] xxmodule
          * [ ] xxsubtype
+   * [x] deal with `_Py_IDENTIFIER()` in stdlib extension modules
+   * [ ] (**not trivial**) address memory allocator API guarantees about the GIL
+   * [ ] move the allocators (https://github.com/ericsnowcurrently/cpython/tree/per-interpreter-alloc)
+   * [x] add per-interpreter state for static builtin types
+   * [x] make tp_subclasses per-interpreter for static builtin types
+   * [x] make tp_weaklist per-interpreter for static builtin types
+   * [x] (**not trivial**) deal with `_PyArgs_Parser`
+   * [ ] move all other relevant state from `_PyRuntimeState` to `PyInterpreterState`
    * [ ] ...
    * [ ] 💥**move the GIL to PyInterpreterState**💥
 
@@ -380,4 +383,5 @@ Analysis:
    * [x] initial discussion with numpy
    * [ ] solve extension-specific process-global resources (https://discuss.python.org/t/20668, https://discuss.python.org/t/20663)
    * [ ] (probably) add some new C-API to solve pain points
+* [ ] deal with `_Py_IDENTIFIER()` in external (community) extension modules
 * [ ] ...
