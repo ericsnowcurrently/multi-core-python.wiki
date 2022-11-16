@@ -56,6 +56,7 @@ Recently completed (and milestones reached):
 * added `_PyInterpreterConfig` with existing settings (now granular) and `_Py_NewInterpreterFromConfg()`
 * adjusted the optional per-interpreter restrictions (subprocess -> exec, add daemon threads, default to allowed for plain threads)
 * discussion with numpy maintainers (has mostly shifted to one-off consultation) (thanks Petr!)
+* moved a bunch of globals to `_PyRuntimeState` (and cleared even more from the whitelist)
 
 In process:
 
@@ -95,7 +96,7 @@ These will be either moved to `_PyRuntimeState`, moved to `PyInterpreterState`, 
 ```
 $ python3 Tools/c-analyzer/table-file.py Tools/c-analyzer/cpython/globals-to-fix.tsv
  --------------------------------------------------
-  (269)       global objects to fix in core code
+  (262)       global objects to fix in core code
           92      exported builtin types (C-API)
    (16)           other exported builtin types
           16          Not in a .h file:
@@ -103,40 +104,23 @@ $ python3 Tools/c-analyzer/table-file.py Tools/c-analyzer/cpython/globals-to-fix
            8      static builtin structseq
          134      builtin exception types
            8      singletons
-    (2)           cached - initialized once
-           1          manually cached PyUnicodeObject
-           1          other
-    (5)           other
-           3          initialized once
-           2          state
  --------------------------------------------------
-  (117)       global non-objects to fix in core code
-   (50)           initialized/set once
-           1          pre-allocated buffer
-          33          during init
-           2          set by embedders during init
-          14          lazy
-   (20)           unlikely to change after init (or main thread)
-          11          through C-API
-           4          REPL
-           5          handling C argv
-   (47)           state
-          15          allocator
-           2          pre-allocated memory
-           2          local buffer
-           2          linked list
-          26          other
+   (11)       global non-objects to fix in core code
+    (4)           effectively-const but initialized lazily
+           2          idempotent
+           2          others
+    (7)           state
+           1          local buffer
+           6          other
  --------------------------------------------------
-   (61)       global objects to fix in builtin modules
+   (51)       global objects to fix in builtin modules
           46      static types
-   (15)           other
-           1          statically initializd pointer to static type
-           8          initialized once
-           6          state
+    (5)           other
+           5          state
  --------------------------------------------------
-   (21)       global non-objects to fix in builtin modules
+   (23)       global non-objects to fix in builtin modules
            6      initialized once
-          15      state
+          17      state
  --------------------------------------------------
   (146)       global objects to fix in extension modules
           73      static types
@@ -156,16 +140,16 @@ $ python3 Tools/c-analyzer/table-file.py Tools/c-analyzer/cpython/globals-to-fix
           43          other
           29      state
  --------------------------------------------------
-(total: 688)
+(total: 567)
 ```
 
 Analysis:
-* the total, 688, includes variables in core code, builtin modules, and stdlib extension modules
-* there would be 468 globals left to resolve, once all the extension modules are multi-interpreter-compatible (PEP 687)
-* of those 468, 300 are static types (including all the builtin exceptions) and 8 are singletons, all of which will become immortal
-* that leaves 160 globals, of which there are 22 objects and 138 non-objects
-* of the non-objects, 15 relate to the allocator (which needs special attention) and 76 basically never change
-* that leaves us with 47 non-object globals holding some sort of mutable state, none of which are all that tricky
+* the total, 567, includes variables in core code, builtin modules, and stdlib extension modules
+* there would be 347 globals left to resolve, once all the extension modules are multi-interpreter-compatible (PEP 687)
+* of those 347, 300 are (mostly static) types (including all the builtin exceptions) and 8 are singletons, all of which will become immortal
+* that leaves 39 globals, of which there are 5 objects and 34 non-objects
+* of the non-objects, 10 basically never change
+* that leaves us with 24 non-object globals holding some sort of mutable state, none of which are all that tricky
 
 </details>
 
