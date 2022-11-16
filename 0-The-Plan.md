@@ -39,7 +39,7 @@ These are all discussed in detail in [PEP 684](https://peps.python.org/pep-0684/
 * per-interpreter vs. shared memory allocators - ~solved by using mimalloc (a thread-safe, performant allocator)~
 * impact on extension maintainers - solved with docs and by working directly with numpy, cython, etc.
 
-### Current Status Report (2022-11-10)
+### Current Status Report (2022-11-16)
 
 <details>
    <summary>expand</summary>
