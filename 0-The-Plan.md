@@ -293,7 +293,7 @@ Analysis:
          * [ ] xxsubtype
    * [x] deal with `_Py_IDENTIFIER()` in stdlib extension modules
    * [ ] (**not trivial**) address memory allocator API guarantees about the GIL
-   * [ ] move the allocators (https://github.com/ericsnowcurrently/cpython/tree/per-interpreter-alloc)
+   * [x] move the allocators (https://github.com/ericsnowcurrently/cpython/tree/per-interpreter-alloc)
    * [x] add per-interpreter state for static builtin types
    * [x] make tp_subclasses per-interpreter for static builtin types
    * [x] make tp_weaklist per-interpreter for static builtin types
