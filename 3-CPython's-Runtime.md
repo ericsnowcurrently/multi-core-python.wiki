@@ -1,8 +1,8 @@
 # Topics
-* [PyRuntimeState](#breaking-down-pyruntimestate) (+ PyInterpreterState and PyThreadState)
-* initialization and finalization
-* how the interpreter works
-* embedding
+* [`_PyRuntimeState`](#breaking-down-pyruntimestate) (+ `PyInterpreterState` and `PyThreadState`)
+* TBD: ([Initialization and Finalization](#initialization-and-finalization))
+* TBD: ([How the Interpreter Works](#how-the-interpreter-works))
+* TBD: ([Embedding](#embedding))
 
 ## Breaking Down `pyruntimestate`
 
@@ -161,3 +161,19 @@ Related to:
 - [bpo-10915](https://bugs.python.org/issue10915)
 - [bpo-15751](https://bugs.python.org/issue15751)
 - (possibly another bpo)
+
+
+## Initialization and Finalization
+
+TBD
+
+
+## How the Interpreter Works
+
+TBD
+
+
+## Embedding
+
+TBD
+
