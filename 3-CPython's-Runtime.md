@@ -1,18 +1,184 @@
 # Topics
-* [`_PyRuntimeState`](#breaking-down-pyruntimestate) (+ `PyInterpreterState` and `PyThreadState`)
+* [CPython's Run-time Data](#cpythons-run-time-data)
 * TBD: ([Initialization and Finalization](#initialization-and-finalization))
 * TBD: ([How the Interpreter Works](#how-the-interpreter-works))
 * TBD: ([Embedding](#embedding))
 
-## Breaking Down `pyruntimestate`
 
-The current version of `pystate.h`, which holds the struct definition for `pyruntimestate`, is [here](https://github.com/python/cpython/blob/a9d0b34a5c5d4fdc12bba4f9c1e314e6e132cc65/Include/internal/pystate.h).
+## CPython's Run-time Data
 
-All links used are relative to the most recent commit hash of master as of the time of writing to preserve accurate information and line numbers. Most files directly related are location in the [Include/internal directory](https://github.com/python/cpython/blob/a9d0b34a5c5d4fdc12bba4f9c1e314e6e132cc65/Include/internal).
+In CPython, we store (persistent) runtime data in several locations:
 
-The original motivation for moving pieces of the runtime state into an interpreter state is to more fully support the use of subinterpreters, though most of the changes necessary are beneficial outside of subinterpreter support in order to reduce cognitive load and unify states when working with runtime state as well as to solve some currently open bugs (which are referenced and identify later).
+* shared by all interpreters/threads
+   * `_PyRuntime`: global info, global resources, and the set of interpreters
+   * C global variables (almost no state)
+   * process-level resources (e.g. file descriptors, env vars, signals)
+* `PyInterpreterState`: a distinct Python execution environment
+* `PyThreadState`: a thread of execution in an interpreter (where the eval loop runs)
 
-We'll break down all of the pieces of `pyruntimestate` along with the decisions as the where the piece should live (in runtime state, interpreter state, or somewhere in between).
+### _PyRuntime
+
+Nearly all of CPython's runtime data is stored, directly or indirectly,
+within a single global variable: `_PyRuntime`
+(type `_PyRuntimeState`, see Include/internal/pycore_runtime.h).
+The data was consolidated there from C global variables over several years
+(see [gh-81057](https://github.com/python/cpython/issues/81057)).
+
+This data is shared by all interpreters,
+though not all of it is used by all interpreters.
+
+The content of `_PyRuntime` is coupled with the runtime lifecycle (`Py_Initialize()`/`Py_Finalize()`).
+Mainly, it holds information and resources shared by the main interpreter
+and any subinterpreters, along with data related to the runtime lifecycle.
+
+A detailed break-down:
+
+* the runtime lifecycle state (e.g. `initialized`)
+* hooks tied to the runtime lifecycle (e.g. "atexit" funcs called in `Py_Finalize()`)
+* effectively const data (info), tied to each runtime init/fini cycle
+   * set during init
+   * set lazily after init
+* info from `Py_Main()`
+* state tied to the main thread (and/or main interpreter)
+   * signal handlers
+   * tracemalloc
+   * faulthandler
+* the set of interpreters
+* (stateful) resources shared by all interpreters
+   * allocators
+   * the GIL
+   * "gilstate"
+   * imports
+      * the global import lock
+      * some extension module metadata
+   * signal default "handlers"
+   * other signal state
+   * perf trampoline (ceval)
+   * cached objects
+   * object versions/indices (e.g. dict version)
+* effectively const, statically initialized global objects (e.g. small ints, empty tuple)
+* diagnostics (e.g. stats, audit hooks)
+
+(Some of that state will be moving to `PyInterpreterState`, for better
+isolation between interpreters.  Some will need to be protected
+by granular locks, if the GIL is moved.)
+
+<details>
+<summary>the `_PyRuntimeState` definition</summary>
+
+https://github.com/python/cpython/blob/985a71032bf055240e61259285a0b4925c925383/Include/internal/pycore_runtime.h#L68-L184
+
+</details>
+
+### Global Variables
+
+Most of the runtime data/state used to be found in C global variables,
+spread throughout the codebase.  Starting in 2018, a large portion of
+them haved been moved to `_PyRuntimeState`.  Almost none of the
+remaining global variables are tied to the runtime lifecycle.  All are
+either const or effectively const, with only a few stateful ones.
+
+As with `_PyRuntime`, the remaining global variables are shared by all
+interpreters, though not all variables are used by all interpreters.
+
+* , which are mostly not shared or are effectively const
+
+A detailed break-down:
+
+* effectively const info about the process's execution environment
+   * set once before/during the first `Py_Initialize()`
+   * set once lazily
+* effectively const, domain-specific information
+   * set once lazily
+* effectivly const Python-specific information (e.g. version string)
+* effectively const data set with each runtime init (mostly legacy C-API symbols)
+* state tied to `Py_Main()` or the REPL
+* state tied to the main thread (and/or main interpreter)
+* one-off temporary state
+
+See Tools/c-analyzer/cpython/ignored.tsv for the full (categorized) list.
+
+### Process-Level Resources
+
+A detailed break-down:
+
+* file descriptors
+* env vars
+* signals
+* ...
+
+### PyInterpreterState
+
+While `_PyRuntimeState` focuses on shared resources used at run-time,
+`PyInterpreterState` encapsulates the actual execution environment of
+the CPython runtime.  Furthermore, the distinction allows for running
+multiple execution environments concurrently (and potentially in parallel)
+which rely on the shared resources provided by `_PyRuntimeState`.
+
+At a high-level, the interpreter holds most of the "global" state we
+associate with a Python program.  At the same time, it defers the state
+for executing Python code (the eval loop) to `PyThreadState`, supporting
+multiple threads at a time.
+
+A detailed break-down:
+
+* interpreter metadata
+* the set of Python threads
+* GC state
+* runtime hooks (e.g. dict watchers, custom eval loop, atexit, auditing)
+* warnings state
+* import state (e.g. sys.modules)
+* ceval state (e.g. eval breaker, pending calls)
+* codecs
+* object state and caches
+
+Note that some state will be moving here from `_PyRuntimeState`.
+
+<details>
+<summary>the `PyInterpreterState` definition</summary>
+
+https://github.com/python/cpython/blob/985a71032bf055240e61259285a0b4925c925383/Include/internal/pycore_interp.h#L58-L204
+
+</details>
+
+### PyThreadState
+
+* `PyThreadState`: a thread of execution in an interpreter (where the eval loop runs)
+
+A detailed break-down:
+
+* thread metadata
+* recursion state
+* tracing/profiling state
+* current exception (handled + unhandled)
+* an "async" exception to raise
+* context state
+* the Python code execution stack (incl. current frame)
+
+<details>
+<summary>the `PyThreadState` definition</summary>
+
+https://github.com/python/cpython/blob/985a71032bf055240e61259285a0b4925c925383/Include/cpython/pystate.h#L110-L230
+
+</details>
+
+
+## Isolating Interpreter State
+
+As noted above, we took some time to consolidate nearly all the runtime
+state into `_PyRuntimeState`.  The subsequent step is to move some of
+that state (as much as makes sense) down to `PyInterpreterState`.
+
+The original motivation for moving pieces of the runtime state into an
+interpreter state is to more fully support the use of subinterpreters,
+though most of the changes necessary are beneficial outside of
+subinterpreter support in order to reduce cognitive load and unify states
+when working with runtime state as well as to solve some currently
+open bugs (which are referenced and identify later).
+
+We'll break down all of the pieces of `_PyRuntimeState`,
+along with the decisions as the where the piece should live
+(in runtime state, interpreter state, or somewhere in between).
 
 
 ### Initialization Variables
