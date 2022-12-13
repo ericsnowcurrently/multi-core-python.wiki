@@ -246,18 +246,18 @@ along with the decisions as the where the piece should live
 
 #### relevant global variables
 
-| **file** | **func** | **variable** | **main** | **const**<br>(lazy) | **race** | **object** | **interp** | **move?** | **notes** |
-| --- | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | --- |
-| Modules/posixmodule.c | os_dup2_impl | dup3_works |  | X | ??? |  |  | no |  |
-| Objects/longobject.c | long_from_non_binary_base | log_base_BASE<br>convwidth_base<br>convmultmax_base |  | X | ??? |  |  | no |  |
-| Objects/unicodeobject.c |  | bloom_linebreak |  | X | ??? |  |  | no |  |
-| Parser/action_helpers.c | _PyPegen_dummy_name | cache |  | X | ??? | X |  | ????? |  |
-| Modules/syslogmodule.c |  | S_ident_o | X |  |  | X |  | no |  |
-| Modules/syslogmodule.c |  | S_log_open | X |  |  |  |  | no |  |
-| Objects/object.c |  | _Py_RefTotal |  |  | X |  | X | **YES** | (more of a copy than a move) |
-| Modules/faulthandler.c | faulthandler_dump_traceback | reentrant | ??? |  | ??? |  |  | no |  |
-| Python/pylifecycle.c | _Py_FatalErrorFormat | reentrant |  |  | ??? |  |  | no |  |
-| Python/pylifecycle.c | fatal_error | reentrant |  |  | ??? |  |  | no |  |
+| **file**<br>(**func**) | **variable** | **main** | **const**<br>(lazy) | **race** | **object** | **interp** | **move?** | **notes** |
+| --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | --- |
+| Modules/posixmodule.c<br>(os_dup2_impl) | dup3_works |  | X | ??? |  |  | no |  |
+| Objects/longobject.c<br>(long_from_non_binary_base) | log_base_BASE<br>convwidth_base<br>convmultmax_base |  | X | ??? |  |  | no |  |
+| Objects/unicodeobject.c | bloom_linebreak |  | X | ??? |  |  | no |  |
+| Parser/action_helpers.c<br>(_PyPegen_dummy_name) | cache |  | X | ??? | X |  | ????? |  |
+| Modules/syslogmodule.c | S_ident_o | X |  |  | X |  | no |  |
+| Modules/syslogmodule.c | S_log_open | X |  |  |  |  | no |  |
+| Objects/object.c | _Py_RefTotal |  |  | X |  | X | **YES** | (more of a copy than a move) |
+| Modules/faulthandler.c<br>(faulthandler_dump_traceback) | reentrant | ??? |  | ??? |  |  | no |  |
+| Python/pylifecycle.c<br>(_Py_FatalErrorFormat) | reentrant |  |  | ??? |  |  | no |  |
+| Python/pylifecycle.c<br>(fatal_error) | reentrant |  |  | ??? |  |  | no |  |
 
 
 <details>
