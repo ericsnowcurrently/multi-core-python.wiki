@@ -1,5 +1,6 @@
 # Topics
 * [CPython's Run-time Data](#cpythons-run-time-data)
+* [Isolating Interpreter State](#isolating-interpreter-state)
 * TBD: ([Initialization and Finalization](#initialization-and-finalization))
 * TBD: ([How the Interpreter Works](#how-the-interpreter-works))
 * TBD: ([Embedding](#embedding))
@@ -165,6 +166,86 @@ We'll break down all of the pieces of `_PyRuntimeState`,
 along with the decisions as the where the piece should live
 (in runtime state, interpreter state, or somewhere in between).
 
+### _PyRuntimeState Analysis
+
+| **member** | **main** | **const** | **race** | **object** | **interp** | **move?** | **notes** |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | --- |
+| _initialized<br>preinitializing<br>preinitialized<br>core_initialized<br>initialized<br>_finalizing | X |  |  |  |  | no | (lifecycle) |
+| exitfuncs<br>nexitfuncs | X |  | ??? |  |  | no | (lifecycle) |
+| preconfig |  | X |  |  |  | no |  |
+| orig_argv |  | X |  |  |  | no |  |
+|  |  |  |  |  |  |  |  |
+| **member** | **main** | **const** | **race** | **object** | **interp** | **move?** | **notes** |
+| allocators&nbsp;&nbsp;&nbsp;&nbsp;.standard<br>allocators&nbsp;&nbsp;&nbsp;&nbsp;.debug |  |  | ??? |  |  | no |  |
+| allocators&nbsp;&nbsp;&nbsp;&nbsp;.obj_arena |  |  | ??? |  |  | ????? |  |
+| obmalloc&nbsp;&nbsp;&nbsp;&nbsp;.dump_debug_stats |  |  |  |  | ??? | ????? |  |
+| obmalloc&nbsp;&nbsp;&nbsp;&nbsp;.pools<br>obmalloc&nbsp;&nbsp;&nbsp;&nbsp;.mgmt<br>obmalloc&nbsp;&nbsp;&nbsp;&nbsp;.usage |  |  |  |  | X | **YES** |  |
+| pyhash_state |  | X |  |  |  | no |  |
+| time |  | X |  |  |  | no |  |
+| threads |  |  |  |  |  | no |  |
+| main_thread |  | X |  |  |  | no |  |
+| signals&nbsp;&nbsp;&nbsp;&nbsp;.handlers | X |  |  | X |  | no |  |
+| signals&nbsp;&nbsp;&nbsp;&nbsp;.wakeup | ??? |  |  |  |  | ????? |  |
+| signals&nbsp;&nbsp;&nbsp;&nbsp;.is_tripped | ??? |  |  |  |  | ????? |  |
+| signals&nbsp;&nbsp;&nbsp;&nbsp;.default_handler<br>signals&nbsp;&nbsp;&nbsp;&nbsp;.ignore_handler |  | X |  | X |  | **YES** |  |
+| signals&nbsp;&nbsp;&nbsp;&nbsp;.unhandled_keyboard_interrupt | ??? |  |  |  |  | ????? |  |
+| open_code_hook<br>open_code_userdata<br>audit_hook_head |  |  | ??? | ??? |  | ???? |  |
+|  |  |  |  |  |  |  |  |
+| **member** | **main** | **const** | **race** | **object** | **interp** | **move?** | **notes** |
+| interpreters |  |  |  |  |  | no |  |
+| xidregistry |  |  |  | X |  | no |  |
+| _main_interpreter | X |  |  |  |  | no |  |
+|  |  |  |  |  |  |  |  |
+| **member** | **main** | **const** | **race** | **object** | **interp** | **move?** | **notes** |
+| imports&nbsp;&nbsp;&nbsp;&nbsp;.inittab |  | X |  |  |  | no |  |
+| imports&nbsp;&nbsp;&nbsp;&nbsp;.last_module_index |  |  | ??? |  | ??? | ????? |  |
+| imports&nbsp;&nbsp;&nbsp;&nbsp;.extensions |  |  | ??? | X | ??? | ????? |  |
+| imports&nbsp;&nbsp;&nbsp;&nbsp;.lock |  |  |  |  | ??? | ????? |  |
+| imports&nbsp;&nbsp;&nbsp;&nbsp;.find_and_load |  |  | ??? |  | ??? | ????? |  |
+| imports&nbsp;&nbsp;&nbsp;&nbsp;.pkgcontext |  |  | ??? |  | ??? | ????? |  |
+|  |  |  |  |  |  |  |  |
+| **member** | **main** | **const** | **race** | **object** | **interp** | **move?** | **notes** |
+| ceval.perf | ??? |  | ??? |  | ??? | ????? |  |
+| ceval.signals_pending | X |  |  |  |  | no |  |
+| ceval.gil |  |  |  |  | X | **YES** | PEP 684 |
+| gilstate |  |  | ??? |  | ??? | ????? |  |
+|  |  |  |  |  |  |  |  |
+| **member** | **main** | **const** | **race** | **object** | **interp** | **move?** | **notes** |
+| parser&nbsp;&nbsp;&nbsp;&nbsp;.memo_statistics |  |  | ??? |  | ??? | ????? |  |
+| getargs |  |  |  |  |  | no |  |
+| dtoa |  |  | X |  | ??? | ????? |  |
+| fileutils&nbsp;&nbsp;&nbsp;&nbsp;.force_ascii |  |  | ??? |  |  | no |  |
+|  |  |  |  |  |  |  |  |
+| **member** | **main** | **const** | **race** | **object** | **interp** | **move?** | **notes** |
+| faulthandler&nbsp;&nbsp;&nbsp;&nbsp;.fatal_error | ??? |  | ??? | X | ??? | ????? |  |
+| faulthandler&nbsp;&nbsp;&nbsp;&nbsp;.thread | ??? |  | ??? | X | ??? | ????? |  |
+| faulthandler&nbsp;&nbsp;&nbsp;&nbsp;.user_signals | ??? |  | ??? | X | ??? | ????? |  |
+| faulthandler&nbsp;&nbsp;&nbsp;&nbsp;.stack<br>faulthandler&nbsp;&nbsp;&nbsp;&nbsp;.old_stack | ??? |  | ??? |  | ??? | ????? |  |
+|  |  |  |  |  |  |  |  |
+| **member** | **main** | **const** | **race** | **object** | **interp** | **move?** | **notes** |
+| tracemalloc&nbsp;&nbsp;&nbsp;&nbsp;.config | ??? |  | ??? |  |  | ????? |  |
+| tracemalloc&nbsp;&nbsp;&nbsp;&nbsp;.allocators | ??? |  | ??? |  |  | ????? |  |
+| tracemalloc&nbsp;&nbsp;&nbsp;&nbsp;.tables_lock | ??? |  | ??? |  |  | ????? | race on creation? |
+| tracemalloc&nbsp;&nbsp;&nbsp;&nbsp;.traced_memory<br>tracemalloc&nbsp;&nbsp;&nbsp;&nbsp;.peak_traced_memory | ??? |  |  |  |  | ????? |  |
+| tracemalloc&nbsp;&nbsp;&nbsp;&nbsp;.filenames | ??? |  | X | X |  | ????? |  |
+| tracemalloc&nbsp;&nbsp;&nbsp;&nbsp;.traceback | ??? |  | X | X |  | ????? |  |
+| tracemalloc&nbsp;&nbsp;&nbsp;&nbsp;.tracebacks | ??? |  | X | X |  | ????? |  |
+| tracemalloc&nbsp;&nbsp;&nbsp;&nbsp;.traces | ??? |  |  | X |  | ????? |  |
+| tracemalloc&nbsp;&nbsp;&nbsp;&nbsp;.domains | ??? |  |  | X |  | ????? |  |
+| tracemalloc&nbsp;&nbsp;&nbsp;&nbsp;.empty_traceback | ??? | X |  | X |  | no |  |
+| tracemalloc&nbsp;&nbsp;&nbsp;&nbsp;.reentrant_key | ??? | X |  |  |  | no |  |
+|  |  |  |  |  |  |  |  |
+| **member** | **main** | **const** | **race** | **object** | **interp** | **move?** | **notes** |
+| float_state&nbsp;&nbsp;&nbsp;&nbsp;.float_format<br>float_state&nbsp;&nbsp;&nbsp;&nbsp;.double_format |  | X |  |  |  | no |  |
+| unicode_state&nbsp;&nbsp;&nbsp;&nbsp;.ids |  |  |  |  |  | no |  |
+| dict_state&nbsp;&nbsp;&nbsp;&nbsp;.global_version<br>dict_state&nbsp;&nbsp;&nbsp;&nbsp;.next_keys_version |  |  | ??? |  | ??? | ????? |  |
+| func_state&nbsp;&nbsp;&nbsp;&nbsp;.next_version |  |  | ??? |  | ??? | ????? |  |
+| types&nbsp;&nbsp;&nbsp;&nbsp;.next_version_tag |  |  | ??? |  | ??? | ????? |  |
+| cached_objects |  |  | X | X |  |  |  |
+| global_objects |  |  | X | X |  |  |  |
+
+<details>
+<summary>(old notes)</summary>
 
 ### Initialization Variables
     int initialized;
@@ -312,6 +393,8 @@ Related to:
 - [bpo-10915](https://bugs.python.org/issue10915)
 - [bpo-15751](https://bugs.python.org/issue15751)
 - (possibly another bpo)
+
+</details>
 
 
 ## Initialization and Finalization
