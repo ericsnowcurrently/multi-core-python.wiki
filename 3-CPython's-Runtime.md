@@ -18,6 +18,8 @@ In CPython, we store (persistent) runtime data in several locations:
 
 ### _PyRuntime
 
+[The `_PyRuntimeState` Definition](https://github.com/python/cpython/blob/985a71032bf055240e61259285a0b4925c925383/Include/internal/pycore_runtime.h#L68-L184)
+
 Nearly all of CPython's runtime data is stored, directly or indirectly,
 within a single global variable: `_PyRuntime`
 (type `_PyRuntimeState`, see Include/internal/pycore_runtime.h).
@@ -63,13 +65,6 @@ A detailed break-down:
 isolation between interpreters.  Some will need to be protected
 by granular locks, if the GIL is moved.)
 
-<details>
-<summary>the `_PyRuntimeState` definition</summary>
-
-https://github.com/python/cpython/blob/985a71032bf055240e61259285a0b4925c925383/Include/internal/pycore_runtime.h#L68-L184
-
-</details>
-
 ### Global Variables
 
 Most of the runtime data/state used to be found in C global variables,
@@ -109,6 +104,8 @@ A detailed break-down:
 
 ### PyInterpreterState
 
+[The `PyInterpreterState` Definition](https://github.com/python/cpython/blob/985a71032bf055240e61259285a0b4925c925383/Include/internal/pycore_interp.h#L58-L204)
+
 While `_PyRuntimeState` focuses on shared resources used at run-time,
 `PyInterpreterState` encapsulates the actual execution environment of
 the CPython runtime.  Furthermore, the distinction allows for running
@@ -134,16 +131,12 @@ A detailed break-down:
 
 Note that some state will be moving here from `_PyRuntimeState`.
 
-<details>
-<summary>the `PyInterpreterState` definition</summary>
-
-https://github.com/python/cpython/blob/985a71032bf055240e61259285a0b4925c925383/Include/internal/pycore_interp.h#L58-L204
-
-</details>
-
 ### PyThreadState
 
-* `PyThreadState`: a thread of execution in an interpreter (where the eval loop runs)
+[The `PyThreadState` Definition](https://github.com/python/cpython/blob/985a71032bf055240e61259285a0b4925c925383/Include/cpython/pystate.h#L110-L230)
+
+The thread state is focused on the execution of Python code
+in an OS thread (i.e. a single running eval loop).
 
 A detailed break-down:
 
@@ -154,14 +147,6 @@ A detailed break-down:
 * an "async" exception to raise
 * context state
 * the Python code execution stack (incl. current frame)
-
-<details>
-<summary>the `PyThreadState` definition</summary>
-
-https://github.com/python/cpython/blob/985a71032bf055240e61259285a0b4925c925383/Include/cpython/pystate.h#L110-L230
-
-</details>
-
 
 ## Isolating Interpreter State
 
