@@ -178,7 +178,7 @@ along with the decisions as the where the piece should live
 | **member** | **main** | **"const"** | **GIL**<br>**protects** | **object** | **interp**<br>**oriented** | **move?** | **notes** |
 | allocators&nbsp;&nbsp;&nbsp;&nbsp;.standard<br>allocators&nbsp;&nbsp;&nbsp;&nbsp;.debug |  |  | ??? |  |  | no |  |
 | allocators&nbsp;&nbsp;&nbsp;&nbsp;.obj_arena |  |  | X |  | X | **YES** | coupled to obmalloc but has own C-API |
-| obmalloc&nbsp;&nbsp;&nbsp;&nbsp;.dump_debug_stats |  |  |  |  | ??? | ????? |  |
+| obmalloc&nbsp;&nbsp;&nbsp;&nbsp;.dump_debug_stats |  |  |  |  |  | no | no race since op is idempotent and data is bool |
 | obmalloc&nbsp;&nbsp;&nbsp;&nbsp;.pools<br>obmalloc&nbsp;&nbsp;&nbsp;&nbsp;.mgmt<br>obmalloc&nbsp;&nbsp;&nbsp;&nbsp;.usage |  |  |  |  | X | **YES** | allocator API promises thread-safety, so no races |
 | pyhash_state |  | X |  |  |  | no |  |
 | time |  | X |  |  |  | no |  |
@@ -189,7 +189,8 @@ along with the decisions as the where the piece should live
 | signals&nbsp;&nbsp;&nbsp;&nbsp;.is_tripped | ??? |  |  |  |  | ????? |  |
 | signals&nbsp;&nbsp;&nbsp;&nbsp;.default_handler<br>signals&nbsp;&nbsp;&nbsp;&nbsp;.ignore_handler |  | X |  | X |  | **YES** |  |
 | signals&nbsp;&nbsp;&nbsp;&nbsp;.unhandled_keyboard_interrupt | ??? |  |  |  |  | ????? |  |
-| open_code_hook<br>open_code_userdata<br>audit_hook_head |  |  | ??? | ??? |  | ???? |  |
+| open_code_hook<br>open_code_userdata |  | X |  |  |  | no | set by embedders |
+| audit_hook_head |  |  | X |  |  | no | `PySys_AddAuditHook()` races |
 |  |  |  |  |  |  |  |  |
 | **member** | **main** | **"const"** | **GIL**<br>**protects** | **object** | **interp**<br>**oriented** | **move?** | **notes** |
 | interpreters |  |  |  |  |  | no |  |
@@ -198,7 +199,7 @@ along with the decisions as the where the piece should live
 |  |  |  |  |  |  |  |  |
 | **member** | **main** | **"const"** | **GIL**<br>**protects** | **object** | **interp**<br>**oriented** | **move?** | **notes** |
 | imports&nbsp;&nbsp;&nbsp;&nbsp;.inittab |  | X |  |  |  | no |  |
-| imports&nbsp;&nbsp;&nbsp;&nbsp;.last_module_index |  |  | ??? |  | ??? | ????? |  |
+| imports&nbsp;&nbsp;&nbsp;&nbsp;.last_module_index |  |  | X |  | ??? | ????? | `PyModuleDef_Init()` races |
 | imports&nbsp;&nbsp;&nbsp;&nbsp;.extensions |  |  | ??? | X | ??? | ????? |  |
 | imports&nbsp;&nbsp;&nbsp;&nbsp;.lock |  |  |  |  | ??? | ????? |  |
 | imports&nbsp;&nbsp;&nbsp;&nbsp;.find_and_load |  |  | ??? |  | ??? | ????? |  |
@@ -260,6 +261,11 @@ along with the decisions as the where the piece should live
 | Python/pylifecycle.c<br>(_Py_FatalErrorFormat) | reentrant |  |  |  |  |  | no | *effectively* no races |
 | Python/pylifecycle.c<br>(fatal_error) | reentrant |  |  |  |  |  | no | *effectively* no races |
 
+Immortal:
+* ...
+
+Should be immortal:
+* `PyModuleDef` objects
 
 <details>
 <summary>(old notes)</summary>
