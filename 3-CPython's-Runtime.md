@@ -168,18 +168,18 @@ along with the decisions as the where the piece should live
 
 ### _PyRuntimeState Analysis
 
-| **member** | **main** | **const** | **race** | **object** | **interp** | **move?** | **notes** |
+| **member** | **main** | **const** | **GIL** | **object** | **interp** | **move?** | **notes** |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | --- |
 | _initialized<br>preinitializing<br>preinitialized<br>core_initialized<br>initialized<br>_finalizing | X |  |  |  |  | no | (lifecycle) |
-| exitfuncs<br>nexitfuncs | X |  | ??? |  |  | no | (lifecycle) |
+| exitfuncs<br>nexitfuncs | X |  | X |  |  | no | (lifecycle) race on adding |
 | preconfig |  | X |  |  |  | no |  |
 | orig_argv |  | X |  |  |  | no |  |
 |  |  |  |  |  |  |  |  |
-| **member** | **main** | **const** | **race** | **object** | **interp** | **move?** | **notes** |
+| **member** | **main** | **const** | **GIL** | **object** | **interp** | **move?** | **notes** |
 | allocators&nbsp;&nbsp;&nbsp;&nbsp;.standard<br>allocators&nbsp;&nbsp;&nbsp;&nbsp;.debug |  |  | ??? |  |  | no |  |
-| allocators&nbsp;&nbsp;&nbsp;&nbsp;.obj_arena |  |  | ??? |  |  | ????? |  |
+| allocators&nbsp;&nbsp;&nbsp;&nbsp;.obj_arena |  |  | X |  | X | **YES** | coupled to obmalloc but has own C-API |
 | obmalloc&nbsp;&nbsp;&nbsp;&nbsp;.dump_debug_stats |  |  |  |  | ??? | ????? |  |
-| obmalloc&nbsp;&nbsp;&nbsp;&nbsp;.pools<br>obmalloc&nbsp;&nbsp;&nbsp;&nbsp;.mgmt<br>obmalloc&nbsp;&nbsp;&nbsp;&nbsp;.usage |  |  |  |  | X | **YES** |  |
+| obmalloc&nbsp;&nbsp;&nbsp;&nbsp;.pools<br>obmalloc&nbsp;&nbsp;&nbsp;&nbsp;.mgmt<br>obmalloc&nbsp;&nbsp;&nbsp;&nbsp;.usage |  |  |  |  | X | **YES** | allocator API promises thread-safety, so no races |
 | pyhash_state |  | X |  |  |  | no |  |
 | time |  | X |  |  |  | no |  |
 | threads |  |  |  |  |  | no |  |
@@ -191,12 +191,12 @@ along with the decisions as the where the piece should live
 | signals&nbsp;&nbsp;&nbsp;&nbsp;.unhandled_keyboard_interrupt | ??? |  |  |  |  | ????? |  |
 | open_code_hook<br>open_code_userdata<br>audit_hook_head |  |  | ??? | ??? |  | ???? |  |
 |  |  |  |  |  |  |  |  |
-| **member** | **main** | **const** | **race** | **object** | **interp** | **move?** | **notes** |
+| **member** | **main** | **const** | **GIL** | **object** | **interp** | **move?** | **notes** |
 | interpreters |  |  |  |  |  | no |  |
 | xidregistry |  |  |  | X |  | no |  |
 | _main_interpreter | X |  |  |  |  | no |  |
 |  |  |  |  |  |  |  |  |
-| **member** | **main** | **const** | **race** | **object** | **interp** | **move?** | **notes** |
+| **member** | **main** | **const** | **GIL** | **object** | **interp** | **move?** | **notes** |
 | imports&nbsp;&nbsp;&nbsp;&nbsp;.inittab |  | X |  |  |  | no |  |
 | imports&nbsp;&nbsp;&nbsp;&nbsp;.last_module_index |  |  | ??? |  | ??? | ????? |  |
 | imports&nbsp;&nbsp;&nbsp;&nbsp;.extensions |  |  | ??? | X | ??? | ????? |  |
@@ -204,25 +204,25 @@ along with the decisions as the where the piece should live
 | imports&nbsp;&nbsp;&nbsp;&nbsp;.find_and_load |  |  | ??? |  | ??? | ????? |  |
 | imports&nbsp;&nbsp;&nbsp;&nbsp;.pkgcontext |  |  | ??? |  | ??? | ????? |  |
 |  |  |  |  |  |  |  |  |
-| **member** | **main** | **const** | **race** | **object** | **interp** | **move?** | **notes** |
+| **member** | **main** | **const** | **GIL** | **object** | **interp** | **move?** | **notes** |
 | ceval&nbsp;&nbsp;&nbsp;&nbsp;.perf | ??? |  | ??? |  | ??? | ????? |  |
 | ceval&nbsp;&nbsp;&nbsp;&nbsp;.signals_pending | X |  |  |  |  | no |  |
 | ceval&nbsp;&nbsp;&nbsp;&nbsp;.gil |  |  |  |  | X | **YES** | PEP 684 |
 | gilstate |  |  | ??? |  | ??? | ????? |  |
 |  |  |  |  |  |  |  |  |
-| **member** | **main** | **const** | **race** | **object** | **interp** | **move?** | **notes** |
+| **member** | **main** | **const** | **GIL** | **object** | **interp** | **move?** | **notes** |
 | parser&nbsp;&nbsp;&nbsp;&nbsp;.memo_statistics |  |  | ??? |  | ??? | ????? |  |
 | getargs |  |  |  |  |  | no |  |
 | dtoa |  |  | X |  | X | X |  |
-| fileutils&nbsp;&nbsp;&nbsp;&nbsp;.force_ascii |  |  | ??? |  |  | no |  |
+| fileutils&nbsp;&nbsp;&nbsp;&nbsp;.force_ascii |  | X |  |  |  | no |  |
 |  |  |  |  |  |  |  |  |
-| **member** | **main** | **const** | **race** | **object** | **interp** | **move?** | **notes** |
+| **member** | **main** | **const** | **GIL** | **object** | **interp** | **move?** | **notes** |
 | faulthandler&nbsp;&nbsp;&nbsp;&nbsp;.fatal_error | ??? |  | ??? | X | ??? | ????? |  |
 | faulthandler&nbsp;&nbsp;&nbsp;&nbsp;.thread | ??? |  | ??? | X | ??? | ????? |  |
 | faulthandler&nbsp;&nbsp;&nbsp;&nbsp;.user_signals | ??? |  | ??? | X | ??? | ????? |  |
 | faulthandler&nbsp;&nbsp;&nbsp;&nbsp;.stack<br>faulthandler&nbsp;&nbsp;&nbsp;&nbsp;.old_stack | ??? |  | ??? |  | ??? | ????? |  |
 |  |  |  |  |  |  |  |  |
-| **member** | **main** | **const** | **race** | **object** | **interp** | **move?** | **notes** |
+| **member** | **main** | **const** | **GIL** | **object** | **interp** | **move?** | **notes** |
 | tracemalloc&nbsp;&nbsp;&nbsp;&nbsp;.config | ??? |  | ??? |  |  | ????? |  |
 | tracemalloc&nbsp;&nbsp;&nbsp;&nbsp;.allocators | ??? |  | ??? |  |  | ????? |  |
 | tracemalloc&nbsp;&nbsp;&nbsp;&nbsp;.tables_lock | ??? |  | ??? |  |  | ????? | race on creation? |
@@ -235,7 +235,7 @@ along with the decisions as the where the piece should live
 | tracemalloc&nbsp;&nbsp;&nbsp;&nbsp;.empty_traceback | ??? | X |  | X |  | no |  |
 | tracemalloc&nbsp;&nbsp;&nbsp;&nbsp;.reentrant_key | ??? | X |  |  |  | no |  |
 |  |  |  |  |  |  |  |  |
-| **member** | **main** | **const** | **race** | **object** | **interp** | **move?** | **notes** |
+| **member** | **main** | **const** | **GIL** | **object** | **interp** | **move?** | **notes** |
 | float_state&nbsp;&nbsp;&nbsp;&nbsp;.float_format<br>float_state&nbsp;&nbsp;&nbsp;&nbsp;.double_format |  | X |  |  |  | no |  |
 | unicode_state&nbsp;&nbsp;&nbsp;&nbsp;.ids |  |  |  |  |  | no |  |
 | dict_state&nbsp;&nbsp;&nbsp;&nbsp;.global_version<br>dict_state&nbsp;&nbsp;&nbsp;&nbsp;.next_keys_version |  |  | ??? |  | ??? | ????? |  |
@@ -247,9 +247,9 @@ along with the decisions as the where the piece should live
 
 #### relevant global variables
 
-| **file**<br>(**func**) | **variable** | **main** | **const**<br>(lazy) | **race** | **object** | **interp** | **move?** | **notes** |
+| **file**<br>(**func**) | **variable** | **main** | **const**<br>(lazy) | **GIL** | **object** | **interp** | **move?** | **notes** |
 | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | --- |
-| Modules/posixmodule.c<br>(os_dup2_impl) | dup3_works |  | X | ??? |  |  | no |  |
+| Modules/posixmodule.c<br>(os_dup2_impl) | dup3_works |  | X | X |  |  | no |  |
 | Objects/longobject.c<br>(long_from_non_binary_base) | log_base_BASE<br>convwidth_base<br>convmultmax_base |  | X | ??? |  |  | no |  |
 | Objects/unicodeobject.c | bloom_linebreak |  | X | ??? |  |  | no |  |
 | Parser/action_helpers.c<br>(_PyPegen_dummy_name) | cache |  | X | ??? | X |  | ????? |  |
