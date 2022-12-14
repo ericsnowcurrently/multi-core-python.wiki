@@ -241,7 +241,7 @@ along with the decisions as the where the piece should live
 | dict_state&nbsp;&nbsp;&nbsp;&nbsp;.global_version<br>dict_state&nbsp;&nbsp;&nbsp;&nbsp;.next_keys_version |  |  | ??? |  | ??? | ????? |  |
 | func_state&nbsp;&nbsp;&nbsp;&nbsp;.next_version |  |  | ??? |  | ??? | ????? |  |
 | types&nbsp;&nbsp;&nbsp;&nbsp;.next_version_tag |  |  | ??? |  | ??? | ????? |  |
-| cached_objects&nbsp;&nbsp;&nbsp;&nbsp;.str_replace_inf |  | ~ | X | X | X | **YES** |  |
+| cached_objects&nbsp;&nbsp;&nbsp;&nbsp;.str_replace_inf |  | X | X | X | X | **YES** |  |
 | cached_objects&nbsp;&nbsp;&nbsp;&nbsp;.interned_strings |  |  | X | X | ??? | ????? |  |
 | static_objects |  | X |  | X |  | no |  |
 
