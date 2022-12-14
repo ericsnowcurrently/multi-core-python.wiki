@@ -213,7 +213,7 @@ along with the decisions as the where the piece should live
 | **member** | **main** | **const** | **race** | **object** | **interp** | **move?** | **notes** |
 | parser&nbsp;&nbsp;&nbsp;&nbsp;.memo_statistics |  |  | ??? |  | ??? | ????? |  |
 | getargs |  |  |  |  |  | no |  |
-| dtoa |  |  | X |  | ??? | ????? |  |
+| dtoa |  |  | X |  | X | X |  |
 | fileutils&nbsp;&nbsp;&nbsp;&nbsp;.force_ascii |  |  | ??? |  |  | no |  |
 |  |  |  |  |  |  |  |  |
 | **member** | **main** | **const** | **race** | **object** | **interp** | **move?** | **notes** |
