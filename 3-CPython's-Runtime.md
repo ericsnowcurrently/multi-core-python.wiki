@@ -241,8 +241,8 @@ along with the decisions as the where the piece should live
 | dict_state&nbsp;&nbsp;&nbsp;&nbsp;.global_version<br>dict_state&nbsp;&nbsp;&nbsp;&nbsp;.next_keys_version |  |  | ??? |  | ??? | ????? |  |
 | func_state&nbsp;&nbsp;&nbsp;&nbsp;.next_version |  |  | ??? |  | ??? | ????? |  |
 | types&nbsp;&nbsp;&nbsp;&nbsp;.next_version_tag |  |  | ??? |  | ??? | ????? |  |
-| cached_objects |  |  | X | X |  |  |  |
-| global_objects |  |  | X | X |  |  |  |
+| cached_objects |  | ~ | X | X | X | **YES** | at least `str_replace_inf` should be moved |
+| static_objects |  | X |  | X |  | no |  |
 
 #### relevant global variables
 
