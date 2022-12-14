@@ -251,14 +251,14 @@ along with the decisions as the where the piece should live
 | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | --- |
 | Modules/posixmodule.c<br>(os_dup2_impl) | dup3_works |  | X | X |  |  | no |  |
 | Objects/longobject.c<br>(long_from_non_binary_base) | log_base_BASE<br>convwidth_base<br>convmultmax_base |  | X | ??? |  |  | no |  |
-| Objects/unicodeobject.c | bloom_linebreak |  | X | ??? |  |  | no |  |
+| Objects/unicodeobject.c | bloom_linebreak |  | X |  |  |  | no |  |
 | Parser/action_helpers.c<br>(_PyPegen_dummy_name) | cache |  | X | ??? | X |  | ????? |  |
 | Modules/syslogmodule.c | S_ident_o | X |  |  | X |  | no |  |
 | Modules/syslogmodule.c | S_log_open | X |  |  |  |  | no |  |
 | Objects/object.c | _Py_RefTotal |  |  | X |  | X | **YES** | (more of a copy than a move) |
-| Modules/faulthandler.c<br>(faulthandler_dump_traceback) | reentrant | ??? |  | ??? |  |  | no |  |
-| Python/pylifecycle.c<br>(_Py_FatalErrorFormat) | reentrant |  |  | ??? |  |  | no |  |
-| Python/pylifecycle.c<br>(fatal_error) | reentrant |  |  | ??? |  |  | no |  |
+| Modules/faulthandler.c<br>(faulthandler_dump_traceback) | reentrant | ??? |  |  |  |  | no | no race since only called via signal handlers |
+| Python/pylifecycle.c<br>(_Py_FatalErrorFormat) | reentrant |  |  |  |  |  | no | *effectively* no races |
+| Python/pylifecycle.c<br>(fatal_error) | reentrant |  |  |  |  |  | no | *effectively* no races |
 
 
 <details>
