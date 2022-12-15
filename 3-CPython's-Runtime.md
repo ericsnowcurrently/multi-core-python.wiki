@@ -267,6 +267,9 @@ Immortal:
 Should be immortal:
 * `PyModuleDef` objects
 
+Other needs:
+* make sure the import lock is used around all relevant import-related C-API
+
 <details>
 <summary>(old notes)</summary>
 
