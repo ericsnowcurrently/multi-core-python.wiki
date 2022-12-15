@@ -253,7 +253,7 @@ along with the decisions as the where the piece should live
 | Modules/posixmodule.c<br>(os_dup2_impl) | dup3_works |  | X | X |  |  | no | the only race is harmless |
 | Objects/longobject.c<br>(long_from_non_binary_base) | log_base_BASE<br>convwidth_base<br>convmultmax_base |  | X | ??? |  |  | no |  |
 | Objects/unicodeobject.c | bloom_linebreak |  | X |  |  |  | no |  |
-| Parser/action_helpers.c<br>(_PyPegen_dummy_name) | cache |  | X | ??? | X |  | ????? |  |
+| Parser/action_helpers.c<br>(_PyPegen_dummy_name) | cache |  | X | X | X |  | no | need to statically define in _PyRuntime |
 | Modules/syslogmodule.c | S_ident_o | X |  |  | X |  | no |  |
 | Modules/syslogmodule.c | S_log_open | X |  |  |  |  | no |  |
 | Objects/object.c | _Py_RefTotal |  |  | X |  | X | **YES** | (more of a copy than a move) |
