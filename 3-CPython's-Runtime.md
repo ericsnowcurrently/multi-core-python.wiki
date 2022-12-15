@@ -250,7 +250,7 @@ along with the decisions as the where the piece should live
 
 | **file**<br>(**func**) | **variable** | **main** | **"const"**<br>(lazy) | **GIL**<br>**protects** | **object** | **interp**<br>**oriented** | **move?** | **notes** |
 | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | --- |
-| Modules/posixmodule.c<br>(os_dup2_impl) | dup3_works |  | X | X |  |  | no |  |
+| Modules/posixmodule.c<br>(os_dup2_impl) | dup3_works |  | X | X |  |  | no | the only race is harmless |
 | Objects/longobject.c<br>(long_from_non_binary_base) | log_base_BASE<br>convwidth_base<br>convmultmax_base |  | X | ??? |  |  | no |  |
 | Objects/unicodeobject.c | bloom_linebreak |  | X |  |  |  | no |  |
 | Parser/action_helpers.c<br>(_PyPegen_dummy_name) | cache |  | X | ??? | X |  | ????? |  |
