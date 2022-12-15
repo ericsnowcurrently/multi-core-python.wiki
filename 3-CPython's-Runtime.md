@@ -199,11 +199,11 @@ along with the decisions as the where the piece should live
 |  |  |  |  |  |  |  |  |
 | **member** | **main** | **"const"** | **GIL**<br>**protects** | **object** | **interp**<br>**oriented** | **move?** | **notes** |
 | imports&nbsp;&nbsp;&nbsp;&nbsp;.inittab |  | X |  |  |  | no |  |
-| imports&nbsp;&nbsp;&nbsp;&nbsp;.last_module_index |  |  | X |  | ??? | ????? | `PyModuleDef_Init()` races |
-| imports&nbsp;&nbsp;&nbsp;&nbsp;.extensions |  |  | ??? | X | ??? | ????? |  |
-| imports&nbsp;&nbsp;&nbsp;&nbsp;.lock |  |  |  |  | ??? | ????? |  |
-| imports&nbsp;&nbsp;&nbsp;&nbsp;.find_and_load |  |  | ??? |  | ??? | ????? |  |
-| imports&nbsp;&nbsp;&nbsp;&nbsp;.pkgcontext |  |  | ??? |  | ??? | ????? |  |
+| imports&nbsp;&nbsp;&nbsp;&nbsp;.lock |  |  |  |  |  | no |  |
+| imports&nbsp;&nbsp;&nbsp;&nbsp;.last_module_index |  |  | X |  |  | no | for now, will always need a global lock |
+| imports&nbsp;&nbsp;&nbsp;&nbsp;.extensions |  |  | X | X | no | no | for now, will always need a global lock |
+| imports&nbsp;&nbsp;&nbsp;&nbsp;.pkgcontext |  |  | X |  | no | no | for now, will always need a global lock |
+| imports&nbsp;&nbsp;&nbsp;&nbsp;.find_and_load |  |  | ??? |  | X | **YES** |  |
 |  |  |  |  |  |  |  |  |
 | **member** | **main** | **"const"** | **GIL**<br>**protects** | **object** | **interp**<br>**oriented** | **move?** | **notes** |
 | ceval&nbsp;&nbsp;&nbsp;&nbsp;.perf | ??? |  | ??? |  | ??? | ????? |  |
