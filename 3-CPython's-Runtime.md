@@ -199,7 +199,7 @@ along with the decisions as the where the piece should live
 |  |  |  |  |  |  |  |  |
 | **member** | **main** | **"const"** | **GIL**<br>**protects** | **object** | **interp**<br>**oriented** | **move?** | **notes** |
 | imports&nbsp;&nbsp;&nbsp;&nbsp;.inittab |  | X |  |  |  | no |  |
-| imports&nbsp;&nbsp;&nbsp;&nbsp;.lock |  |  |  |  |  | no |  |
+| imports&nbsp;&nbsp;&nbsp;&nbsp;.lock |  |  |  |  | X | **YES** |  |
 | imports&nbsp;&nbsp;&nbsp;&nbsp;.last_module_index |  |  | X |  |  | no | for now, will always need a global lock |
 | imports&nbsp;&nbsp;&nbsp;&nbsp;.extensions |  |  | X | X | no | no | for now, will always need a global lock |
 | imports&nbsp;&nbsp;&nbsp;&nbsp;.pkgcontext |  |  | X |  | no | no | for now, will always need a global lock |
@@ -268,7 +268,7 @@ Should be immortal:
 * `PyModuleDef` objects
 
 Other needs:
-* make sure the import lock is used around all relevant import-related C-API
+* we need a new global import lock to used around all relevant import-related C-API
 
 <details>
 <summary>(old notes)</summary>
