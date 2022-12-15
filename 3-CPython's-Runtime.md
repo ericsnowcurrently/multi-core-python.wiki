@@ -239,9 +239,9 @@ along with the decisions as the where the piece should live
 | **member** | **main** | **"const"** | **GIL**<br>**protects** | **object** | **interp**<br>**oriented** | **move?** | **notes** |
 | float_state&nbsp;&nbsp;&nbsp;&nbsp;.float_format<br>float_state&nbsp;&nbsp;&nbsp;&nbsp;.double_format |  | X |  |  |  | no |  |
 | unicode_state&nbsp;&nbsp;&nbsp;&nbsp;.ids |  |  |  |  |  | no |  |
-| dict_state&nbsp;&nbsp;&nbsp;&nbsp;.global_version<br>dict_state&nbsp;&nbsp;&nbsp;&nbsp;.next_keys_version |  |  | ??? |  | ??? | ????? |  |
-| func_state&nbsp;&nbsp;&nbsp;&nbsp;.next_version |  |  | ??? |  | ??? | ????? |  |
-| types&nbsp;&nbsp;&nbsp;&nbsp;.next_version_tag |  |  | ??? |  | ??? | ????? |  |
+| dict_state&nbsp;&nbsp;&nbsp;&nbsp;.global_version<br>dict_state&nbsp;&nbsp;&nbsp;&nbsp;.next_keys_version |  |  | X |  | ??? | ????? |  |
+| func_state&nbsp;&nbsp;&nbsp;&nbsp;.next_version |  |  | X |  | ??? | ????? |  |
+| types&nbsp;&nbsp;&nbsp;&nbsp;.next_version_tag |  |  | X |  | ??? | ????? |  |
 | cached_objects&nbsp;&nbsp;&nbsp;&nbsp;.str_replace_inf |  | X | X | X | X | **YES** |  |
 | cached_objects&nbsp;&nbsp;&nbsp;&nbsp;.interned_strings |  |  | X | X | ??? | ????? |  |
 | static_objects |  | X |  | X |  | no |  |
