@@ -200,19 +200,19 @@ along with the decisions as the where the piece should live
 | **member** | **main** | **"const"** | **GIL**<br>**protects** | **object** | **interp**<br>**oriented** | **move?** | **notes** |
 | imports&nbsp;&nbsp;&nbsp;&nbsp;.inittab |  | X |  |  |  | no |  |
 | imports&nbsp;&nbsp;&nbsp;&nbsp;.lock |  |  |  |  | X | **YES** |  |
-| imports&nbsp;&nbsp;&nbsp;&nbsp;.last_module_index |  |  | X |  |  | no | for now, will always need a global lock |
-| imports&nbsp;&nbsp;&nbsp;&nbsp;.extensions |  |  | X | X | no | no | for now, will always need a global lock |
-| imports&nbsp;&nbsp;&nbsp;&nbsp;.pkgcontext |  |  | X |  | no | no | for now, will always need a global lock |
+| imports&nbsp;&nbsp;&nbsp;&nbsp;.last_module_index |  |  | X |  |  | no | for now, will always need a global lock (GIL or granular) |
+| imports&nbsp;&nbsp;&nbsp;&nbsp;.extensions |  |  | X | X | no | no | for now, will always need a global lock (GIL or granular) |
+| imports&nbsp;&nbsp;&nbsp;&nbsp;.pkgcontext |  |  | X |  | no | no | for now, will always need a global lock (GIL or granular) |
 | imports&nbsp;&nbsp;&nbsp;&nbsp;.find_and_load |  |  | ??? |  | X | **YES** |  |
 |  |  |  |  |  |  |  |  |
 | **member** | **main** | **"const"** | **GIL**<br>**protects** | **object** | **interp**<br>**oriented** | **move?** | **notes** |
-| ceval&nbsp;&nbsp;&nbsp;&nbsp;.perf |  |  | X |  | ??? | ????? |  |
+| ceval&nbsp;&nbsp;&nbsp;&nbsp;.perf |  |  | X |  | ??? | no\* | for now, restrict to main interp |
 | ceval&nbsp;&nbsp;&nbsp;&nbsp;.signals_pending | X |  |  |  |  | no |  |
 | ceval&nbsp;&nbsp;&nbsp;&nbsp;.gil |  |  |  |  | X | **YES** | PEP 684 |
 | gilstate |  |  | ??? |  | ??? | ????? | this might get messy |
 |  |  |  |  |  |  |  |  |
 | **member** | **main** | **"const"** | **GIL**<br>**protects** | **object** | **interp**<br>**oriented** | **move?** | **notes** |
-| parser&nbsp;&nbsp;&nbsp;&nbsp;.memo_statistics |  |  |  |  | ??? | ????? | only atomic incr |
+| parser&nbsp;&nbsp;&nbsp;&nbsp;.memo_statistics |  |  |  |  |  | no | only atomic incr; only used for parser development |
 | getargs |  |  |  |  |  | no |  |
 | dtoa |  |  | X |  | X | X |  |
 | fileutils&nbsp;&nbsp;&nbsp;&nbsp;.force_ascii |  | X |  |  |  | no |  |
