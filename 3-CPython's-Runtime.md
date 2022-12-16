@@ -206,13 +206,13 @@ along with the decisions as the where the piece should live
 | imports&nbsp;&nbsp;&nbsp;&nbsp;.find_and_load |  |  | ??? |  | X | **YES** |  |
 |  |  |  |  |  |  |  |  |
 | **member** | **main** | **"const"** | **GIL**<br>**protects** | **object** | **interp**<br>**oriented** | **move?** | **notes** |
-| ceval&nbsp;&nbsp;&nbsp;&nbsp;.perf | ??? |  | ??? |  | ??? | ????? |  |
+| ceval&nbsp;&nbsp;&nbsp;&nbsp;.perf |  |  | X |  | ??? | ????? |  |
 | ceval&nbsp;&nbsp;&nbsp;&nbsp;.signals_pending | X |  |  |  |  | no |  |
 | ceval&nbsp;&nbsp;&nbsp;&nbsp;.gil |  |  |  |  | X | **YES** | PEP 684 |
-| gilstate |  |  | ??? |  | ??? | ????? |  |
+| gilstate |  |  | ??? |  | ??? | ????? | this might get messy |
 |  |  |  |  |  |  |  |  |
 | **member** | **main** | **"const"** | **GIL**<br>**protects** | **object** | **interp**<br>**oriented** | **move?** | **notes** |
-| parser&nbsp;&nbsp;&nbsp;&nbsp;.memo_statistics |  |  | ??? |  | ??? | ????? |  |
+| parser&nbsp;&nbsp;&nbsp;&nbsp;.memo_statistics |  |  |  |  | ??? | ????? | only atomic incr |
 | getargs |  |  |  |  |  | no |  |
 | dtoa |  |  | X |  | X | X |  |
 | fileutils&nbsp;&nbsp;&nbsp;&nbsp;.force_ascii |  | X |  |  |  | no |  |
@@ -243,7 +243,7 @@ along with the decisions as the where the piece should live
 | func_state&nbsp;&nbsp;&nbsp;&nbsp;.next_version |  |  | X |  | ??? | ????? |  |
 | types&nbsp;&nbsp;&nbsp;&nbsp;.next_version_tag |  |  | X |  | ??? | ????? |  |
 | cached_objects&nbsp;&nbsp;&nbsp;&nbsp;.str_replace_inf |  | X | X | X | X | **YES** |  |
-| cached_objects&nbsp;&nbsp;&nbsp;&nbsp;.interned_strings |  |  | X | X | ??? | ????? |  |
+| cached_objects&nbsp;&nbsp;&nbsp;&nbsp;.interned_strings |  |  | X | X | X | **YES** |  |
 | static_objects |  | X |  | X |  | no |  |
 
 #### relevant global variables
