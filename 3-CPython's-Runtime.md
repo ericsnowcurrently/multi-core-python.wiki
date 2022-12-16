@@ -185,10 +185,10 @@ along with the decisions as the where the piece should live
 | threads |  |  |  |  |  | no |  |
 | main_thread |  | X |  |  |  | no |  |
 | signals&nbsp;&nbsp;&nbsp;&nbsp;.handlers | X |  |  | X |  | no |  |
-| signals&nbsp;&nbsp;&nbsp;&nbsp;.wakeup | ??? |  |  |  |  | ????? |  |
-| signals&nbsp;&nbsp;&nbsp;&nbsp;.is_tripped | ??? |  |  |  |  | ????? |  |
+| signals&nbsp;&nbsp;&nbsp;&nbsp;.wakeup | X |  |  |  |  | no |  |
+| signals&nbsp;&nbsp;&nbsp;&nbsp;.is_tripped |  |  |  |  |  | no | atomic; only set in main thread |
 | signals&nbsp;&nbsp;&nbsp;&nbsp;.default_handler<br>signals&nbsp;&nbsp;&nbsp;&nbsp;.ignore_handler |  | X |  | X |  | **YES** |  |
-| signals&nbsp;&nbsp;&nbsp;&nbsp;.unhandled_keyboard_interrupt | ??? |  |  |  |  | ????? |  |
+| signals&nbsp;&nbsp;&nbsp;&nbsp;.unhandled_keyboard_interrupt | X |  |  |  |  |  |  |
 | open_code_hook<br>open_code_userdata |  | X |  |  |  | no | set by embedders |
 | audit_hook_head |  |  | X |  |  | no | `PySys_AddAuditHook()` races |
 |  |  |  |  |  |  |  |  |
