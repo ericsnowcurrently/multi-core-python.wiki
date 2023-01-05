@@ -36,10 +36,11 @@ The above is the essential work.  There is plenty of opportunity to optimize and
 These are all discussed in detail in [PEP 684](https://peps.python.org/pep-0684/).
 
 * objects exposed in public C-API - solved with immortal objects
-* per-interpreter vs. shared memory allocators - ~solved by using mimalloc (a thread-safe, performant allocator)~
+* per-interpreter vs. shared memory allocators - ~solved by tweaking the constraints and moving the object allocator to the interpreter~
+* fixing gilstate API - ???
 * impact on extension maintainers - solved with docs and by working directly with numpy, cython, etc.
 
-### Current Status Report (2022-11-16)
+### Current Status Report (2023-01-05)
 
 <details>
    <summary>expand</summary>
@@ -48,31 +49,23 @@ These are all discussed in detail in [PEP 684](https://peps.python.org/pep-0684/
 
 Recently completed (and milestones reached):
 
-* eliminated core use of `_Py_IDENTIFIER()` (thanks Kumar!)
-* PEP 683 (immortal objects) accepted 🥳
-* finished allocators analysis (move pymalloc state to interpreter) [branch](https://github.com/ericsnowcurrently/cpython/tree/try-per-interpreter-alloc)
-* settled on opt-in for per-interpreter GIL support in extensions
-* updated PEP 684 (and started new round of discussion)
-* added `_PyInterpreterConfig` with existing settings (now granular) and `_Py_NewInterpreterFromConfg()`
-* adjusted the optional per-interpreter restrictions (subprocess -> exec, add daemon threads, default to allowed for plain threads)
-* discussion with numpy maintainers (has mostly shifted to one-off consultation) (thanks Petr!)
-* moved a bunch of globals to `_PyRuntimeState` (and cleared even more from the whitelist)
+* finished consolidating most remaining globals to `_PyRuntimeState` (except "immortal" objects and globals in stdlib extensions)
 
 In process:
 
-* (Eddie) PEP 683 - implementation
+* (Eddie) PEP 683 - mitigate the performance regression a bit further
 * (Eric) tooling - add c-analyzer CI check (globals)
-* (Eric) PEP 684 - round 3 of discussions (final round?)
+* (Eric) PEP 684 - need final round of discussions (relative to gilstate API)
+* (Eric) analysis of runtime state for per-interpreter GIL ([gh-100227](https://github.com/python/cpython/issues/100227#issuecomment-1350127392))
 * (Daan) mimalloc - hooks for valgrind (mostly done), clang ASAN, etc.
 * (Dong-hee, Kumar, others) isolating stdlib extension modules
-* moving globals to `_PyRuntimeState`
-   * (Eric) moving the allocators
 * (Eric) explore concurrent.futures alternative to PEP 554
 * (Eric) PEP 554 - needs a serious update and maybe a significant change
 
 Blocked:
 
 * (by PEP 684) move allocators from `_PyRuntimeState` to `PyInterpreterState` (has branch, mostly ready)
+* (by PEP 684) isolate other global state that's sensitive to a per-interpreter GIL
 * (by PEP 684) extension module compatibility check (has PR, mostly ready)
 * (by PEP 684) move the GIL to `PyInterpreterState` (has PR)
 
@@ -91,65 +84,49 @@ Other:
 
 These will be either moved to `_PyRuntimeState`, moved to `PyInterpreterState`, or ignored (marked as safe).  Most that move to `_PyRuntimeState` will eventually be moved to `PyInterpreterState`.
 
-(Note: the total # of remaining globals dropped significantly recently because we dropped `_Py_IDENTIFER()` usaged and cleaned up the c-analyzer whitelist a bit.)
+(Note: between immortal objects and isolating stdlib extension modules, there aren't any global variables left to consolidate.)
 
 ```
 $ python3 Tools/c-analyzer/table-file.py Tools/c-analyzer/cpython/globals-to-fix.tsv
  --------------------------------------------------
   (262)       global objects to fix in core code
           92      exported builtin types (C-API)
-   (16)           other exported builtin types
-          16          Not in a .h file:
+          16      other exported builtin types
            4      private static builtin types
            8      static builtin structseq
          134      builtin exception types
            8      singletons
  --------------------------------------------------
-   (11)       global non-objects to fix in core code
-    (4)           effectively-const but initialized lazily
-           2          idempotent
-           2          others
-    (7)           state
-           1          local buffer
-           6          other
- --------------------------------------------------
-   (51)       global objects to fix in builtin modules
+   (46)       global objects to fix in builtin modules
           46      static types
-    (5)           other
-           5          state
  --------------------------------------------------
-   (23)       global non-objects to fix in builtin modules
-           6      initialized once
-          17      state
- --------------------------------------------------
-  (146)       global objects to fix in extension modules
-          73      static types
-   (21)           non-static types - initialized once
+  (138)       global objects to fix in extension modules
+          72      static types
+   (15)           non-static types - initialized once
            6          heap types
-          15          exception types
+           9          exception types
    (16)           cached - initialized once
            3          manually cached PyUnicodeOjbect
           13          other - during module init
-   (36)           other
+   (35)           other
           21          initialized once
-          15          state
+          14          state
  --------------------------------------------------
-   (74)       global non-objects to fix in extension modules
+   (73)       global non-objects to fix in extension modules
    (45)           initialized once
            2          pre-allocated buffer
           43          other
-          29      state
+          28      state
  --------------------------------------------------
-(total: 567)
+(total: 519)
 ```
 
 Analysis:
-* the total, 567, includes variables in core code, builtin modules, and stdlib extension modules
-* there would be 347 globals left to resolve, once all the extension modules are multi-interpreter-compatible (PEP 687)
-* of those 347, 300 are (mostly static) types (including all the builtin exceptions) and 8 are singletons, all of which will become immortal
-* that leaves 39 globals, of which there are 5 objects and 34 non-objects
-* of the non-objects, 10 basically never change
-* that leaves us with 24 non-object globals holding some sort of mutable state, none of which are all that tricky
+* the total, 519, includes variables in core code, builtin modules, and stdlib extension modules
+* there would be 310 globals left to resolve, once all the extension modules are multi-interpreter-compatible (PEP 687)
+* of those 310, 302 are (mostly static) types (including all the builtin exceptions) and 8 are singletons, all of which will become immortal
+* that leaves 0 globals to consolidate
+* (state in `_PyRuntimeState` still needs to be isolated, i.e. moved or guarded by locks)
 
 </details>
 
@@ -176,6 +153,8 @@ Analysis:
    * [x] intermediate edits
    * [x] settle on a solution for the allocators
    * [x] decide about distinct per-interpreter GIL compatibility in extensions
+   * [ ] find a solution for the gilstate API ([gh-59956](https://github.com/python/cpython/issues/59956))
+   * [ ] address any other non-trivial global state concerns (see [gh-100227](https://github.com/python/cpython/issues/100227#issuecomment-1350127392))
    * [ ] final round of python-dev discussion
    * [ ] final edits
    * [ ] submit to steering council
@@ -218,10 +197,7 @@ Analysis:
       * [ ] ? fix "c-analyzer.py data check" & add to CI
 * consolidate globals (see Tools/c-analyzer/cpython/globals-to-fix.tsv)
    * [x] ... (lots of stuff already done)
-   * [ ] finish consolidating globals to `_PyRuntimeState`
-   * [ ] determine what parts of `_PyRuntimeState` make sense to move to `PyInterpreterState` regardless of a per-interpreter GIL
-   * [ ] move those parts
-   * [ ] ...
+   * [x] finish consolidating globals to `_PyRuntimeState` (ignoring "immortal" objects, stdlib extensions)
 * interpreter isolation
    * [x] ... (lots of stuff already done)
    * port modules
@@ -298,7 +274,16 @@ Analysis:
    * [x] make tp_subclasses per-interpreter for static builtin types
    * [x] make tp_weaklist per-interpreter for static builtin types
    * [x] (**not trivial**) deal with `_PyArgs_Parser`
-   * [ ] move all other relevant state from `_PyRuntimeState` to `PyInterpreterState`
+   * [ ] immortalize the singleton objects
+   * [ ] immortalize the core/builtin static types
+   * [ ] isolate global state in `_PyRuntimeState` (some may make sense regardless of per-interpreter GIL)
+      * [ ] analyze ([gh-100227](https://github.com/python/cpython/issues/100227#issuecomment-1350127392); fill in the following sub-checklists)
+      * [ ] move state to `PyInterpreterState`
+         * [ ] ...
+      * [ ] (maybe) copy state to `PyInterpreterState` (where coexisting global/interpreter settings make sense)
+         * [ ] ...
+      * [ ] add granular locks to protect some of `_PyRuntimeState`
+         * [ ] ...
    * [ ] ...
    * [ ] 💥**move the GIL to PyInterpreterState**💥
 
