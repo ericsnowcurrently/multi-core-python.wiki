@@ -209,7 +209,12 @@ along with the decisions as the where the piece should live
 | ceval&nbsp;&nbsp;&nbsp;&nbsp;.perf |  |  | X |  | no\* | no | could be per-interpreter or restricted to main interp but, for now, we'll use a global lock |
 | ceval&nbsp;&nbsp;&nbsp;&nbsp;.signals_pending | X |  |  |  |  | no |  |
 | ceval&nbsp;&nbsp;&nbsp;&nbsp;.gil |  |  |  |  | X | **YES** | PEP 684 |
-| gilstate |  |  | ??? |  | ??? | ????? | this might get messy |
+|  |  |  |  |  |  |  |  |
+| **member** | **main** | **"const"** | **GIL**<br>**protects** | **object** | **interp**<br>**oriented** | **move?** | **notes** |
+| gilstate&nbsp;&nbsp;&nbsp;&nbsp;.check_enabled |  |  | X |  | no | no | maybe can be eliminated |
+| gilstate&nbsp;&nbsp;&nbsp;&nbsp;.tstate_current |  |  | X |  | ??? | ????? | a different solution may be necessary |
+| gilstate&nbsp;&nbsp;&nbsp;&nbsp;.autoInterpreterState |  |  | X |  | no | no | a different solution may be necessary |
+| gilstate&nbsp;&nbsp;&nbsp;&nbsp;.autoTSSkey |  | X |  |  | no | no |  |
 |  |  |  |  |  |  |  |  |
 | **member** | **main** | **"const"** | **GIL**<br>**protects** | **object** | **interp**<br>**oriented** | **move?** | **notes** |
 | parser&nbsp;&nbsp;&nbsp;&nbsp;.memo_statistics |  |  |  |  |  | no | only atomic incr; only used for parser development |
