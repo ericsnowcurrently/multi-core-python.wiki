@@ -36,7 +36,7 @@ The above is the essential work.  There is plenty of opportunity to optimize and
 These are all discussed in detail in [PEP 684](https://peps.python.org/pep-0684/).
 
 * objects exposed in public C-API - solved with immortal objects
-* per-interpreter vs. shared memory allocators - ~solved by using mimalloc (a thread-safe, performant allocator)~ solved by tweaking the constraints and moving the object allocator to the interpreter
+* per-interpreter vs. shared memory allocators - solved by ~using mimalloc (a thread-safe, performant allocator)~ tweaking the constraints and moving the object allocator to the interpreter
 * fixing gilstate API - ???
 * impact on extension maintainers - solved with docs and by working directly with numpy, cython, etc.
 
