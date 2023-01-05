@@ -206,7 +206,7 @@ along with the decisions as the where the piece should live
 | imports&nbsp;&nbsp;&nbsp;&nbsp;.find_and_load |  |  | ??? |  | X | **YES** |  |
 |  |  |  |  |  |  |  |  |
 | **member** | **main** | **"const"** | **GIL**<br>**protects** | **object** | **interp**<br>**oriented** | **move?** | **notes** |
-| ceval&nbsp;&nbsp;&nbsp;&nbsp;.perf |  |  | X |  | ??? | no\* | for now, restrict to main interp |
+| ceval&nbsp;&nbsp;&nbsp;&nbsp;.perf |  |  | X |  | no\* | no | could be per-interpreter or restricted to main interp but, for now, we'll use a global lock |
 | ceval&nbsp;&nbsp;&nbsp;&nbsp;.signals_pending | X |  |  |  |  | no |  |
 | ceval&nbsp;&nbsp;&nbsp;&nbsp;.gil |  |  |  |  | X | **YES** | PEP 684 |
 | gilstate |  |  | ??? |  | ??? | ????? | this might get messy |
