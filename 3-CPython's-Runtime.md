@@ -212,8 +212,8 @@ along with the decisions as the where the piece should live
 |  |  |  |  |  |  |  |  |
 | **member** | **main** | **"const"** | **GIL**<br>**protects** | **object** | **interp**<br>**oriented** | **move?** | **notes** |
 | gilstate&nbsp;&nbsp;&nbsp;&nbsp;.check_enabled |  |  | X |  | no | no | maybe can be eliminated |
-| gilstate&nbsp;&nbsp;&nbsp;&nbsp;.tstate_current |  |  | X |  | ??? | ????? | a different solution may be necessary |
-| gilstate&nbsp;&nbsp;&nbsp;&nbsp;.autoInterpreterState |  | X |  |  | no | no | always the main interpreter; a different solution may be necessary |
+| gilstate&nbsp;&nbsp;&nbsp;&nbsp;.tstate_current |  |  | X |  | X | **YES** | a different solution may be necessary (`gil.last_holder`?) |
+| gilstate&nbsp;&nbsp;&nbsp;&nbsp;.autoInterpreterState |  | X* |  |  | no | no | always the main interpreter; a different solution may be necessary |
 | gilstate&nbsp;&nbsp;&nbsp;&nbsp;.autoTSSkey |  | X |  |  | no | no |  |
 |  |  |  |  |  |  |  |  |
 | **member** | **main** | **"const"** | **GIL**<br>**protects** | **object** | **interp**<br>**oriented** | **move?** | **notes** |
