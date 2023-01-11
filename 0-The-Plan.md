@@ -147,6 +147,32 @@ Analysis:
 
 (See [PEP 684](https://peps.python.org/pep-0684/).)
 
+#### high-level:
+
+before PEP 684 is accepted:
+
+* port remaining stdlib extensions
+* isolate appropriate runtime state to `PyInterpreterState` ([issue](https://github.com/python/cpython/issues/100227))
+* fix existing bugs (incl. [gilstate API](https://github.com/python/cpython/issues/59956))
+* CI check
+* (finish immortal objects impl.)
+* PEP 684
+
+after PEP 684 is accepted:
+
+(possibly do all this in a demo branch earlier)
+
+* add locks around some runtime state ([issue](https://github.com/python/cpython/issues/100227))
+* isolate some runtime state to `PyInterpreterState` ([issue](https://github.com/python/cpython/issues/100227))
+* add new check to `ExtensionFileLoader` (including `PyInterpreterConfig` field, etc.)
+* add new public API
+* add `PyInterpreterConfig.own_gil`
+* resolve GIL-related constraints on allocators API
+* **move GIL to `PyInterpreterState`**
+* docs
+
+#### detailed TODO list:
+
 * PEP 684
    * [x] write and publish
    * [x] initial python-dev discussion
