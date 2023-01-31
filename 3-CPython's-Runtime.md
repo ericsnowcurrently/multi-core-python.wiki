@@ -223,10 +223,10 @@ along with the decisions as the where the piece should live
 | fileutils&nbsp;&nbsp;&nbsp;&nbsp;.force_ascii |  | X |  |  |  | no |  |
 |  |  |  |  |  |  |  |  |
 | **member** | **main** | **"const"** | **GIL**<br>**protects** | **object** | **interp**<br>**oriented** | **move?** | **notes** |
-| faulthandler&nbsp;&nbsp;&nbsp;&nbsp;.fatal_error | ??? |  | ??? | X | ??? | ????? |  |
-| faulthandler&nbsp;&nbsp;&nbsp;&nbsp;.thread | ??? |  | ??? | X | ??? | ????? |  |
-| faulthandler&nbsp;&nbsp;&nbsp;&nbsp;.user_signals | ??? |  | ??? | X | ??? | ????? |  |
-| faulthandler&nbsp;&nbsp;&nbsp;&nbsp;.stack<br>faulthandler&nbsp;&nbsp;&nbsp;&nbsp;.old_stack | ??? |  | ??? |  | ??? | ????? |  |
+| faulthandler&nbsp;&nbsp;&nbsp;&nbsp;.fatal_error |  |  | X | X | X* | no | could have some per-interpreter state |
+| faulthandler&nbsp;&nbsp;&nbsp;&nbsp;.thread |  |  | X | X | X* | no | could have all per-interpreter state |
+| faulthandler&nbsp;&nbsp;&nbsp;&nbsp;.user_signals |  |  | X | X* |  | no | could have all per-interpreter state |
+| faulthandler&nbsp;&nbsp;&nbsp;&nbsp;.stack<br>faulthandler&nbsp;&nbsp;&nbsp;&nbsp;.old_stack |  |  | X |  |  | no |  |
 |  |  |  |  |  |  |  |  |
 | **member** | **main** | **"const"** | **GIL**<br>**protects** | **object** | **interp**<br>**oriented** | **move?** | **notes** |
 | tracemalloc&nbsp;&nbsp;&nbsp;&nbsp;.config | ??? |  | ??? |  |  | ????? |  |
