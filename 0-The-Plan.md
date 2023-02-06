@@ -40,7 +40,7 @@ These are all discussed in detail in [PEP 684](https://peps.python.org/pep-0684/
 * fixing gilstate API - ???
 * impact on extension maintainers - solved with docs and by working directly with numpy, cython, etc.
 
-### Current Status Report (2023-01-05)
+### Current Status Report (2023-02-06)
 
 <details>
    <summary>expand</summary>
