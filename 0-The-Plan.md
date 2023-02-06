@@ -50,17 +50,20 @@ These are all discussed in detail in [PEP 684](https://peps.python.org/pep-0684/
 Recently completed (and milestones reached):
 
 * finished consolidating most remaining globals to `_PyRuntimeState` (except "immortal" objects and globals in stdlib extensions)
+* PEP 683 (immortal objects) status update (for final Steering Council approval)
+* PEP 554 updates
+* finished analysis of runtime state for per-interpreter GIL ([gh-100227](https://github.com/python/cpython/issues/100227#issuecomment-1350127392))
+* finished analysis of GILState API
+* submitted PEP 684 to Steering Council
 
 In process:
 
-* (Eddie) PEP 683 - mitigate the performance regression a bit further
+* (Eddie) PEP 683 - final discussions with Steering Council (and then merge)
 * (Eric) tooling - add c-analyzer CI check (globals)
-* (Eric) PEP 684 - need final round of discussions (relative to gilstate API)
-* (Eric) analysis of runtime state for per-interpreter GIL ([gh-100227](https://github.com/python/cpython/issues/100227#issuecomment-1350127392))
+* (Eric) PEP 684 - waiting on Steering Council
 * (Daan) mimalloc - hooks for valgrind (mostly done), clang ASAN, etc.
 * (Dong-hee, Kumar, others) isolating stdlib extension modules
 * (Eric) explore concurrent.futures alternative to PEP 554
-* (Eric) PEP 554 - needs a serious update and maybe a significant change
 
 Blocked:
 
@@ -73,7 +76,6 @@ Upcoming:
 
 * PEP 683 - docs updates
 * PEP 683 - make more objects immortal
-* PEP 684 - submit to steering council (may be delayed due to steering council elections)
 
 Other:
 
@@ -173,33 +175,6 @@ after PEP 684 is accepted:
 
 #### detailed TODO list:
 
-* PEP 684
-   * [x] write and publish
-   * [x] initial python-dev discussion
-   * [x] intermediate edits
-   * [x] settle on a solution for the allocators
-   * [x] decide about distinct per-interpreter GIL compatibility in extensions
-   * [ ] find a solution for the gilstate API ([gh-59956](https://github.com/python/cpython/issues/59956))
-   * [ ] address any other non-trivial global state concerns (see [gh-100227](https://github.com/python/cpython/issues/100227#issuecomment-1350127392))
-   * [ ] final round of python-dev discussion
-   * [ ] final edits
-   * [ ] submit to steering council
-   * pre-implementation
-      * [x] add `_PyInterpreterConfig`
-      * [x] add `_Py_NewInterpreterFromConfig()`
-      * [x] update optional restrictions
-      * [ ] ...
-   * implementation - [gh-99113](https://github.com/python/cpython/issues/99113) (blocked until PEP 684 is accepted)
-      * [ ] change private C-API to public
-      * move state from `_PyRuntimeState` to `PyInterpreterState`
-         * [ ] allocators [branch](https://github.com/ericsnowcurrently/cpython/tree/per-interpreter-alloc)
-         * [ ] the GIL [PR](https://github.com/python/cpython/pull/99114)
-         * [ ] ...
-      * [ ] extension module restrictions [gh-98627](https://github.com/python/cpython/issues/98627) [PR](https://github.com/python/cpython/pull/99040)
-      * [ ] make `PyInterpreterConfig` and `Py_NewInterpreterFromConfig()` public API
-      * [ ] add `PyInterpreterConfig.own_gil`
-      * [ ] docs additions
-      * [ ] ...
 * runtime improvements
    * [x] clean up init (PEPs 432, 587)
    * [x] add `_PyRuntimeState`
@@ -274,7 +249,7 @@ after PEP 684 is accepted:
          * [ ] _testcapi
          * [ ] _testimportmultiple
          * [ ] _testinternalcapi
-         * [ ] _xxsubinterpreters
+         * [x] _xxsubinterpreters
          * [ ] _xxtestfuzz
          * [x] xxlimited, xxlimited_35, xxmodule, xxsubtype
    * isolate modules (ported but still have globals)
@@ -285,9 +260,11 @@ after PEP 684 is accepted:
          * [ ] _ssl
          * [ ] _zoneinfo
          * [ ] array
+         * [ ] faulthandler ([issue](https://github.com/python/cpython/issues/101509))
          * [ ] nis
          * [ ] pyexpat
          * [ ] syslog
+         * [ ] tracemalloc ([issue](https://github.com/python/cpython/issues/101520))
       * test modules
          * [ ] _testmultiphase
          * [ ] xxlimited_35
@@ -303,15 +280,64 @@ after PEP 684 is accepted:
    * [ ] immortalize the singleton objects
    * [ ] immortalize the core/builtin static types
    * [ ] isolate global state in `_PyRuntimeState` (some may make sense regardless of per-interpreter GIL)
-      * [ ] analyze ([gh-100227](https://github.com/python/cpython/issues/100227#issuecomment-1350127392); fill in the following sub-checklists)
+      * [x] analyze ([gh-100227](https://github.com/python/cpython/issues/100227#issuecomment-1350127392); fill in the following sub-checklists)
       * [ ] move state to `PyInterpreterState`
-         * [ ] ...
+         * [ ] `_PyRuntimeState.allocators.obj_arena`  (effectively coupled to `_PyRuntime.obmalloc`)
+         * [ ] `_PyRuntimeState.obmalloc`
+         * [ ] `_PyRuntimeState.signals.default_handler`  (move to module state)
+         * [ ] `_PyRuntimeState.signals.ignore_handler`  (move to module state)
+         * [ ] `_PyRuntimeState.imports.lock`
+         * [ ] `_PyRuntimeState.imports.find_and_load`
+         * [ ] `_PyRuntimeState.dtoa`
+         * [ ] `_PyRuntimeState.dict_state.global_version`
+         * [ ] `_PyRuntimeState.dict_state.next_keys_version`
+         * [ ] `_PyRuntimeState.func_state.next_version`
+         * [ ] `_PyRuntimeState.types.next_version_tag`  (special-case for global/immortal types)
+         * [ ] `_PyRuntimeState.cached_objects.str_replace_inf`
+         * [ ] `_PyRuntimeState.cached_objects.interned`
+         * [ ] Objects/object.c - `_Py_RefTotal` (sort of duplicated on runtime state)
       * [ ] (maybe) copy state to `PyInterpreterState` (where coexisting global/interpreter settings make sense)
-         * [ ] ...
-      * [ ] add granular locks to protect some of `_PyRuntimeState`
          * [ ] ...
    * [ ] ...
    * [ ] 💥**move the GIL to PyInterpreterState**💥
+* PEP 684
+   * [x] write and publish
+   * [x] initial python-dev discussion
+   * [x] intermediate edits
+   * [x] settle on a solution for the allocators
+   * [x] decide about distinct per-interpreter GIL compatibility in extensions
+   * [x] find a solution for the gilstate API ([gh-59956](https://github.com/python/cpython/issues/59956))
+   * [x] address any other non-trivial global state concerns (see [gh-100227](https://github.com/python/cpython/issues/100227#issuecomment-1350127392))
+   * [x] final round of python-dev discussion
+   * [x] final edits
+   * [x] submit to steering council ([issue](https://github.com/python/steering-council/issues/167))
+   * pre-implementation
+      * [x] add `_PyInterpreterConfig`
+      * [x] add `_Py_NewInterpreterFromConfig()`
+      * [x] update optional restrictions
+      * [ ] ...
+   * implementation - [gh-99113](https://github.com/python/cpython/issues/99113) (blocked until PEP 684 is accepted)
+      * [ ] change private C-API to public
+      * [ ] add granular locks to protect some of `_PyRuntimeState` (were protected by the GIL)
+         * [ ] `_PyRuntimeState.exitfuncs`  (race in `Py_AtExit()`)
+         * [ ] `_PyRuntimeState.nexitfuncs`  (race in `Py_AtExit()`)
+         * [ ] `_PyRuntimeState.allocators`  ([`PyMem_SetAllocator()`](https://docs.python.org/3/c-api/memory.html#c.PyMem_SetAllocator) with "wrappers"; also when using [mem/obj allocators](https://docs.python.org/3.12/c-api/memory.html#allocator-domains))
+         * [ ] `_PyRuntimeState.audit_hook_head`  (race in `PySys_AddAuditHook()`)
+         * [ ] `_PyRuntimeState.ceval.perf`
+         * [ ] Objects/longobject.c - (long_from_non_binary_base) `log_base_BASE`  (lazy)
+         * [ ] Objects/longobject.c - (long_from_non_binary_base) `convwidth_base`  (lazy)
+         * [ ] Objects/longobject.c - (long_from_non_binary_base) `convmultmax_base`  (lazy)
+         * [ ] Objects/object.c - `_Py_RefTotal` (also added to interpreter state)
+      * move state from `_PyRuntimeState` to `PyInterpreterState`
+         * [ ] allocators [branch](https://github.com/ericsnowcurrently/cpython/tree/per-interpreter-alloc)
+         * [ ] `_PyRuntimeState.tstate_current`
+         * [ ] the GIL [PR](https://github.com/python/cpython/pull/99114)
+         * [ ] ...
+      * [ ] extension module restrictions [gh-98627](https://github.com/python/cpython/issues/98627) [PR](https://github.com/python/cpython/pull/99040)
+      * [ ] make `PyInterpreterConfig` and `Py_NewInterpreterFromConfig()` public API
+      * [ ] add `PyInterpreterConfig.own_gil`
+      * [ ] docs additions
+      * [ ] ...
 
 ### Immortal Objects
 
