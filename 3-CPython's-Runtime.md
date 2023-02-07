@@ -177,7 +177,7 @@ along with the decisions as the where the piece should live
 |  |  |  |  |  |  |  |  |
 | **member** | **main** | **"const"** | **GIL**<br>**protects** | **object** | **interp**<br>**oriented** | **move?** | **notes** |
 | allocators&nbsp;&nbsp;&nbsp;&nbsp;.standard<br>allocators&nbsp;&nbsp;&nbsp;&nbsp;.debug |  |  | ??? |  |  | no |  |
-| allocators&nbsp;&nbsp;&nbsp;&nbsp;.obj_arena |  |  | X |  | X | **YES** | coupled to obmalloc but has own C-API |
+| allocators&nbsp;&nbsp;&nbsp;&nbsp;.obj_arena |  |  |  |  |  | no | default is thread-safe but PyMem allocator requires GIL |
 | obmalloc&nbsp;&nbsp;&nbsp;&nbsp;.dump_debug_stats |  |  |  |  |  | no | no race since op is idempotent and data is bool |
 | obmalloc&nbsp;&nbsp;&nbsp;&nbsp;.pools<br>obmalloc&nbsp;&nbsp;&nbsp;&nbsp;.mgmt<br>obmalloc&nbsp;&nbsp;&nbsp;&nbsp;.usage |  |  |  |  | X | **YES** | allocator API promises thread-safety, so no races |
 | pyhash_state |  | X |  |  |  | no |  |
