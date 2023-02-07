@@ -34,7 +34,10 @@ The content of `_PyRuntime` is coupled with the runtime lifecycle (`Py_Initializ
 Mainly, it holds information and resources shared by the main interpreter
 and any subinterpreters, along with data related to the runtime lifecycle.
 
-A detailed break-down:
+<details>
+<summary>A detailed break-down:</summary>
+
+<BR/>
 
 * the runtime lifecycle state (e.g. `initialized`)
 * hooks tied to the runtime lifecycle (e.g. "atexit" funcs called in `Py_Finalize()`)
@@ -66,6 +69,8 @@ A detailed break-down:
 isolation between interpreters.  Some will need to be protected
 by granular locks, if the GIL is moved.)
 
+</details>
+
 ### Global Variables
 
 Most of the runtime data/state used to be found in C global variables,
@@ -79,7 +84,10 @@ interpreters, though not all variables are used by all interpreters.
 
 * , which are mostly not shared or are effectively const
 
-A detailed break-down:
+<details>
+<summary>A detailed break-down:</summary>
+
+<BR/>
 
 * effectively const info about the process's execution environment
    * set once before/during the first `Py_Initialize()`
@@ -94,14 +102,21 @@ A detailed break-down:
 
 See Tools/c-analyzer/cpython/ignored.tsv for the full (categorized) list.
 
+</details>
+
 ### Process-Level Resources
 
-A detailed break-down:
+<details>
+<summary>A detailed break-down:</summary>
+
+<BR/>
 
 * file descriptors
 * env vars
 * signals
 * ...
+
+</details>
 
 ### PyInterpreterState
 
@@ -118,7 +133,10 @@ associate with a Python program.  At the same time, it defers the state
 for executing Python code (the eval loop) to `PyThreadState`, supporting
 multiple threads at a time.
 
-A detailed break-down:
+<details>
+<summary>A detailed break-down:</summary>
+
+<BR/>
 
 * interpreter metadata
 * the set of Python threads
@@ -132,6 +150,8 @@ A detailed break-down:
 
 Note that some state will be moving here from `_PyRuntimeState`.
 
+</details>
+
 ### PyThreadState
 
 [The `PyThreadState` Definition](https://github.com/python/cpython/blob/985a71032bf055240e61259285a0b4925c925383/Include/cpython/pystate.h#L110-L230)
@@ -139,7 +159,10 @@ Note that some state will be moving here from `_PyRuntimeState`.
 The thread state is focused on the execution of Python code
 in an OS thread (i.e. a single running eval loop).
 
-A detailed break-down:
+<details>
+<summary>A detailed break-down:</summary>
+
+<BR/>
 
 * thread metadata
 * recursion state
@@ -148,6 +171,8 @@ A detailed break-down:
 * an "async" exception to raise
 * context state
 * the Python code execution stack (incl. current frame)
+
+</details>
 
 ## Isolating Interpreter State
 
@@ -167,6 +192,11 @@ along with the decisions as the where the piece should live
 (in runtime state, interpreter state, or somewhere in between).
 
 ### _PyRuntimeState Analysis
+
+<details>
+<summary>(expand)</summary>
+
+<BR/>
 
 | **member** | **main** | **"const"** | **GIL**<br>**protects** | **object** | **interp**<br>**oriented** | **move?** | **notes** |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | --- |
@@ -424,6 +454,8 @@ Related to:
 - [bpo-10915](https://bugs.python.org/issue10915)
 - [bpo-15751](https://bugs.python.org/issue15751)
 - (possibly another bpo)
+
+</details>
 
 </details>
 
