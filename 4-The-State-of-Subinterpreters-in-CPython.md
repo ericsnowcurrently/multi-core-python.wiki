@@ -40,3 +40,4 @@ However, in the last few years there has been an increased usage:
 * WeeChat (https://bugs.python.org/issue44050 & https://github.com/poljar/weechat-matrix/issues/248)
 * wee-slack (https://github.com/wee-slack/wee-slack/issues/812)
 * kodi (https://bugzilla.redhat.com/show_bug.cgi?id=2034962)
+* ...
