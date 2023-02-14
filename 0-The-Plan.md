@@ -328,6 +328,7 @@ after PEP 684 is accepted:
          * [ ] Objects/longobject.c - (long_from_non_binary_base) `convwidth_base`  (lazy)
          * [ ] Objects/longobject.c - (long_from_non_binary_base) `convmultmax_base`  (lazy)
          * [ ] Objects/object.c - `_Py_RefTotal` (also added to interpreter state)
+      * [ ] add a granular lock for importing extension modules (will protect `_PyRuntimeState.imports.extensions` and `_PyRuntimeState.imports.last_module_index`)
       * move state from `_PyRuntimeState` to `PyInterpreterState`
          * [ ] allocators [branch](https://github.com/ericsnowcurrently/cpython/tree/per-interpreter-alloc)
          * [ ] `_PyRuntimeState.tstate_current`
