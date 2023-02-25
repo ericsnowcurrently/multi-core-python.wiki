@@ -299,7 +299,8 @@ after PEP 684 is accepted:
       * [ ] (maybe) copy state to `PyInterpreterState` (where coexisting global/interpreter settings make sense)
          * [ ] ...
    * [ ] ...
-   * [ ] 💥**move the GIL to PyInterpreterState**💥
+   * bugs:
+      * [ ] [gh-102251](https://github.com/python/cpython/issues/102251): fix refleak in test_imp
 * PEP 684
    * [x] write and publish
    * [x] initial python-dev discussion
@@ -332,7 +333,7 @@ after PEP 684 is accepted:
       * move state from `_PyRuntimeState` to `PyInterpreterState`
          * [ ] allocators [branch](https://github.com/ericsnowcurrently/cpython/tree/per-interpreter-alloc)
          * [ ] `_PyRuntimeState.tstate_current`
-         * [ ] the GIL [PR](https://github.com/python/cpython/pull/99114)
+         * [ ] 💥**the GIL**💥 [PR](https://github.com/python/cpython/pull/99114)
          * [ ] ...
       * [ ] extension module restrictions [gh-98627](https://github.com/python/cpython/issues/98627) [PR](https://github.com/python/cpython/pull/99040)
       * [ ] make `PyInterpreterConfig` and `Py_NewInterpreterFromConfig()` public API
