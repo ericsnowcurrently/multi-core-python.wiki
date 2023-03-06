@@ -271,7 +271,6 @@ after PEP 684 is accepted:
          * [ ] xxmodule
          * [ ] xxsubtype
    * [x] deal with `_Py_IDENTIFIER()` in stdlib extension modules
-   * [ ] (**not trivial**) address memory allocator API guarantees about the GIL
    * [x] move the allocators (https://github.com/ericsnowcurrently/cpython/tree/per-interpreter-alloc)
    * [x] add per-interpreter state for static builtin types
    * [x] make tp_subclasses per-interpreter for static builtin types
@@ -284,16 +283,16 @@ after PEP 684 is accepted:
       * [ ] move state to `PyInterpreterState`
          * [ ] ~`_PyRuntimeState.allocators.obj_arena`  (effectively coupled to `_PyRuntime.obmalloc`)~
          * [ ] `_PyRuntimeState.obmalloc`
-         * [ ] `_PyRuntimeState.signals.default_handler`  (move to module state)
-         * [ ] `_PyRuntimeState.signals.ignore_handler`  (move to module state)
+         * [x] `_PyRuntimeState.signals.default_handler`  (move to module state)
+         * [x] `_PyRuntimeState.signals.ignore_handler`  (move to module state)
          * [ ] `_PyRuntimeState.imports.lock`
          * [ ] `_PyRuntimeState.imports.find_and_load`
-         * [ ] `_PyRuntimeState.dtoa`
+         * [x] `_PyRuntimeState.dtoa`
          * [ ] `_PyRuntimeState.dict_state.global_version`
          * [ ] `_PyRuntimeState.dict_state.next_keys_version`
          * [ ] `_PyRuntimeState.func_state.next_version`
          * [ ] `_PyRuntimeState.types.next_version_tag`  (special-case for global/immortal types)
-         * [ ] `_PyRuntimeState.cached_objects.str_replace_inf`
+         * [x] `_PyRuntimeState.cached_objects.str_replace_inf`
          * [ ] `_PyRuntimeState.cached_objects.interned`
          * [ ] Objects/object.c - `_Py_RefTotal` (sort of duplicated on runtime state)
       * [ ] (maybe) copy state to `PyInterpreterState` (where coexisting global/interpreter settings make sense)
@@ -319,6 +318,7 @@ after PEP 684 is accepted:
       * [ ] ...
    * implementation - [gh-99113](https://github.com/python/cpython/issues/99113) (blocked until PEP 684 is accepted)
       * [ ] change private C-API to public
+      * [ ] (**not trivial**) address memory allocator API guarantees about the GIL
       * [ ] add granular locks to protect some of `_PyRuntimeState` (were protected by the GIL)
          * [ ] `_PyRuntimeState.exitfuncs`  (race in `Py_AtExit()`)
          * [ ] `_PyRuntimeState.nexitfuncs`  (race in `Py_AtExit()`)
