@@ -281,6 +281,8 @@ after PEP 684 is accepted:
    * [ ] isolate global state in `_PyRuntimeState` (some may make sense regardless of per-interpreter GIL)
       * [x] analyze ([gh-100227](https://github.com/python/cpython/issues/100227#issuecomment-1350127392); fill in the following sub-checklists)
       * [ ] move state to `PyInterpreterState`
+         * [ ] `_PyRuntimeState.faulthandler`  [issue](https://github.com/python/cpython/issues/101509)
+         * [ ] `_PyRuntimeState.tracemalloc`  [issue](https://github.com/python/cpython/issues/101520)
          * [ ] ~`_PyRuntimeState.allocators.obj_arena`  (effectively coupled to `_PyRuntime.obmalloc`)~
          * [ ] `_PyRuntimeState.obmalloc`
          * [x] `_PyRuntimeState.signals.default_handler`  (move to module state)
