@@ -287,10 +287,10 @@ after PEP 684 is accepted:
          * [ ] `_PyRuntimeState.obmalloc`
          * [x] `_PyRuntimeState.signals.default_handler`  (move to module state)
          * [x] `_PyRuntimeState.signals.ignore_handler`  (move to module state)
-         * [ ] `_PyRuntimeState.imports.lock`
-         * [ ] `_PyRuntimeState.imports.find_and_load`
+         * [x] `_PyRuntimeState.imports.lock`
+         * [x] `_PyRuntimeState.imports.find_and_load`
          * [x] `_PyRuntimeState.dtoa`
-         * [ ] `_PyRuntimeState.dict_state.global_version`
+         * [x] `_PyRuntimeState.dict_state.global_version`
          * [x] `_PyRuntimeState.dict_state.next_keys_version`
          * [x] `_PyRuntimeState.func_state.next_version`
          * [ ] `_PyRuntimeState.types.next_version_tag`  (special-case for global/immortal types)
