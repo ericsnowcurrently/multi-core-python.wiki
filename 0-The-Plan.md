@@ -291,8 +291,8 @@ after PEP 684 is accepted:
          * [ ] `_PyRuntimeState.imports.find_and_load`
          * [x] `_PyRuntimeState.dtoa`
          * [ ] `_PyRuntimeState.dict_state.global_version`
-         * [ ] `_PyRuntimeState.dict_state.next_keys_version`
-         * [ ] `_PyRuntimeState.func_state.next_version`
+         * [x] `_PyRuntimeState.dict_state.next_keys_version`
+         * [x] `_PyRuntimeState.func_state.next_version`
          * [ ] `_PyRuntimeState.types.next_version_tag`  (special-case for global/immortal types)
          * [x] `_PyRuntimeState.cached_objects.str_replace_inf`
          * [ ] `_PyRuntimeState.cached_objects.interned`
