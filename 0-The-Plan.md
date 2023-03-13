@@ -253,6 +253,8 @@ after PEP 684 is accepted:
          * [ ] _xxtestfuzz
          * [x] xxlimited, xxlimited_35, xxmodule, xxsubtype
    * isolate modules (ported but still have globals)
+      * builtin modules
+         * [ ] _collections
       * stdlib extension modules
          * [ ] _curses_panel
          * [ ] _lsprof (rotatingtree.c)
