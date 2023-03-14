@@ -345,6 +345,82 @@ after PEP 684 is accepted:
       * [ ] docs additions
       * [ ] ...
 
+
+#### Remaining Work for beta1 with Time Estimates
+
+<details>
+<summary>(expand)</summary>
+
+Estimates are in units of 1 day.  Time waiting for reviews is not included.
+A trailing `*` indicates that additional work has already been done (e.g. there's a branch ready).
+
+The aggregate estimate is about 64 days (33 days if you leave out the extension modules).
+
+```
+isolate extension modules (31):
+
+(Estimates on porting are strictly guesses where there isn't a \*.)
+
+* 1* port _io (builtin)
+* 3* port _tracemalloc (builtin)
+* 1* port _asyncio
+* 1 port _ctypes
+* 1 port _curses
+* 1 port _datetime
+* 1 port _decimal
+* 1 port _elementtree
+* 1 port _msi
+* 1 port _pickle
+* 1 port _socket
+* 1 port _tkinter
+* 1 port msvcrt
+* 1 port ossaudiodev
+* 1 port readline
+* 1 port winreg
+* 1 port winsound
+* 1 isolate _collections (builtin)
+* 1 isolate _curses_panel
+* 1 isolate _lsprof
+* 1 isolate _multibytecodec
+* 1 isolate _ssl
+* 1 isolate _zoneinfo
+* 1 isolate array
+* 2* isolate faulthandler
+* 1 isolate nis
+* 1 isolate pyexpat
+* 1 isolate syslog
+
+other interpreter isolation (8):
+
+* 1 immortalize the singleton objects
+* 1 immortalize the core/builtin static types
+* 2* move `_PyRuntimeState.obmalloc` to `PyInterpreterState`
+* 2* move `_PyRuntimeState.types.next_version_tag` to `PyInterpreterState`
+* 1* move `_PyRuntimeState.cached_objects.interned` to `PyInterpreterState` (or make atomic)
+* 1* move `_Py_RefTotal` to `PyInterpreterState`
+
+per-interpreter GIL (21-22):
+
+* 2 add a lock for `_PyRuntimeState.allocators`
+* 3 address memory allocator API guarantees about the GIL
+* 1 add a lock for `_PyRuntimeState.exitfuncs` and `_PyRuntimeState.nexitfuncs`
+* 1 add a lock for `_PyRuntimeState.audit_hook_head`
+* 1 add a lock for `_PyRuntimeState.ceval.perf`
+* 1 add a lock for lazy PyLongObject global state (`log_base_BASE`, `convwidth_base`, `convmultmax_base`)
+* 1 (maybe) add a lock for the global part of `_Py_RefTotal`
+* 3* add a lock for importing extension modules
+* 5 move `_PyRuntimeState.tstate_current` to `PyInterpreterState`
+* 2 add `PyInterpreterConfig.own_gil`
+* 2* move the GIL to `PyInterpreterState`
+
+other PEP 684 (3):
+
+* 1 change private C-API to public
+* 2 (maybe) add extra extension module restrictions
+```
+
+</details>
+
 ### Immortal Objects
 
 (This is mostly Eddie Elizondo's project.  See [gh-84436](https://github.com/python/cpython/issues/84436).)
