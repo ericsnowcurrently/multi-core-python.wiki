@@ -205,7 +205,7 @@ after PEP 684 is accepted:
       * (`grep -l PyMODINIT_FUNC {Python,Modules}/**/*.c | xargs grep -L PyModuleDef_Init`)
       * builtin modules (see Modules/config.c)
          * [x] _abc, _ast, _codecs, _collections, _functools, _imp
-         * [ ] _io
+         * [ ] _io [[issue](https://github.com/python/cpython/issues/101819)]
          * [x] _locale, _operator, _signal, _sre, _stat, _string, _symtable, _thread, _tokenize
          * [ ] _tracemalloc
          * [x] _warnings, _weakref, atexit
@@ -217,7 +217,7 @@ after PEP 684 is accepted:
          * [ ] _asyncio
          * [x] _bisect, _blake2, _bz2, _contextvars, _crypt, _csv
          * [ ] _ctypes
-         * [ ] _curses
+         * [ ] _curses [[issue](https://github.com/python/cpython/issues/101714)]
          * [x] _curses_panel
          * [ ] _datetime
          * [x] _dbm
