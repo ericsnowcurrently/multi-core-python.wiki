@@ -190,7 +190,7 @@ after PEP 684 is accepted:
    * [ ] ensure all globals are getting found
    * [ ] improve error message for failed check
    * [ ] improve CLI help
-   * [ ] enable CI check
+   * [x] enable CI check
    * bonus:
       * [ ] ? explicitly mark actually const globals as const that currently aren't marked (listed in ignored.tsv)
       * [ ] ? support non-GCC, non-linux
@@ -201,11 +201,12 @@ after PEP 684 is accepted:
    * [x] finish consolidating globals to `_PyRuntimeState` (ignoring "immortal" objects, stdlib extensions)
 * interpreter isolation
    * [x] ... (lots of stuff already done)
+   * [ ] fix `_io` module isolation [[PR](https://github.com/python/cpython/pull/102663)]
    * port modules
       * (`grep -l PyMODINIT_FUNC {Python,Modules}/**/*.c | xargs grep -L PyModuleDef_Init`)
       * builtin modules (see Modules/config.c)
          * [x] _abc, _ast, _codecs, _collections, _functools, _imp
-         * [ ] _io [[issue](https://github.com/python/cpython/issues/101819)]
+         * [ ] _io [[issue](https://github.com/python/cpython/issues/101819)] [[PR](https://github.com/python/cpython/pull/101948)]
          * [x] _locale, _operator, _signal, _sre, _stat, _string, _symtable, _thread, _tokenize
          * [ ] _tracemalloc
          * [x] _warnings, _weakref, atexit
@@ -282,11 +283,12 @@ after PEP 684 is accepted:
    * [ ] immortalize the core/builtin static types
    * [ ] isolate global state in `_PyRuntimeState` (some may make sense regardless of per-interpreter GIL)
       * [x] analyze ([gh-100227](https://github.com/python/cpython/issues/100227#issuecomment-1350127392); fill in the following sub-checklists)
+      * [ ] (maybe) keep global (safely): `_PyRuntimeState.cached_objects.interned`  [[PR](https://github.com/python/cpython/pull/102858)]
       * [ ] move state to `PyInterpreterState`
          * [ ] `_PyRuntimeState.faulthandler`  [issue](https://github.com/python/cpython/issues/101509)
          * [ ] `_PyRuntimeState.tracemalloc`  [issue](https://github.com/python/cpython/issues/101520)
          * [ ] ~`_PyRuntimeState.allocators.obj_arena`  (effectively coupled to `_PyRuntime.obmalloc`)~
-         * [ ] `_PyRuntimeState.obmalloc`
+         * [ ] `_PyRuntimeState.obmalloc`  [[issue](https://github.com/python/cpython/issues/101659)] [[PR](https://github.com/python/cpython/pull/101660)]
          * [x] `_PyRuntimeState.signals.default_handler`  (move to module state)
          * [x] `_PyRuntimeState.signals.ignore_handler`  (move to module state)
          * [x] `_PyRuntimeState.imports.lock`
@@ -295,10 +297,10 @@ after PEP 684 is accepted:
          * [x] `_PyRuntimeState.dict_state.global_version`
          * [x] `_PyRuntimeState.dict_state.next_keys_version`
          * [x] `_PyRuntimeState.func_state.next_version`
-         * [ ] `_PyRuntimeState.types.next_version_tag`  (special-case for global/immortal types)
+         * [ ] `_PyRuntimeState.types.next_version_tag`  (special-case for global/immortal types) [[issue](https://github.com/python/cpython/issues/95795)] [[PR](https://github.com/python/cpython/pull/102343)]
          * [x] `_PyRuntimeState.cached_objects.str_replace_inf`
-         * [ ] `_PyRuntimeState.cached_objects.interned`
-         * [ ] Objects/object.c - `_Py_RefTotal` (sort of duplicated on runtime state)
+         * [ ] (maybe) `_PyRuntimeState.cached_objects.interned` [[PR](https://github.com/python/cpython/pull/102339)]
+         * [x] Objects/object.c - `_Py_RefTotal` (sort of duplicated on runtime state)
       * [ ] (maybe) copy state to `PyInterpreterState` (where coexisting global/interpreter settings make sense)
          * [ ] ...
    * [ ] ...
@@ -322,7 +324,7 @@ after PEP 684 is accepted:
       * [ ] ...
    * implementation - [gh-99113](https://github.com/python/cpython/issues/99113) (blocked until PEP 684 is accepted)
       * [ ] change private C-API to public
-      * [ ] (**not trivial**) address memory allocator API guarantees about the GIL
+      * [ ] (**not trivial**?) address memory allocator API guarantees about the GIL
       * [ ] add granular locks to protect some of `_PyRuntimeState` (were protected by the GIL)
          * [ ] `_PyRuntimeState.exitfuncs`  (race in `Py_AtExit()`)
          * [ ] `_PyRuntimeState.nexitfuncs`  (race in `Py_AtExit()`)
@@ -332,10 +334,11 @@ after PEP 684 is accepted:
          * [ ] Objects/longobject.c - (long_from_non_binary_base) `log_base_BASE`  (lazy)
          * [ ] Objects/longobject.c - (long_from_non_binary_base) `convwidth_base`  (lazy)
          * [ ] Objects/longobject.c - (long_from_non_binary_base) `convmultmax_base`  (lazy)
-         * [ ] Objects/object.c - `_Py_RefTotal` (also added to interpreter state)
-      * [ ] add a granular lock for importing extension modules (will protect `_PyRuntimeState.imports.extensions` and `_PyRuntimeState.imports.last_module_index`)
+         * [ ] (maybe) Objects/object.c - `_Py_RefTotal` (also added to interpreter state)
+         * [ ] (maybe) `_PyRuntimeState.cached_objects.interned`  [[PR](https://github.com/python/cpython/pull/102858)]
+      * [ ] add a granular lock for importing extension modules (will protect `_PyRuntimeState.imports.extensions` and `_PyRuntimeState.imports.last_module_index`)  [[branch](https://github.com/ericsnowcurrently/cpython/tree/global-extentions-import-lock)]
       * move state from `_PyRuntimeState` to `PyInterpreterState`
-         * [ ] allocators [branch](https://github.com/ericsnowcurrently/cpython/tree/per-interpreter-alloc)
+         * [ ] (maybe) allocators
          * [ ] `_PyRuntimeState.tstate_current`
          * [ ] ...
          * [ ] 💥**the GIL**💥 [PR](https://github.com/python/cpython/pull/99114)
@@ -354,7 +357,7 @@ after PEP 684 is accepted:
 Estimates are in units of 1 day.  Time waiting for reviews is not included.
 A trailing `*` indicates that additional work has already been done (e.g. there's a branch ready).
 
-The current aggregate estimate is about ~63~ 62 days (~33~ 32 days if you leave out the extension modules).
+The current aggregate estimate is about ~64~ 63 days (~34~ 33 days if you leave out the extension modules).
 
 ```
 isolate extension modules (30):
@@ -398,15 +401,16 @@ other interpreter isolation (8):
 * 1* move `_PyRuntimeState.cached_objects.interned` to `PyInterpreterState` (or make atomic)
 * ✅1* move `_Py_RefTotal` to `PyInterpreterState`
 
-per-interpreter GIL (21-22):
+per-interpreter GIL (22-23):
 
-* 2 add a lock for `_PyRuntimeState.allocators`
-* 3 address memory allocator API guarantees about the GIL
+* 3 address memory allocator API guarantees about the GIL (e.g. wrap custom with locks?)
+* 2 add a lock for modifying `_PyRuntimeState.allocators`
 * 1 add a lock for `_PyRuntimeState.exitfuncs` and `_PyRuntimeState.nexitfuncs`
 * 1 add a lock for `_PyRuntimeState.audit_hook_head`
 * 1 add a lock for `_PyRuntimeState.ceval.perf`
 * 1 add a lock for lazy PyLongObject global state (`log_base_BASE`, `convwidth_base`, `convmultmax_base`)
 * 1 (maybe) add a lock for the global part of `_Py_RefTotal`
+* 1* (maybe) add a lock for global interned dict
 * 3* add a lock for importing extension modules
 * 5 move `_PyRuntimeState.tstate_current` to `PyInterpreterState`
 * 2 add `PyInterpreterConfig.own_gil`
