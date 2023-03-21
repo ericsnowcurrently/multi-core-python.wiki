@@ -354,7 +354,7 @@ after PEP 684 is accepted:
 Estimates are in units of 1 day.  Time waiting for reviews is not included.
 A trailing `*` indicates that additional work has already been done (e.g. there's a branch ready).
 
-The aggregate estimate is about 63 days (33 days if you leave out the extension modules).
+The current aggregate estimate is about ~63~ 62 days (~33~ 32 days if you leave out the extension modules).
 
 ```
 isolate extension modules (30):
@@ -396,7 +396,7 @@ other interpreter isolation (8):
 * 2* move `_PyRuntimeState.obmalloc` to `PyInterpreterState`
 * 2* move `_PyRuntimeState.types.next_version_tag` to `PyInterpreterState`
 * 1* move `_PyRuntimeState.cached_objects.interned` to `PyInterpreterState` (or make atomic)
-* 1* move `_Py_RefTotal` to `PyInterpreterState`
+* ✅1* move `_Py_RefTotal` to `PyInterpreterState`
 
 per-interpreter GIL (21-22):
 
