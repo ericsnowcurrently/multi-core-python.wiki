@@ -214,7 +214,7 @@ after PEP 684 is accepted:
          * [ ] sys
          * [x] time
       * stdlib extension modules (see [PEP 687](https://peps.python.org/pep-0687/) and [gh-84258](https://github.com/python/cpython/issues/84258))
-         * [ ] _asyncio
+         * [x] _asyncio
          * [x] _bisect, _blake2, _bz2, _contextvars, _crypt, _csv
          * [ ] _ctypes
          * [ ] _curses [[issue](https://github.com/python/cpython/issues/101714)]
@@ -354,16 +354,15 @@ after PEP 684 is accepted:
 Estimates are in units of 1 day.  Time waiting for reviews is not included.
 A trailing `*` indicates that additional work has already been done (e.g. there's a branch ready).
 
-The aggregate estimate is about 64 days (33 days if you leave out the extension modules).
+The aggregate estimate is about 63 days (33 days if you leave out the extension modules).
 
 ```
-isolate extension modules (31):
+isolate extension modules (30):
 
 (Estimates on porting are strictly guesses where there isn't a \*.)
 
 * 1* port _io (builtin)
 * 3* port _tracemalloc (builtin)
-* 1* port _asyncio
 * 1 port _ctypes
 * 1 port _curses
 * 1 port _datetime
