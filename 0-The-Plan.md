@@ -281,9 +281,10 @@ after PEP 684 is accepted:
    * [x] (**not trivial**) deal with `_PyArgs_Parser`
    * [ ] immortalize the singleton objects
    * [ ] immortalize the core/builtin static types
+   * [ ] immortalize interned strings (and global objects in `_PyRuntime.cached_objects`)  [[PR](https://github.com/python/cpython/pull/102887)]
    * [ ] isolate global state in `_PyRuntimeState` (some may make sense regardless of per-interpreter GIL)
       * [x] analyze ([gh-100227](https://github.com/python/cpython/issues/100227#issuecomment-1350127392); fill in the following sub-checklists)
-      * [ ] (maybe) keep global (safely): `_PyRuntimeState.cached_objects.interned`  [[PR](https://github.com/python/cpython/pull/102858)]
+      * [x] keep global (safely): `_PyRuntimeState.cached_objects.interned`  [[PR](https://github.com/python/cpython/pull/102858)]
       * [ ] move state to `PyInterpreterState`
          * [ ] `_PyRuntimeState.faulthandler`  [issue](https://github.com/python/cpython/issues/101509)
          * [ ] `_PyRuntimeState.tracemalloc`  [issue](https://github.com/python/cpython/issues/101520)
@@ -299,7 +300,7 @@ after PEP 684 is accepted:
          * [x] `_PyRuntimeState.func_state.next_version`
          * [ ] `_PyRuntimeState.types.next_version_tag`  (special-case for global/immortal types) [[issue](https://github.com/python/cpython/issues/95795)] [[PR](https://github.com/python/cpython/pull/102343)]
          * [x] `_PyRuntimeState.cached_objects.str_replace_inf`
-         * [ ] (maybe) `_PyRuntimeState.cached_objects.interned` [[PR](https://github.com/python/cpython/pull/102339)]
+         * [ ] ~(maybe) `_PyRuntimeState.cached_objects.interned` [[PR](https://github.com/python/cpython/pull/102339)]~
          * [x] Objects/object.c - `_Py_RefTotal` (sort of duplicated on runtime state)
       * [ ] (maybe) copy state to `PyInterpreterState` (where coexisting global/interpreter settings make sense)
          * [ ] ...
@@ -335,7 +336,7 @@ after PEP 684 is accepted:
          * [ ] Objects/longobject.c - (long_from_non_binary_base) `convwidth_base`  (lazy)
          * [ ] Objects/longobject.c - (long_from_non_binary_base) `convmultmax_base`  (lazy)
          * [ ] (maybe) Objects/object.c - `_Py_RefTotal` (also added to interpreter state)
-         * [ ] (maybe) `_PyRuntimeState.cached_objects.interned`  [[PR](https://github.com/python/cpython/pull/102858)]
+         * [ ] global objects (in `_PyRuntimeState.cached_objects`: interned dict, extensions cache)  [[PR](https://github.com/python/cpython/pull/102858)]
       * [ ] add a granular lock for importing extension modules (will protect `_PyRuntimeState.imports.extensions` and `_PyRuntimeState.imports.last_module_index`)  [[branch](https://github.com/ericsnowcurrently/cpython/tree/global-extentions-import-lock)]
       * move state from `_PyRuntimeState` to `PyInterpreterState`
          * [ ] (maybe) allocators
@@ -357,7 +358,7 @@ after PEP 684 is accepted:
 Estimates are in units of 1 day.  Time waiting for reviews is not included.
 A trailing `*` indicates that additional work has already been done (e.g. there's a branch ready).
 
-The current aggregate estimate is about ~64~ 63 days (~34~ 33 days if you leave out the extension modules).
+The current aggregate estimate is about ~65~ 63 days (~35~ 33 days if you leave out the extension modules).
 
 ```
 isolate extension modules (30):
@@ -392,13 +393,14 @@ isolate extension modules (30):
 * 1 isolate pyexpat
 * 1 isolate syslog
 
-other interpreter isolation (8):
+other interpreter isolation (9):
 
 * 1 immortalize the singleton objects
 * 1 immortalize the core/builtin static types
+* 1* immortalize global objects in `_PyRuntime.cached_objects` and interned strings
 * 2* move `_PyRuntimeState.obmalloc` to `PyInterpreterState`
 * 2* move `_PyRuntimeState.types.next_version_tag` to `PyInterpreterState`
-* 1* move `_PyRuntimeState.cached_objects.interned` to `PyInterpreterState` (or make atomic)
+* ✅1* move `_PyRuntimeState.cached_objects.interned` to `PyInterpreterState` (or make atomic)
 * ✅1* move `_Py_RefTotal` to `PyInterpreterState`
 
 per-interpreter GIL (22-23):
@@ -410,7 +412,7 @@ per-interpreter GIL (22-23):
 * 1 add a lock for `_PyRuntimeState.ceval.perf`
 * 1 add a lock for lazy PyLongObject global state (`log_base_BASE`, `convwidth_base`, `convmultmax_base`)
 * 1 (maybe) add a lock for the global part of `_Py_RefTotal`
-* 1* (maybe) add a lock for global interned dict
+* 1* add a lock for global objects in `_PyRuntime.cached_objects` (interned dict, extensions cache)
 * 3* add a lock for importing extension modules
 * 5 move `_PyRuntimeState.tstate_current` to `PyInterpreterState`
 * 2 add `PyInterpreterConfig.own_gil`
