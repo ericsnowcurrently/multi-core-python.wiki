@@ -257,16 +257,17 @@ after PEP 684 is accepted:
       * builtin modules
          * [ ] _collections
       * stdlib extension modules
+         * [ ] _asyncio
          * [ ] _curses_panel
          * [ ] _lsprof (rotatingtree.c)
          * [ ] _multibytecodec
          * [ ] _ssl
-         * [ ] _zoneinfo
+         * [x] _zoneinfo
          * [ ] array
          * [ ] faulthandler ([issue](https://github.com/python/cpython/issues/101509))
          * [ ] nis
          * [ ] pyexpat
-         * [ ] syslog
+         * [x] syslog
          * [ ] tracemalloc ([issue](https://github.com/python/cpython/issues/101520))
       * test modules
          * [ ] _testmultiphase
@@ -358,12 +359,14 @@ after PEP 684 is accepted:
 Estimates are in units of 1 day.  Time waiting for reviews is not included.
 A trailing `*` indicates that additional work has already been done (e.g. there's a branch ready).
 
-The current aggregate estimate is about ~65~ 63 days (~35~ 33 days if you leave out the extension modules).
-
-```
-isolate extension modules (30):
+The current aggregate estimate is about ~63~ 61 days (~35~ 33 days if you leave out the extension modules).
 
 (Estimates on porting are strictly guesses where there isn't a \*.)
+
+```
+isolate extension modules (28):
+
+(see [gh-103092](https://github.com/python/cpython/issues/103092))
 
 * 1* port _io (builtin)
 * 3* port _tracemalloc (builtin)
@@ -386,12 +389,10 @@ isolate extension modules (30):
 * 1 isolate _lsprof
 * 1 isolate _multibytecodec
 * 1 isolate _ssl
-* 1 isolate _zoneinfo
 * 1 isolate array
-* 2* isolate faulthandler
+* 2* isolate faulthandler (builtin)
 * 1 isolate nis
 * 1 isolate pyexpat
-* 1 isolate syslog
 
 other interpreter isolation (9):
 
