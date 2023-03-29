@@ -223,7 +223,6 @@ after PEP 684 is accepted:
          * [ ] _datetime
          * [x] _dbm
          * [ ] _decimal
-         * [ ] _elementtree
          * [x] _gdbm, _hashlib, _heapq, _json, _lsprof, _lzna
          * [ ] _msi
          * [x] _multibytecodec, _multiprocessing, _opcode
@@ -259,6 +258,7 @@ after PEP 684 is accepted:
       * stdlib extension modules
          * [ ] _asyncio
          * [ ] _curses_panel
+         * [ ] _elementtree
          * [ ] _lsprof (rotatingtree.c)
          * [ ] _multibytecodec
          * [ ] _ssl
@@ -359,12 +359,12 @@ after PEP 684 is accepted:
 Estimates are in units of 1 day.  Time waiting for reviews is not included.
 A trailing `*` indicates that additional work has already been done (e.g. there's a branch ready).
 
-The current aggregate estimate is about ~63~ 61 days (~35~ 33 days if you leave out the extension modules).
+The current aggregate estimate is about ~64~ 62 days (~35~ 33 days if you leave out the extension modules).
 
 (Estimates on porting are strictly guesses where there isn't a \*.)
 
 ```
-isolate extension modules (28):
+isolate extension modules (29):
 
 (see [gh-103092](https://github.com/python/cpython/issues/103092))
 
@@ -372,11 +372,10 @@ isolate extension modules (28):
 * 3* port _tracemalloc (builtin)
 * 1 port _ctypes
 * 1 port _curses
-* 1 port _datetime
+* 1* port _datetime
 * 1 port _decimal
-* 1 port _elementtree
 * 1 port _msi
-* 1 port _pickle
+* 1* port _pickle
 * 1 port _socket
 * 1 port _tkinter
 * 1 port msvcrt
@@ -384,11 +383,13 @@ isolate extension modules (28):
 * 1 port readline
 * 1 port winreg
 * 1 port winsound
-* 1 isolate _collections (builtin)
+* 1 isolate _asyncio
+* 1* isolate _collections (builtin)
 * 1 isolate _curses_panel
+* 1 isolate _elementtree
 * 1 isolate _lsprof
 * 1 isolate _multibytecodec
-* 1 isolate _ssl
+* 1* isolate _ssl
 * 1 isolate array
 * 2* isolate faulthandler (builtin)
 * 1 isolate nis
