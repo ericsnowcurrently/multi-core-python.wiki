@@ -280,9 +280,9 @@ after PEP 684 is accepted:
    * [x] make tp_subclasses per-interpreter for static builtin types
    * [x] make tp_weaklist per-interpreter for static builtin types
    * [x] (**not trivial**) deal with `_PyArgs_Parser`
-   * [ ] immortalize the singleton objects
-   * [ ] immortalize the core/builtin static types
-   * [ ] immortalize interned strings (and global objects in `_PyRuntime.cached_objects`)  [[PR](https://github.com/python/cpython/pull/102887)]
+   * [x] immortalize the singleton objects
+   * [x] immortalize the core/builtin static types
+   * [x] immortalize interned strings (and global objects in `_PyRuntime.cached_objects`)  [[PR](https://github.com/python/cpython/pull/102887)]
    * [ ] isolate global state in `_PyRuntimeState` (some may make sense regardless of per-interpreter GIL)
       * [x] analyze ([gh-100227](https://github.com/python/cpython/issues/100227#issuecomment-1350127392); fill in the following sub-checklists)
       * [x] keep global (safely): `_PyRuntimeState.cached_objects.interned`  [[PR](https://github.com/python/cpython/pull/102858)]
@@ -397,9 +397,9 @@ isolate extension modules (29):
 
 other interpreter isolation (9):
 
-* 1 immortalize the singleton objects
-* 1 immortalize the core/builtin static types
-* 1* immortalize global objects in `_PyRuntime.cached_objects` and interned strings
+* ✅1 immortalize the singleton objects
+* ✅1 immortalize the core/builtin static types
+* ✅1* immortalize global objects in `_PyRuntime.cached_objects` and interned strings
 * 2* move `_PyRuntimeState.obmalloc` to `PyInterpreterState`
 * 2* move `_PyRuntimeState.types.next_version_tag` to `PyInterpreterState`
 * ✅1* move `_PyRuntimeState.cached_objects.interned` to `PyInterpreterState` (or make atomic)
@@ -441,10 +441,10 @@ other PEP 684 (3):
 * [x] final impl adjustments for <2% (**Eddie**)
 * [x] PEP: submit to steering council (**update: accepted!**)
 * implementation
-   * [ ] finish & merge ([PR](https://github.com/python/cpython/pull/19474))
-   * [ ] perform and publish final performance impact analysis
+   * [x] finish & merge ([PR](https://github.com/python/cpython/pull/19474))
+   * [x] perform and publish final performance impact analysis
    * [ ] update C-API docs with clarifications about ref counts (in 3.11 too?)
-   * [ ] add immortal check/fix to `tp_dealloc` for relevant types (e.g. singletons, `PyTypeObject`, `int`, `str`)
+   * [x] add immortal check/fix to `tp_dealloc` for relevant types (e.g. singletons, `PyTypeObject`, `int`, `str`)
 * [ ] make more objects immortal
 
 ### mimalloc
