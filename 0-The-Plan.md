@@ -401,7 +401,7 @@ other interpreter isolation (9):
 * ✅1 immortalize the core/builtin static types
 * ✅1* immortalize global objects in `_PyRuntime.cached_objects` and interned strings
 * 2* move `_PyRuntimeState.obmalloc` to `PyInterpreterState`
-* 2* move `_PyRuntimeState.types.next_version_tag` to `PyInterpreterState`
+* ✅2* move `_PyRuntimeState.types.next_version_tag` to `PyInterpreterState`
 * ✅1* move `_PyRuntimeState.cached_objects.interned` to `PyInterpreterState` (or make atomic)
 * ✅1* move `_Py_RefTotal` to `PyInterpreterState`
 
