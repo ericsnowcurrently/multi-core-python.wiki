@@ -416,7 +416,7 @@ per-interpreter GIL (22-23):
 * 1 (maybe) add a lock for the global part of `_Py_RefTotal`
 * 1* add a lock for global objects in `_PyRuntime.cached_objects` (interned dict, extensions cache)
 * 3* add a lock for importing extension modules
-* 5 move `_PyRuntimeState.tstate_current` to `PyInterpreterState`
+* ✅5 move `_PyRuntimeState.tstate_current` to a thread-local variable
 * 2 add `PyInterpreterConfig.own_gil`
 * 2* move the GIL to `PyInterpreterState`
 
