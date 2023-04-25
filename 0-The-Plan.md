@@ -414,8 +414,8 @@ per-interpreter GIL (22-23):
 * 1 add a lock for `_PyRuntimeState.ceval.perf`
 * 1 add a lock for lazy PyLongObject global state (`log_base_BASE`, `convwidth_base`, `convmultmax_base`)
 * 1 (maybe) add a lock for the global part of `_Py_RefTotal`
-* 1* add a lock for global objects in `_PyRuntime.cached_objects` (interned dict, extensions cache)
-* 3* add a lock for importing extension modules
+* 1* ~add a lock for global objects in `_PyRuntime.cached_objects` (interned dict, extensions cache)~
+* ✅3* add a lock for importing extension modules
 * ✅5 move `_PyRuntimeState.tstate_current` to a thread-local variable
 * 2 add `PyInterpreterConfig.own_gil`
 * 2* move the GIL to `PyInterpreterState`
