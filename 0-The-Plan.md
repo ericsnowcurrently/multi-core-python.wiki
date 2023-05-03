@@ -290,7 +290,7 @@ after PEP 684 is accepted:
          * [ ] `_PyRuntimeState.faulthandler`  [issue](https://github.com/python/cpython/issues/101509)
          * [ ] `_PyRuntimeState.tracemalloc`  [issue](https://github.com/python/cpython/issues/101520)
          * [ ] ~`_PyRuntimeState.allocators.obj_arena`  (effectively coupled to `_PyRuntime.obmalloc`)~
-         * [ ] `_PyRuntimeState.obmalloc`  [[issue](https://github.com/python/cpython/issues/101659)] [[PR](https://github.com/python/cpython/pull/101660)]
+         * [x] `_PyRuntimeState.obmalloc`  [[issue](https://github.com/python/cpython/issues/101659)] [[PR](https://github.com/python/cpython/pull/101660)]
          * [x] `_PyRuntimeState.signals.default_handler`  (move to module state)
          * [x] `_PyRuntimeState.signals.ignore_handler`  (move to module state)
          * [x] `_PyRuntimeState.imports.lock`
@@ -299,7 +299,7 @@ after PEP 684 is accepted:
          * [x] `_PyRuntimeState.dict_state.global_version`
          * [x] `_PyRuntimeState.dict_state.next_keys_version`
          * [x] `_PyRuntimeState.func_state.next_version`
-         * [ ] `_PyRuntimeState.types.next_version_tag`  (special-case for global/immortal types) [[issue](https://github.com/python/cpython/issues/95795)] [[PR](https://github.com/python/cpython/pull/102343)]
+         * [x] `_PyRuntimeState.types.next_version_tag`  (special-case for global/immortal types) [[issue](https://github.com/python/cpython/issues/95795)] [[PR](https://github.com/python/cpython/pull/102343)]
          * [x] `_PyRuntimeState.cached_objects.str_replace_inf`
          * [ ] ~(maybe) `_PyRuntimeState.cached_objects.interned` [[PR](https://github.com/python/cpython/pull/102339)]~
          * [x] Objects/object.c - `_Py_RefTotal` (sort of duplicated on runtime state)
@@ -325,7 +325,7 @@ after PEP 684 is accepted:
       * [x] update optional restrictions
       * [ ] ...
    * implementation - [gh-99113](https://github.com/python/cpython/issues/99113) (blocked until PEP 684 is accepted)
-      * [ ] change private C-API to public
+      * [x] change private C-API to public
       * [ ] (**not trivial**?) address memory allocator API guarantees about the GIL
       * [ ] add granular locks to protect some of `_PyRuntimeState` (were protected by the GIL)
          * [ ] `_PyRuntimeState.exitfuncs`  (race in `Py_AtExit()`)
@@ -337,15 +337,15 @@ after PEP 684 is accepted:
          * [ ] Objects/longobject.c - (long_from_non_binary_base) `convwidth_base`  (lazy)
          * [ ] Objects/longobject.c - (long_from_non_binary_base) `convmultmax_base`  (lazy)
          * [ ] (maybe) Objects/object.c - `_Py_RefTotal` (also added to interpreter state)
-         * [ ] global objects (in `_PyRuntimeState.cached_objects`: interned dict, extensions cache)  [[PR](https://github.com/python/cpython/pull/102858)]
-      * [ ] add a granular lock for importing extension modules (will protect `_PyRuntimeState.imports.extensions` and `_PyRuntimeState.imports.last_module_index`)  [[branch](https://github.com/ericsnowcurrently/cpython/tree/global-extentions-import-lock)]
+         * [x] global objects (in `_PyRuntimeState.cached_objects`: interned dict, extensions cache)  [[PR](https://github.com/python/cpython/pull/102858)]
+      * [x] add a granular lock for importing extension modules (will protect `_PyRuntimeState.imports.extensions` and `_PyRuntimeState.imports.last_module_index`)  [[branch](https://github.com/ericsnowcurrently/cpython/tree/global-extentions-import-lock)]
       * move state from `_PyRuntimeState` to `PyInterpreterState`
          * [ ] (maybe) allocators
-         * [ ] `_PyRuntimeState.tstate_current`
+         * [x] `_PyRuntimeState.tstate_current` (thread-local variable)
          * [ ] ...
          * [ ] 💥**the GIL**💥 [PR](https://github.com/python/cpython/pull/99114)
       * [ ] extension module restrictions [gh-98627](https://github.com/python/cpython/issues/98627) [PR](https://github.com/python/cpython/pull/99040)
-      * [ ] make `PyInterpreterConfig` and `Py_NewInterpreterFromConfig()` public API
+      * [x] make `PyInterpreterConfig` and `Py_NewInterpreterFromConfig()` public API
       * [ ] add `PyInterpreterConfig.own_gil`
       * [ ] docs additions
       * [ ] ...
@@ -422,7 +422,7 @@ per-interpreter GIL (22-23):
 
 other PEP 684 (3):
 
-* 1 change private C-API to public
+* ✅1 change private C-API to public
 * 2 (maybe) add extra extension module restrictions
 ```
 
