@@ -442,13 +442,15 @@ other PEP 684 (3):
    * [ ] add a lock for `_PyRuntimeState.ceval.perf`
    * [ ] add a lock for lazy PyLongObject global state (`log_base_BASE`, `convwidth_base`, `convmultmax_base`)
    * [ ] (maybe) add a lock for the global part of `_Py_RefTotal`
-* (maybe) isolate extension modules (see [gh-103092](https://github.com/python/cpython/issues/103092))
-   * [ ] add a test  ([issue](https://github.com/python/cpython/issues/104289))
-   * [ ] port _tracemalloc (builtin)  ([issue](https://github.com/python/cpython/issues/101520))
-   * [ ] isolate faulthandler (builtin)  ([issue](https://github.com/python/cpython/issues/101509))
-   * [ ] port _ctypes  ([PR](https://github.com/python/cpython/pull/103612), [PR](https://github.com/python/cpython/pull/103932))
-   * [ ] port _datetime  ([PR](https://github.com/python/cpython/pull/30522))
-   * [ ] port _decimal  ([PR](https://github.com/python/cpython/pull/103381))
+* bugs
+   * [ ] [Fix Refleak in test_import](https://github.com/python/cpython/issues/102251)
+   * [ ] [Subinterpreters can load modules without subinterpreter support](https://github.com/python/cpython/issues/104621)
+   * [ ] [starting a thread in __del__ hangs at interpreter shutdown](https://github.com/python/cpython/issues/87950)
+   * [ ] [sqlite callback functions can deadlock in Python subinterpreters](https://github.com/python/cpython/issues/101767)
+* crashes
+   * [ ] [Race condition in subinterpreters during subinterpreter creation on Windows debug build](https://github.com/python/cpython/issues/100711)  ([fixed already?](https://github.com/python/cpython/issues/104341))
+   * [ ] [Segmentation fault during the test__xxsubinterpreters test](https://github.com/python/cpython/issues/100981)
+   * [ ] [races during interp init/fini](https://github.com/python/cpython/pull/99114#issuecomment-1520952650)
 * documentation
    * [ ] [add entry for `Py_NewInterpreterFromConfig()` and `PyInterpreterConfig`](https://github.com/python/cpython/issues/99113)
    * [ ] update C-API "Sub-interpreter support" section about the consequences of a per-interpreter GIL
@@ -459,20 +461,21 @@ other PEP 684 (3):
    * [ ] update `ExtensionFileLoader` entry about when imports may fail
    * [ ] fix `Py_EndInterpreter()` (about holding GIL after)
    * [ ] [clarify constraints on arena allocator](https://github.com/python/cpython/issues/101655)
-* bugs
-   * [ ] [Make the PyGILState API compatible with subinterpreters](https://github.com/python/cpython/issues/59956)
-   * [ ] [Fix Refleak in test_import](https://github.com/python/cpython/issues/102251)
-   * [ ] [tp_dict slot of static builtin types is NULL in 3.12, without mention in the changelog or an alternative](https://github.com/python/cpython/issues/105227)
-   * [ ] [Subinterpreters can load modules without subinterpreter support](https://github.com/python/cpython/issues/104621)
-   * [ ] [starting a thread in __del__ hangs at interpreter shutdown](https://github.com/python/cpython/issues/87950)
-   * [ ] [sqlite callback functions can deadlock in Python subinterpreters](https://github.com/python/cpython/issues/101767)
-* crashes
-   * [ ] [Race condition in subinterpreters during subinterpreter creation on Windows debug build](https://github.com/python/cpython/issues/100711)  ([fixed already?](https://github.com/python/cpython/issues/104341))
-   * [ ] [Segmentation fault during the test__xxsubinterpreters test](https://github.com/python/cpython/issues/100981)
-   * [ ] [races during interp init/fini](https://github.com/python/cpython/pull/99114#issuecomment-1520952650)
-* related
-   * [ ] [PR: Hang non-main threads that attempt to acquire the GIL during finalization](https://github.com/python/cpython/pull/28525)
-   * [ ] [destroy_gil() is not called over multiple Py_Initialize() / Py_Finalize() calls](https://github.com/python/cpython/issues/104324)
+
+maybe finish isolating extension modules (see [gh-103092](https://github.com/python/cpython/issues/103092)):
+
+* [ ] add a test  ([issue](https://github.com/python/cpython/issues/104289))
+* [ ] port _tracemalloc (builtin)  ([issue](https://github.com/python/cpython/issues/101520))
+* [ ] isolate faulthandler (builtin)  ([issue](https://github.com/python/cpython/issues/101509))
+* [ ] port _ctypes  ([PR](https://github.com/python/cpython/pull/103612), [PR](https://github.com/python/cpython/pull/103932))
+* [ ] port _datetime  ([PR](https://github.com/python/cpython/pull/30522))
+* [ ] port _decimal  ([PR](https://github.com/python/cpython/pull/103381))
+
+related:
+* [tp_dict slot of static builtin types is NULL in 3.12, without mention in the changelog or an alternative](https://github.com/python/cpython/issues/105227)
+* [Make the PyGILState API compatible with subinterpreters](https://github.com/python/cpython/issues/59956)
+* [PR: Hang non-main threads that attempt to acquire the GIL during finalization](https://github.com/python/cpython/pull/28525)
+* [destroy_gil() is not called over multiple Py_Initialize() / Py_Finalize() calls](https://github.com/python/cpython/issues/104324)
 
 </details>
 
