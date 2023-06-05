@@ -467,7 +467,7 @@ other PEP 684 (3):
    * [ ] [starting a thread in __del__ hangs at interpreter shutdown](https://github.com/python/cpython/issues/87950)
    * [ ] [sqlite callback functions can deadlock in Python subinterpreters](https://github.com/python/cpython/issues/101767)
 * crashes
-   * [ ] [Race condition in subinterpreters during subinterpreter creation on Windows debug build](https://github.com/python/cpython/issues/100711)  (fixed by [gh-104341](https://github.com/python/cpython/issues/104341) already?)
+   * [ ] [Race condition in subinterpreters during subinterpreter creation on Windows debug build](https://github.com/python/cpython/issues/100711)  ([fixed already?](https://github.com/python/cpython/issues/104341))
    * [ ] [Segmentation fault during the test__xxsubinterpreters test](https://github.com/python/cpython/issues/100981)
    * [ ] [races during interp init/fini](https://github.com/python/cpython/pull/99114#issuecomment-1520952650)
 * related
