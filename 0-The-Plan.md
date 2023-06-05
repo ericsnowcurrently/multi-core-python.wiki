@@ -368,32 +368,32 @@ isolate extension modules (29):
 
 (see [gh-103092](https://github.com/python/cpython/issues/103092))
 
-* 1* port _io (builtin)
+* ✅1* port _io (builtin)
 * 3* port _tracemalloc (builtin)
 * 1 port _ctypes
 * 1 port _curses
 * 1* port _datetime
 * 1 port _decimal
 * 1 port _msi
-* 1* port _pickle
-* 1 port _socket
-* 1 port _tkinter
-* 1 port msvcrt
-* 1 port ossaudiodev
-* 1 port readline
-* 1 port winreg
-* 1 port winsound
-* 1 isolate _asyncio
-* 1* isolate _collections (builtin)
+* ✅1* port _pickle
+* ✅1 port _socket
+* 1 ~port _tkinter~
+* ✅1 port msvcrt
+* 1 ~port ossaudiodev~
+* 1 ~port readline~
+* ✅1 port winreg
+* ✅1 port winsound
+* ✅1 isolate _asyncio
+* ✅1* isolate _collections (builtin)
 * 1 isolate _curses_panel
-* 1 isolate _elementtree
-* 1 isolate _lsprof
-* 1 isolate _multibytecodec
-* 1* isolate _ssl
-* 1 isolate array
+* ✅1 isolate _elementtree
+* 1 ~isolate _lsprof~
+* ✅1 isolate _multibytecodec
+* ✅1* isolate _ssl
+* ✅1 isolate array
 * 2* isolate faulthandler (builtin)
-* 1 isolate nis
-* 1 isolate pyexpat
+* 1 ~isolate nis~
+* ✅1 isolate pyexpat
 
 other interpreter isolation (9):
 
@@ -427,6 +427,56 @@ other PEP 684 (3):
 ```
 
 </details>
+
+#### Remaining Work for 3.12
+
+<details open>
+<summary>(expand)</summary>
+
+* [ ] per-interpreter pending calls  ([issue](https://github.com/python/cpython/issues/104812))
+* [ ] address memory allocator API guarantees about the GIL (e.g. wrap custom with locks?)
+* add granular locks (unlikely races)
+   * [ ] add a lock for modifying `_PyRuntimeState.allocators`
+   * [ ] add a lock for `_PyRuntimeState.exitfuncs` and `_PyRuntimeState.nexitfuncs`
+   * [ ] add a lock for `_PyRuntimeState.audit_hook_head`
+   * [ ] add a lock for `_PyRuntimeState.ceval.perf`
+   * [ ] add a lock for lazy PyLongObject global state (`log_base_BASE`, `convwidth_base`, `convmultmax_base`)
+   * [ ] (maybe) add a lock for the global part of `_Py_RefTotal`
+* isolate extension modules (see [gh-103092](https://github.com/python/cpython/issues/103092))
+   * [ ] port _tracemalloc (builtin)
+   * [ ] isolate faulthandler (builtin)
+   * [ ] port _ctypes
+   * [ ] port _curses
+   * [ ] isolate _curses_panel
+   * [ ] port _datetime
+   * [ ] port _decimal
+   * [ ] port _msi
+* documentation
+   * [ ] add entry for `Py_NewInterpreterFromConfig()` and `PyInterpreterConfig`
+   * [ ] update C-API "Sub-interpreter support" section about the consequences of a per-interpreter GIL
+   * [ ] add entry for `Py_mod_multiple_interpreters` module def slot
+   * [ ] add entry for `importlib.util._incompatible_extension_module_restrictions()`
+   * [ ] update refcount-related docs  ([issue](https://github.com/python/cpython/issues/98154))
+   * [ ] update singletons' docs about becoming imortal ([issue](https://github.com/python/cpython/pull/105195))
+   * [ ] update `ExtensionFileLoader` entry about when imports may fail
+   * [ ] fix `Py_EndInterpreter()` (about holding GIL after)
+   * [ ] clarify constraints on arena allocator  ([issue](https://github.com/python/cpython/issues/101655))
+* bugs
+   * [ ] https://github.com/python/cpython/issues/59956
+   * [ ] https://github.com/python/cpython/issues/102251
+   * [ ] https://github.com/python/cpython/issues/105227
+   * [ ] https://github.com/python/cpython/issues/104621
+   * [ ] https://github.com/python/cpython/issues/87950
+   * [ ] https://github.com/python/cpython/issues/101767
+* crashes
+   * [ ] https://github.com/python/cpython/issues/100711  (fix already?)
+   * [ ] https://github.com/python/cpython/issues/100981
+   * [ ] [gh-99114](https://github.com/python/cpython/pull/99114#issuecomment-1520952650)
+* related
+   * [ ] https://github.com/python/cpython/pull/28525
+
+</details>
+
 
 ### Immortal Objects
 
