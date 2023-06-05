@@ -433,6 +433,8 @@ other PEP 684 (3):
 <details open>
 <summary>(expand)</summary>
 
+Per [PEP 693](https://peps.python.org/pep-0693/#schedule), the first release candidate is scheduled for July 31st.  Pretty much all of the following (minus docs) should be done by then.
+
 * [ ] [per-interpreter pending calls](https://github.com/python/cpython/issues/104812)
 * [ ] address memory allocator API guarantees about the GIL (e.g. wrap custom with locks?)
 * add granular locks (unlikely races)
