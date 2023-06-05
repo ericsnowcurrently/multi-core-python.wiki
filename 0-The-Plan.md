@@ -449,11 +449,10 @@ Per [PEP 693](https://peps.python.org/pep-0693/#schedule), the first release can
 * bugs
    * [ ] [Fix Refleak in test_import](https://github.com/python/cpython/issues/102251)
    * [ ] [Subinterpreters can load modules without subinterpreter support](https://github.com/python/cpython/issues/104621)
-   * [ ] [starting a thread in __del__ hangs at interpreter shutdown](https://github.com/python/cpython/issues/87950)
    * [ ] [sqlite callback functions can deadlock in Python subinterpreters](https://github.com/python/cpython/issues/101767)
 * crashes
    * [ ] [Race condition in subinterpreters during subinterpreter creation on Windows debug build](https://github.com/python/cpython/issues/100711)  ([fixed already?](https://github.com/python/cpython/issues/104341))
-   * [ ] [Segmentation fault during the test__xxsubinterpreters test](https://github.com/python/cpython/issues/100981)
+   * [ ] [Segmentation fault during the test__xxsubinterpreters test](https://github.com/python/cpython/issues/100981)  ([fixed already?](https://github.com/python/cpython/issues/104341))
    * [ ] [races during interp init/fini](https://github.com/python/cpython/pull/99114#issuecomment-1520952650)
 * documentation
    * [ ] [add entry for `Py_NewInterpreterFromConfig()` and `PyInterpreterConfig`](https://github.com/python/cpython/issues/99113)
@@ -480,6 +479,7 @@ related:
 * [Make the PyGILState API compatible with subinterpreters](https://github.com/python/cpython/issues/59956)
 * [PR: Hang non-main threads that attempt to acquire the GIL during finalization](https://github.com/python/cpython/pull/28525)
 * [destroy_gil() is not called over multiple Py_Initialize() / Py_Finalize() calls](https://github.com/python/cpython/issues/104324)
+* [starting a thread in __del__ hangs at interpreter shutdown](https://github.com/python/cpython/issues/87950)
 
 </details>
 
