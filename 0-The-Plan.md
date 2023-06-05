@@ -443,16 +443,14 @@ other PEP 684 (3):
    * [ ] add a lock for lazy PyLongObject global state (`log_base_BASE`, `convwidth_base`, `convmultmax_base`)
    * [ ] (maybe) add a lock for the global part of `_Py_RefTotal`
 * isolate extension modules (see [gh-103092](https://github.com/python/cpython/issues/103092))
-   * [ ] port _tracemalloc (builtin)
-   * [ ] isolate faulthandler (builtin)
-   * [ ] port _ctypes
-   * [ ] port _curses
-   * [ ] isolate _curses_panel
-   * [ ] port _datetime
-   * [ ] port _decimal
-   * [ ] port _msi
+   * [ ] add a test  ([issue](https://github.com/python/cpython/issues/104289))
+   * [ ] port _tracemalloc (builtin)  ([issue](https://github.com/python/cpython/issues/101520))
+   * [ ] isolate faulthandler (builtin)  ([issue](https://github.com/python/cpython/issues/101509))
+   * [ ] port _ctypes  ([PR](https://github.com/python/cpython/pull/103612), [PR](https://github.com/python/cpython/pull/103932))
+   * [ ] port _datetime  ([PR](https://github.com/python/cpython/pull/30522))
+   * [ ] port _decimal  ([PR](https://github.com/python/cpython/pull/103381))
 * documentation
-   * [ ] add entry for `Py_NewInterpreterFromConfig()` and `PyInterpreterConfig`
+   * [ ] add entry for `Py_NewInterpreterFromConfig()` and `PyInterpreterConfig`  ([issue](https://github.com/python/cpython/issues/99113))
    * [ ] update C-API "Sub-interpreter support" section about the consequences of a per-interpreter GIL
    * [ ] add entry for `Py_mod_multiple_interpreters` module def slot
    * [ ] add entry for `importlib.util._incompatible_extension_module_restrictions()`
@@ -462,18 +460,19 @@ other PEP 684 (3):
    * [ ] fix `Py_EndInterpreter()` (about holding GIL after)
    * [ ] clarify constraints on arena allocator  ([issue](https://github.com/python/cpython/issues/101655))
 * bugs
-   * [ ] https://github.com/python/cpython/issues/59956
-   * [ ] https://github.com/python/cpython/issues/102251
-   * [ ] https://github.com/python/cpython/issues/105227
-   * [ ] https://github.com/python/cpython/issues/104621
-   * [ ] https://github.com/python/cpython/issues/87950
-   * [ ] https://github.com/python/cpython/issues/101767
+   * [ ] [Make the PyGILState API compatible with subinterpreters](https://github.com/python/cpython/issues/59956)
+   * [ ] [Fix Refleak in test_import](https://github.com/python/cpython/issues/102251)
+   * [ ] [tp_dict slot of static builtin types is NULL in 3.12, without mention in the changelog or an alternative](https://github.com/python/cpython/issues/105227)
+   * [ ] [Subinterpreters can load modules without subinterpreter support](https://github.com/python/cpython/issues/104621)
+   * [ ] [starting a thread in __del__ hangs at interpreter shutdown](https://github.com/python/cpython/issues/87950)
+   * [ ] [sqlite callback functions can deadlock in Python subinterpreters](https://github.com/python/cpython/issues/101767)
 * crashes
-   * [ ] https://github.com/python/cpython/issues/100711  (fix already?)
-   * [ ] https://github.com/python/cpython/issues/100981
+   * [ ] [Race condition in subinterpreters during subinterpreter creation on Windows debug build](https://github.com/python/cpython/issues/100711)  (fixed by [gh-104341](https://github.com/python/cpython/issues/104341) already?)
+   * [ ] [Segmentation fault during the test__xxsubinterpreters test](https://github.com/python/cpython/issues/100981)
    * [ ] [gh-99114](https://github.com/python/cpython/pull/99114#issuecomment-1520952650)
 * related
-   * [ ] https://github.com/python/cpython/pull/28525
+   * [ ] [PR: Hang non-main threads that attempt to acquire the GIL during finalization](https://github.com/python/cpython/pull/28525)
+   * [ ] [destroy_gil() is not called over multiple Py_Initialize() / Py_Finalize() calls](https://github.com/python/cpython/issues/104324)
 
 </details>
 
