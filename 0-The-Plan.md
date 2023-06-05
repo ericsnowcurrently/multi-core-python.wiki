@@ -442,7 +442,7 @@ other PEP 684 (3):
    * [ ] add a lock for `_PyRuntimeState.ceval.perf`
    * [ ] add a lock for lazy PyLongObject global state (`log_base_BASE`, `convwidth_base`, `convmultmax_base`)
    * [ ] (maybe) add a lock for the global part of `_Py_RefTotal`
-* isolate extension modules (see [gh-103092](https://github.com/python/cpython/issues/103092))
+* (maybe) isolate extension modules (see [gh-103092](https://github.com/python/cpython/issues/103092))
    * [ ] add a test  ([issue](https://github.com/python/cpython/issues/104289))
    * [ ] port _tracemalloc (builtin)  ([issue](https://github.com/python/cpython/issues/101520))
    * [ ] isolate faulthandler (builtin)  ([issue](https://github.com/python/cpython/issues/101509))
