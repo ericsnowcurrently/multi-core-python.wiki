@@ -433,7 +433,7 @@ other PEP 684 (3):
 <details open>
 <summary>(expand)</summary>
 
-* [ ] per-interpreter pending calls  ([issue](https://github.com/python/cpython/issues/104812))
+* [ ] [per-interpreter pending calls](https://github.com/python/cpython/issues/104812)
 * [ ] address memory allocator API guarantees about the GIL (e.g. wrap custom with locks?)
 * add granular locks (unlikely races)
    * [ ] add a lock for modifying `_PyRuntimeState.allocators`
@@ -450,15 +450,15 @@ other PEP 684 (3):
    * [ ] port _datetime  ([PR](https://github.com/python/cpython/pull/30522))
    * [ ] port _decimal  ([PR](https://github.com/python/cpython/pull/103381))
 * documentation
-   * [ ] add entry for `Py_NewInterpreterFromConfig()` and `PyInterpreterConfig`  ([issue](https://github.com/python/cpython/issues/99113))
+   * [ ] [add entry for `Py_NewInterpreterFromConfig()` and `PyInterpreterConfig`](https://github.com/python/cpython/issues/99113)
    * [ ] update C-API "Sub-interpreter support" section about the consequences of a per-interpreter GIL
    * [ ] add entry for `Py_mod_multiple_interpreters` module def slot
    * [ ] add entry for `importlib.util._incompatible_extension_module_restrictions()`
-   * [ ] update refcount-related docs  ([issue](https://github.com/python/cpython/issues/98154))
-   * [ ] update singletons' docs about becoming imortal ([issue](https://github.com/python/cpython/pull/105195))
+   * [ ] [update refcount-related docs](https://github.com/python/cpython/issues/98154)
+   * [ ] [update singletons' docs about becoming imortal](https://github.com/python/cpython/pull/105195)
    * [ ] update `ExtensionFileLoader` entry about when imports may fail
    * [ ] fix `Py_EndInterpreter()` (about holding GIL after)
-   * [ ] clarify constraints on arena allocator  ([issue](https://github.com/python/cpython/issues/101655))
+   * [ ] [clarify constraints on arena allocator](https://github.com/python/cpython/issues/101655)
 * bugs
    * [ ] [Make the PyGILState API compatible with subinterpreters](https://github.com/python/cpython/issues/59956)
    * [ ] [Fix Refleak in test_import](https://github.com/python/cpython/issues/102251)
@@ -469,7 +469,7 @@ other PEP 684 (3):
 * crashes
    * [ ] [Race condition in subinterpreters during subinterpreter creation on Windows debug build](https://github.com/python/cpython/issues/100711)  (fixed by [gh-104341](https://github.com/python/cpython/issues/104341) already?)
    * [ ] [Segmentation fault during the test__xxsubinterpreters test](https://github.com/python/cpython/issues/100981)
-   * [ ] [gh-99114](https://github.com/python/cpython/pull/99114#issuecomment-1520952650)
+   * [ ] [races during interp init/fini](https://github.com/python/cpython/pull/99114#issuecomment-1520952650)
 * related
    * [ ] [PR: Hang non-main threads that attempt to acquire the GIL during finalization](https://github.com/python/cpython/pull/28525)
    * [ ] [destroy_gil() is not called over multiple Py_Initialize() / Py_Finalize() calls](https://github.com/python/cpython/issues/104324)
