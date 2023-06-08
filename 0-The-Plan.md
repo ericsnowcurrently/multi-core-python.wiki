@@ -440,12 +440,12 @@ Per [PEP 693](https://peps.python.org/pep-0693/#schedule), the first release can
 * [ ] [per-interpreter pending calls](https://github.com/python/cpython/issues/104812)
 * [ ] address memory allocator API guarantees about the GIL (e.g. wrap custom with locks?)
 * add granular locks (unlikely races)
-   * [ ] add a lock for modifying `_PyRuntimeState.allocators`
-   * [ ] add a lock for `_PyRuntimeState.exitfuncs` and `_PyRuntimeState.nexitfuncs`
-   * [ ] add a lock for `_PyRuntimeState.audit_hook_head`
-   * [ ] add a lock for `_PyRuntimeState.ceval.perf`
-   * [ ] add a lock for lazy PyLongObject global state (`log_base_BASE`, `convwidth_base`, `convmultmax_base`)
-   * [ ] (maybe) add a lock for the global part of `_Py_RefTotal`
+   * [x] add a lock for modifying `_PyRuntimeState.allocators`
+   * [x] add a lock for `_PyRuntimeState.exitfuncs` and `_PyRuntimeState.nexitfuncs`
+   * [x] add a lock for `_PyRuntimeState.audit_hook_head`
+   * [ ] ~add a lock for `_PyRuntimeState.ceval.perf`~
+   * [ ] ~add a lock for lazy PyLongObject global state (`log_base_BASE`, `convwidth_base`, `convmultmax_base`)~
+   * [ ] ~(maybe) add a lock for the global part of `_Py_RefTotal`~
 * bugs
    * [ ] [Fix Refleak in test_import](https://github.com/python/cpython/issues/102251)
    * [ ] [Subinterpreters can load modules without subinterpreter support](https://github.com/python/cpython/issues/104621)
