@@ -437,8 +437,9 @@ other PEP 684 (3):
 
 Per [PEP 693](https://peps.python.org/pep-0693/#schedule), the first release candidate is scheduled for July 31st.  Pretty much all of the following (minus docs) should be done by then.
 
-* [ ] [per-interpreter pending calls](https://github.com/python/cpython/issues/104812)
-* [ ] address memory allocator API guarantees about the GIL (e.g. wrap custom with locks?)
+* [ ] [per-interpreter pending calls](https://github.com/python/cpython/issues/104812)  ([PR](https://github.com/python/cpython/pull/104813))
+* [ ] rename `PyInterpreterConfig.own_gil`  ([PR](https://github.com/python/cpython/pull/105619))
+* [ ] address memory allocator API guarantees about the GIL (e.g. wrap custom with locks?)  ([PR](https://github.com/python/cpython/pull/105619))
 * add granular locks (unlikely races)
    * [x] add a lock for modifying `_PyRuntimeState.allocators`
    * [x] add a lock for `_PyRuntimeState.exitfuncs` and `_PyRuntimeState.nexitfuncs`
@@ -453,7 +454,9 @@ Per [PEP 693](https://peps.python.org/pep-0693/#schedule), the first release can
 * crashes
    * [ ] [Race condition in subinterpreters during subinterpreter creation on Windows debug build](https://github.com/python/cpython/issues/100711)  ([fixed already?](https://github.com/python/cpython/issues/104341))
    * [ ] [Segmentation fault during the test__xxsubinterpreters test](https://github.com/python/cpython/issues/100981)  ([fixed already?](https://github.com/python/cpython/issues/104341))
-   * [ ] [races during interp init/fini](https://github.com/python/cpython/pull/99114#issuecomment-1520952650)
+   * [ ] [`ob_type` not set properly for static types](https://github.com/python/cpython/issues/104614#issuecomment-1583678946)  (fixed already?)
+   * [ ] [races during interp init/fini](https://github.com/python/cpython/issues/105699)
+   * [ ] [allocator called without GIL held](https://github.com/python/cpython/issues/105690)
 * documentation
    * [ ] [add entry for `Py_NewInterpreterFromConfig()` and `PyInterpreterConfig`](https://github.com/python/cpython/issues/99113)
    * [ ] update C-API "Sub-interpreter support" section about the consequences of a per-interpreter GIL
