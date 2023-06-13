@@ -437,9 +437,10 @@ other PEP 684 (3):
 
 Per [PEP 693](https://peps.python.org/pep-0693/#schedule), the first release candidate is scheduled for July 31st.  Pretty much all of the following (minus docs) should be done by then.
 
-* [ ] [per-interpreter pending calls](https://github.com/python/cpython/issues/104812)  ([PR](https://github.com/python/cpython/pull/104813))
+* [x] [per-interpreter pending calls](https://github.com/python/cpython/issues/104812)  ([PR](https://github.com/python/cpython/pull/104813))
 * [x] rename `PyInterpreterConfig.own_gil`  ([PR](https://github.com/python/cpython/pull/105619))
 * [ ] address memory allocator API guarantees about the GIL (e.g. wrap custom with locks?)  ([PR](https://github.com/python/cpython/pull/105619))
+* [tp_dict slot of static builtin types is NULL in 3.12, without mention in the changelog or an alternative](https://github.com/python/cpython/issues/105227)  [[PR](https://github.com/python/cpython/pull/105747)]
 * add granular locks (unlikely races)
    * [x] add a lock for modifying `_PyRuntimeState.allocators`
    * [x] add a lock for `_PyRuntimeState.exitfuncs` and `_PyRuntimeState.nexitfuncs`
@@ -478,7 +479,6 @@ maybe finish isolating extension modules (see [gh-103092](https://github.com/pyt
 * [ ] port _decimal  ([PR](https://github.com/python/cpython/pull/103381))
 
 related:
-* [tp_dict slot of static builtin types is NULL in 3.12, without mention in the changelog or an alternative](https://github.com/python/cpython/issues/105227)
 * [Make the PyGILState API compatible with subinterpreters](https://github.com/python/cpython/issues/59956)
 * [PR: Hang non-main threads that attempt to acquire the GIL during finalization](https://github.com/python/cpython/pull/28525)
 * [destroy_gil() is not called over multiple Py_Initialize() / Py_Finalize() calls](https://github.com/python/cpython/issues/104324)
