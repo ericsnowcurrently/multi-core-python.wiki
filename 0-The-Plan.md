@@ -454,7 +454,7 @@ Per [PEP 693](https://peps.python.org/pep-0693/#schedule), the first release can
 * crashes
    * [ ] ([fixed already?](https://github.com/python/cpython/issues/104341))  [Race condition in subinterpreters during subinterpreter creation on Windows debug build](https://github.com/python/cpython/issues/100711)
    * [ ] ([fixed already?](https://github.com/python/cpython/issues/104341))  [Segmentation fault during the test__xxsubinterpreters test](https://github.com/python/cpython/issues/100981)
-   * [ ] (fixed already?)  [`ob_type` not set properly for static types](https://github.com/python/cpython/issues/104614#issuecomment-1583678946)
+   * [ ] ~[`ob_type` not set properly for static types](https://github.com/python/cpython/issues/104614#issuecomment-1583678946)~
    * [ ] [races during interp init/fini](https://github.com/python/cpython/issues/105699)
    * [ ] ~[allocator called without GIL held](https://github.com/python/cpython/issues/105690)~
 * documentation
