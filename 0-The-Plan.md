@@ -440,7 +440,7 @@ Per [PEP 693](https://peps.python.org/pep-0693/#schedule), the first release can
 * [x] [per-interpreter pending calls](https://github.com/python/cpython/issues/104812)  ([PR](https://github.com/python/cpython/pull/104813))
 * [x] rename `PyInterpreterConfig.own_gil`  ([PR](https://github.com/python/cpython/pull/105619))
 * [ ] address memory allocator API guarantees about the GIL (e.g. wrap custom with locks?)  ([PR](https://github.com/python/cpython/pull/105619))
-* [tp_dict slot of static builtin types is NULL in 3.12, without mention in the changelog or an alternative](https://github.com/python/cpython/issues/105227)  [[PR](https://github.com/python/cpython/pull/105747)]
+* [ ] [tp_dict slot of static builtin types is NULL in 3.12, without mention in the changelog or an alternative](https://github.com/python/cpython/issues/105227)  [[PR](https://github.com/python/cpython/pull/105747)]
 * add granular locks (unlikely races)
    * [x] add a lock for modifying `_PyRuntimeState.allocators`
    * [x] add a lock for `_PyRuntimeState.exitfuncs` and `_PyRuntimeState.nexitfuncs`
