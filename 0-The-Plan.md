@@ -440,7 +440,7 @@ Per [PEP 693](https://peps.python.org/pep-0693/#schedule), the first release can
 * [x] [per-interpreter pending calls](https://github.com/python/cpython/issues/104812)  ([PR](https://github.com/python/cpython/pull/104813))
 * [x] rename `PyInterpreterConfig.own_gil`  ([PR](https://github.com/python/cpython/pull/105619))
 * [ ] [address memory allocator API guarantees about the GIL (e.g. wrap custom with locks?)](https://github.com/python/cpython/issues/105766)  ([PR](https://github.com/python/cpython/pull/105619))
-* [ ] [tp_dict slot of static builtin types is NULL in 3.12, without mention in the changelog or an alternative](https://github.com/python/cpython/issues/105227)  ([PR](https://github.com/python/cpython/pull/105747))
+* [x] [tp_dict slot of static builtin types is NULL in 3.12, without mention in the changelog or an alternative](https://github.com/python/cpython/issues/105227)  ([PR](https://github.com/python/cpython/pull/105747))
 * add granular locks (unlikely races)
    * [x] add a lock for modifying `_PyRuntimeState.allocators`
    * [x] add a lock for `_PyRuntimeState.exitfuncs` and `_PyRuntimeState.nexitfuncs`
@@ -449,14 +449,14 @@ Per [PEP 693](https://peps.python.org/pep-0693/#schedule), the first release can
    * [ ] ~add a lock for lazy PyLongObject global state (`log_base_BASE`, `convwidth_base`, `convmultmax_base`)~
    * [ ] ~(maybe) add a lock for the global part of `_Py_RefTotal`~
 * bugs
-   * [ ] [Fix Refleak in test_import](https://github.com/python/cpython/issues/102251)
+   * [x] [Fix Refleak in test_import](https://github.com/python/cpython/issues/102251)
    * [ ] [Subinterpreters can load modules without subinterpreter support](https://github.com/python/cpython/issues/104621)
    * [ ] [sqlite callback functions can deadlock in Python subinterpreters](https://github.com/python/cpython/issues/101767)
 * crashes
+   * [ ] [races during interp init/fini](https://github.com/python/cpython/issues/105699)
    * [ ] ([fixed already?](https://github.com/python/cpython/issues/104341))  [Race condition in subinterpreters during subinterpreter creation on Windows debug build](https://github.com/python/cpython/issues/100711)
    * [ ] ([fixed already?](https://github.com/python/cpython/issues/104341))  [Segmentation fault during the test__xxsubinterpreters test](https://github.com/python/cpython/issues/100981)
    * [ ] ~[`ob_type` not set properly for static types](https://github.com/python/cpython/issues/104614#issuecomment-1583678946)~
-   * [ ] [races during interp init/fini](https://github.com/python/cpython/issues/105699)
    * [ ] ~[allocator called without GIL held](https://github.com/python/cpython/issues/105690)~
 * documentation
    * [ ] [add entry for `Py_NewInterpreterFromConfig()` and `PyInterpreterConfig`](https://github.com/python/cpython/issues/99113)
