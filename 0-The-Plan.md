@@ -460,14 +460,14 @@ Per [PEP 693](https://peps.python.org/pep-0693/#schedule), the first release can
    * [ ] ~[`ob_type` not set properly for static types](https://github.com/python/cpython/issues/104614#issuecomment-1583678946)~
    * [ ] ~[allocator called without GIL held](https://github.com/python/cpython/issues/105690)~
 * documentation
-   * [ ] [add entry for `Py_NewInterpreterFromConfig()` and `PyInterpreterConfig`](https://github.com/python/cpython/issues/99113)
-   * [ ] update C-API "Sub-interpreter support" section about the consequences of a per-interpreter GIL
-   * [ ] add entry for `Py_mod_multiple_interpreters` module def slot
-   * [ ] add entry for `importlib.util._incompatible_extension_module_restrictions()`
+   * [ ] [add entry for `Py_NewInterpreterFromConfig()` and `PyInterpreterConfig`](https://github.com/python/cpython/issues/107305)
+   * [ ] [update C-API "Sub-interpreter support" section about the consequences of a per-interpreter GIL](https://github.com/python/cpython/issues/107305)
+   * [ ] [add entry for `Py_mod_multiple_interpreters` module def slot](https://github.com/python/cpython/issues/107306)
+   * [ ] [add entry for `importlib.util._incompatible_extension_module_restrictions()`](https://github.com/python/cpython/issues/107307)
    * [ ] [update refcount-related docs](https://github.com/python/cpython/issues/98154)
-   * [ ] [update singletons' docs about becoming imortal](https://github.com/python/cpython/pull/105195)
-   * [ ] update `ExtensionFileLoader` entry about when imports may fail
-   * [ ] fix `Py_EndInterpreter()` (about holding GIL after)
+   * [x] [update singletons' docs about becoming imortal](https://github.com/python/cpython/pull/105195)
+   * [ ] [update `ExtensionFileLoader` entry about when imports may fail](https://github.com/python/cpython/issues/107307)
+   * [ ] [fix `Py_EndInterpreter()` (about holding GIL after)](https://github.com/python/cpython/issues/107305)
    * [ ] [clarify constraints on arena allocator](https://github.com/python/cpython/issues/101655)
 
 maybe finish isolating extension modules (see [gh-103092](https://github.com/python/cpython/issues/103092)):
