@@ -450,9 +450,9 @@ Per [PEP 693](https://peps.python.org/pep-0693/#schedule), the first release can
    * [ ] ~(maybe) add a lock for the global part of `_Py_RefTotal`~
 * bugs
    * [x] [Fix Refleak in test_import](https://github.com/python/cpython/issues/102251)
-   * [ ] [Subinterpreters can load modules without subinterpreter support](https://github.com/python/cpython/issues/104621)
+   * [x] [Subinterpreters can load modules without subinterpreter support](https://github.com/python/cpython/issues/104621)
    * [ ] ~[sqlite callback functions can deadlock in Python subinterpreters](https://github.com/python/cpython/issues/101767)~ (not 3.12-specific)
-   * [ ] [fix interned strings](https://github.com/python/cpython/issues/106931)
+   * [x] [fix interned strings](https://github.com/python/cpython/issues/106931)
 * crashes
    * [x] [races during interp init/fini](https://github.com/python/cpython/issues/105699)
    * [ ] ([fixed already?](https://github.com/python/cpython/issues/104341))  [Race condition in subinterpreters during subinterpreter creation on Windows debug build](https://github.com/python/cpython/issues/100711)
