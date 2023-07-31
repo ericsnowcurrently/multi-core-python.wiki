@@ -439,7 +439,7 @@ Per [PEP 693](https://peps.python.org/pep-0693/#schedule), the first release can
 
 * [x] [per-interpreter pending calls](https://github.com/python/cpython/issues/104812)  ([PR](https://github.com/python/cpython/pull/104813))
 * [x] rename `PyInterpreterConfig.own_gil`  ([PR](https://github.com/python/cpython/pull/105619))
-* [ ] [address memory allocator API guarantees about the GIL (e.g. wrap custom with locks?)](https://github.com/python/cpython/issues/105766)  ([PR](https://github.com/python/cpython/pull/105619))
+* [x] [address memory allocator API guarantees about the GIL (e.g. wrap custom with locks?)](https://github.com/python/cpython/issues/105766)  ([PR](https://github.com/python/cpython/pull/105619))
 * [x] [tp_dict slot of static builtin types is NULL in 3.12, without mention in the changelog or an alternative](https://github.com/python/cpython/issues/105227)  ([PR](https://github.com/python/cpython/pull/105747))
 * add granular locks (unlikely races)
    * [x] add a lock for modifying `_PyRuntimeState.allocators`
@@ -462,7 +462,7 @@ Per [PEP 693](https://peps.python.org/pep-0693/#schedule), the first release can
 * documentation
    * [x] [add entry for `Py_NewInterpreterFromConfig()` and `PyInterpreterConfig`](https://github.com/python/cpython/issues/107305)
    * [x] [update C-API "Sub-interpreter support" section about the consequences of a per-interpreter GIL](https://github.com/python/cpython/issues/107305)
-   * [ ] [add entry for `Py_mod_multiple_interpreters` module def slot](https://github.com/python/cpython/issues/107306)
+   * [x] [add entry for `Py_mod_multiple_interpreters` module def slot](https://github.com/python/cpython/issues/107306)
    * [x] [add entry for `importlib.util._incompatible_extension_module_restrictions()`](https://github.com/python/cpython/issues/107307)
    * [ ] [update refcount-related docs](https://github.com/python/cpython/issues/98154)
    * [x] [update singletons' docs about becoming imortal](https://github.com/python/cpython/pull/105195)
