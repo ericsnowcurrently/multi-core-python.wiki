@@ -468,7 +468,7 @@ Per [PEP 693](https://peps.python.org/pep-0693/#schedule), the first release can
    * [x] [update singletons' docs about becoming imortal](https://github.com/python/cpython/pull/105195)
    * [x] [update `ExtensionFileLoader` entry about when imports may fail](https://github.com/python/cpython/issues/107307)
    * [x] [fix `Py_EndInterpreter()` (about holding GIL after)](https://github.com/python/cpython/issues/107305)
-   * [ ] [clarify constraints on arena allocator](https://github.com/python/cpython/issues/101655)
+   * [ ] ~[clarify constraints on arena allocator](https://github.com/python/cpython/issues/101655)~
 
 maybe finish isolating extension modules (see [gh-103092](https://github.com/python/cpython/issues/103092)):
 
